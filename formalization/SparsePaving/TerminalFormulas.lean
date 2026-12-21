@@ -91,27 +91,27 @@ theorem correction_terminal_even (k : ℕ) (hk : 1 ≤ k) :
   field_simp (disch := linarith only [hkq])
   ring
 
-def oddTerminalRatio (m k : ℚ) : ℚ := m*(k+2)/(2*(k+m)*(k+m+1))
+def oddTauOverC (m k : ℚ) : ℚ := m*(k+2)/(2*(k+m)*(k+m+1))
 
-def evenTerminalRatio (m k : ℚ) : ℚ :=
+def evenTauOverC (m k : ℚ) : ℚ :=
   k*m*(k+2)*(k^2+k*m-m+1)/(2*(k-1)*(k+1)*(k+m-1)*(k+m)*(k+m+1))
 
 theorem terminal_odd_factor (m k : ℕ) (hk : 1 ≤ k) :
     uniformCoeff m (2*k+1) k =
-      (Nat.choose (m+(2*k+1)) m : ℚ)*correction (2*k+1) k*oddTerminalRatio m k := by
+      (Nat.choose (m+(2*k+1)) m : ℚ)*correction (2*k+1) k*oddTauOverC m k := by
   rw [uniformCoeff_terminal_odd m k hk, summandProduct_normalization m (2*k+1) k hk (by omega),
     correction_terminal_odd k hk]
-  unfold oddTerminalRatio
+  unfold oddTauOverC
   have hkq : (1 : ℚ) ≤ k := by exact_mod_cast hk
   have hmq : (0 : ℚ) ≤ m := by positivity
   field_simp (disch := linarith only [hkq,hmq])
 
 theorem terminal_even_factor (m k : ℕ) (hk : 1 ≤ k) :
     uniformCoeff m (2*k+2) k =
-      (Nat.choose (m+(2*k+2)) m : ℚ)*correction (2*k+2) k*evenTerminalRatio m (k+1) := by
+      (Nat.choose (m+(2*k+2)) m : ℚ)*correction (2*k+2) k*evenTauOverC m (k+1) := by
   rw [uniformCoeff_terminal_even m k hk, summandProduct_normalization m (2*k+2) k hk (by omega),
     correction_terminal_even k hk]
-  unfold evenTerminalRatio
+  unfold evenTauOverC
   have hkq : (1 : ℚ) ≤ k := by exact_mod_cast hk
   have hmq : (0 : ℚ) ≤ m := by positivity
   field_simp (disch := linarith only [hkq,hmq])

@@ -7,13 +7,13 @@ import Mathlib.Combinatorics.Matroid.Loop
 namespace SparsePaving
 open Finset
 
-variable {α : Type*} [DecidableEq α] {E : Finset α} {r : ℕ}
+variable {α : Type*} [DecidableEq α] {E : Finset α} {d : ℕ}
   {S : Finset (Finset α)}
 
-/-- If all extensions of an (r−1)-set with an element of D were forbidden,
+/-- If all extensions of an (d−1)-set with an element of D were forbidden,
 there could be only one such extension, necessarily D itself. -/
-theorem separated_extension (h : SeparatedFamily E r S) {J D : Finset α}
-    (hJ : J.card + 1 = r) (hD : r ≤ D.card) (hgood : D ∉ S) :
+theorem separated_extension (h : SeparatedFamily E d S) {J D : Finset α}
+    (hJ : J.card + 1 = d) (hD : d ≤ D.card) (hgood : D ∉ S) :
     ∃ x ∈ D, x ∉ J ∧ insert x J ∉ S := by
   by_contra! hall
   obtain ⟨x, hx, hxJ⟩ := exists_mem_notMem_of_card_lt_card (show J.card < D.card by omega)
@@ -35,12 +35,12 @@ theorem separated_extension (h : SeparatedFamily E r S) {J D : Finset α}
   have he := eq_of_subset_of_card_le hsub (by rw [card_insert_of_notMem hxJ, hJ]; exact hD)
   exact hgood (he.symm ▸ hall x hx hxJ)
 
-/-- Every smaller subset extends to an allowed r-set. -/
-theorem separated_exists_base_superset (h : SeparatedFamily E r S) (hn : r < E.card)
-    {I : Finset α} (hI : I ⊆ E) (hi : I.card < r) :
-    ∃ B ∈ E.powersetCard r \ S, I ⊆ B := by
+/-- Every smaller subset extends to an allowed d-set. -/
+theorem separated_exists_base_superset (h : SeparatedFamily E d S) (hn : d < E.card)
+    {I : Finset α} (hI : I ⊆ E) (hi : I.card < d) :
+    ∃ B ∈ E.powersetCard d \ S, I ⊆ B := by
   obtain ⟨J, hIJ, hJE, hJ⟩ :=
-    exists_subsuperset_card_eq hI (show I.card ≤ r - 1 by omega) (by omega)
+    exists_subsuperset_card_eq hI (show I.card ≤ d - 1 by omega) (by omega)
   have hgood : E ∉ S := fun hE => hn.ne (h.1 E hE).2.symm
   obtain ⟨x, hx, hxJ, hxS⟩ := separated_extension h (J := J) (by omega) hn.le hgood
   refine ⟨insert x J, mem_sdiff.mpr ⟨mem_powersetCard.mpr ⟨insert_subset hx hJE, ?_⟩, hxS⟩,
@@ -48,14 +48,14 @@ theorem separated_exists_base_superset (h : SeparatedFamily E r S) (hn : r < E.c
   rw [card_insert_of_notMem hxJ]
   omega
 
-/-- Basis exchange for the r-subsets outside the prescribed family. -/
-theorem separated_base_exchange (h : SeparatedFamily E r S) :
-    Matroid.ExchangeProperty (fun X : Set α => ∃ B ∈ E.powersetCard r \ S, (B : Set α) = X) := by
+/-- Basis exchange for the d-subsets outside the prescribed family. -/
+theorem separated_base_exchange (h : SeparatedFamily E d S) :
+    Matroid.ExchangeProperty (fun X : Set α => ∃ B ∈ E.powersetCard d \ S, (B : Set α) = X) := by
   rintro _ _ ⟨B, hB, rfl⟩ ⟨D, hD, rfl⟩ e ⟨heB, heD⟩
   obtain ⟨hBE, hBr⟩ := mem_powersetCard.mp (mem_sdiff.mp hB).1
   obtain ⟨hDE, hDr⟩ := mem_powersetCard.mp (mem_sdiff.mp hD).1
   have he : e ∈ B := heB
-  have hc : (B.erase e).card + 1 = r := by
+  have hc : (B.erase e).card + 1 = d := by
     rw [card_erase_of_mem he]
     have := card_pos.mpr ⟨e, he⟩
     omega
@@ -67,12 +67,12 @@ theorem separated_base_exchange (h : SeparatedFamily E r S) :
   rw [coe_insert, coe_erase]
 
 /-- The complementary family is the family of bases of a matroid on E. -/
-theorem separated_exists_matroid (h : SeparatedFamily E r S) (hr : 1 ≤ r) (hn : r < E.card) :
+theorem separated_exists_matroid (h : SeparatedFamily E d S) (hr : 1 ≤ d) (hn : d < E.card) :
     ∃ M : Matroid α, (E : Set α) = M.E ∧
-      ∀ B : Finset α, M.IsBase (B : Set α) ↔ B ∈ E.powersetCard r \ S := by
+      ∀ B : Finset α, M.IsBase (B : Set α) ↔ B ∈ E.powersetCard d \ S := by
   obtain ⟨B, hB, _⟩ := separated_exists_base_superset h hn (empty_subset E) (by simpa)
   let M := Matroid.ofIsBaseOfFinite (finite_toSet E)
-    (fun X : Set α => ∃ D ∈ E.powersetCard r \ S, (D : Set α) = X)
+    (fun X : Set α => ∃ D ∈ E.powersetCard d \ S, (D : Set α) = X)
     ⟨B, B, hB, rfl⟩ (separated_base_exchange h)
     (by
       rintro _ ⟨D, hD, rfl⟩
@@ -84,11 +84,11 @@ theorem separated_exists_matroid (h : SeparatedFamily E r S) (hr : 1 ≤ r) (hn 
 variable {M : Matroid α}
 
 /-- The same description of bases holds in the dual, with the blocks complemented. -/
-theorem separated_dual_bases (h : SeparatedFamily E r S) (hn : r < E.card)
+theorem separated_dual_bases (h : SeparatedFamily E d S) (hn : d < E.card)
     (hE : (E : Set α) = M.E)
-    (hb : ∀ B : Finset α, M.IsBase (B : Set α) ↔ B ∈ E.powersetCard r \ S) :
+    (hb : ∀ B : Finset α, M.IsBase (B : Set α) ↔ B ∈ E.powersetCard d \ S) :
     ∀ B : Finset α, M✶.IsBase (B : Set α) ↔
-      B ∈ E.powersetCard (E.card - r) \ S.image (fun H => E \ H) := by
+      B ∈ E.powersetCard (E.card - d) \ S.image (fun H => E \ H) := by
   intro B
   rw [Matroid.dual_isBase_iff', ← hE, ← coe_sdiff, hb, coe_subset]
   by_cases hB : B ⊆ E
@@ -100,21 +100,21 @@ theorem separated_dual_bases (h : SeparatedFamily E r S) (hn : r < E.card)
       · intro hx
         exact mem_image.mpr ⟨E \ B, hx, Finset.sdiff_sdiff_eq_self hB⟩
     have hc := card_le_card hB
-    have heq : E.card - B.card = r ↔ B.card = E.card - r := by omega
+    have heq : E.card - B.card = d ↔ B.card = E.card - d := by omega
     simp only [mem_sdiff, mem_powersetCard, card_sdiff_of_subset hB, heq, he,
       sdiff_subset, hB, true_and, and_true]
   · simp [mem_sdiff, mem_powersetCard, hB]
 
 /-- The base description implies paving, and every forbidden block is a circuit. -/
-theorem separated_matroid_properties (h : SeparatedFamily E r S) (hr : 1 ≤ r)
-    (hn : r < E.card) (hE : (E : Set α) = M.E)
-    (hb : ∀ B : Finset α, M.IsBase (B : Set α) ↔ B ∈ E.powersetCard r \ S) :
-    M.eRank = r ∧ (∀ C, M.IsCircuit C → M.eRank ≤ C.encard) ∧
-    (∀ H ∈ S, M.IsCircuit (H : Set α)) ∧ (2 ≤ r → M.Loopless) := by
-  have hsmall (I : Finset α) (hI : I ⊆ E) (hi : I.card < r) : M.Indep (I : Set α) := by
+theorem separated_matroid_properties (h : SeparatedFamily E d S) (hr : 1 ≤ d)
+    (hn : d < E.card) (hE : (E : Set α) = M.E)
+    (hb : ∀ B : Finset α, M.IsBase (B : Set α) ↔ B ∈ E.powersetCard d \ S) :
+    M.eRank = d ∧ (∀ C, M.IsCircuit C → M.eRank ≤ C.encard) ∧
+    (∀ H ∈ S, M.IsCircuit (H : Set α)) ∧ (2 ≤ d → M.Loopless) := by
+  have hsmall (I : Finset α) (hI : I ⊆ E) (hi : I.card < d) : M.Indep (I : Set α) := by
     obtain ⟨B, hB, hIB⟩ := separated_exists_base_superset h hn hI hi
     exact ((hb B).mpr hB).indep.subset (coe_subset.mpr hIB)
-  have hrank : M.eRank = r := by
+  have hrank : M.eRank = d := by
     obtain ⟨B, hB, _⟩ := separated_exists_base_superset h hn (empty_subset E) (by simpa)
     rw [← ((hb B).mpr hB).encard_eq_eRank, Set.encard_coe_eq_coe_finsetCard,
       (mem_powersetCard.mp (mem_sdiff.mp hB).1).2]
@@ -125,7 +125,7 @@ theorem separated_matroid_properties (h : SeparatedFamily E r S) (hr : 1 ≤ r)
       ⟨_, ((finite_toSet E).subset hCE).coe_toFinset⟩
     rw [hrank, Set.encard_coe_eq_coe_finsetCard]
     exact_mod_cast (le_of_not_gt fun hi => hC.not_indep (hsmall I (coe_subset.mp hCE) hi) :
-      r ≤ I.card)
+      d ≤ I.card)
   · intro H hH
     obtain ⟨hHE, hHr⟩ := h.1 H hH
     refine Matroid.isCircuit_iff_dep_forall_sdiff_singleton_indep.mpr ⟨⟨?_,
@@ -148,20 +148,20 @@ theorem separated_matroid_properties (h : SeparatedFamily E r S) (hr : 1 ≤ r)
 
 /-- The stable family construction of the manuscript. Both paving conditions are
 stated directly in terms of the cardinalities of circuits. -/
-theorem stable_family_construction (E : Finset α) (r : ℕ) (S : Finset (Finset α))
-    (hr : 1 ≤ r) (hn : r < E.card) (h : SeparatedFamily E r S) :
-    ∃ M : Matroid α, (E : Set α) = M.E ∧ M.eRank = r ∧ allCircuitHyperplanes M E = S ∧
-      (2 ≤ r → M.Loopless) ∧
+theorem stable_family_construction (E : Finset α) (d : ℕ) (S : Finset (Finset α))
+    (hr : 1 ≤ d) (hn : d < E.card) (h : SeparatedFamily E d S) :
+    ∃ M : Matroid α, (E : Set α) = M.E ∧ M.eRank = d ∧ allCircuitHyperplanes M E = S ∧
+      (2 ≤ d → M.Loopless) ∧
       (∀ C, M.IsCircuit C → M.eRank ≤ C.encard) ∧
       (∀ C, M✶.IsCircuit C → M✶.eRank ≤ C.encard) ∧
-      (∀ B : Finset α, M.IsBase (B : Set α) ↔ B ∈ E.powersetCard r \ S) := by
+      (∀ B : Finset α, M.IsBase (B : Set α) ↔ B ∈ E.powersetCard d \ S) := by
   obtain ⟨M, hE, hb⟩ := separated_exists_matroid h hr hn
   obtain ⟨hrank, hp, hcir, hloop⟩ := separated_matroid_properties h hr hn hE hb
-  have hd := separated_complements E (E.card - r) r S (by omega) h
+  have hd := separated_complements E (E.card - d) d S (by omega) h
   obtain ⟨_, hdp, hdcir, _⟩ := separated_matroid_properties hd (by omega) (by omega)
     (M := M✶) hE (separated_dual_bases h hn hE hb)
   refine ⟨M, hE, hrank, ?_, hloop, hp, hdp, hb⟩
-  rw [allCircuitHyperplanes_eq M E r hrank]
+  rw [allCircuitHyperplanes_eq M E d hrank]
   classical
   ext H
   rw [circuitHyperplanes, mem_filter]

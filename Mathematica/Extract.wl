@@ -21,8 +21,8 @@ extract[path_String] := Module[{tex, display, clean, ids, diagonal, rows},
         ("\\label{eq:" ~~ Shortest[Except["}"]..] ~~ "}\\\\")]]];
     tag<>" "<>clean[eq]];
   ids = {"v-def","u-shift-m","u-shift-d","u-shift-i","quartic-G",
-    "H-compact","Kd-compact","Km-compact","Q1-compact","Q2-compact",
-    "Q3-compact","R1-compact","R2-compact","R3-compact","b-rec-d","b-rec-m","b-rec-i"};
+    "H-compact","Kd-compact","Km-compact","Qd-compact","Qm-compact",
+    "Qi-compact","Rd-compact","Rm-compact","Ri-compact","b-rec-d","b-rec-m","b-rec-i"};
   rows = display /@ ids;
   diagonal = Last[StringSplit[tex,"\\label{eq:diagonal-affine}"]];
   diagonal = First[StringSplit[StringSplit[diagonal,"\\begin{align*}"][[2]],"\\end{align*}"]];

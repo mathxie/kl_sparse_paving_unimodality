@@ -31,7 +31,7 @@ Annihilator[Sum[v[h,m,d,i],{h,0,m-1}], S[m], Inhomogeneous->True, Head->uu]
 
 The actual commands run in the `SPKL` context. For each shift, the program solves for the new value, rewrites factorials by integer shifts and subtracts the manuscript expression. The two residuals must vanish identically. The six outputs are available in ``SPKL`derived`` and the manuscript expressions in ``SPKL`paper``. The five successive shifts $d,d,d,m,i$ give (4.1). See the [side-by-side comparison](Comparison.md).
 
-[ReadFormulas.wl](ReadFormulas.wl) reads [recurrences.txt](recurrences.txt), a transcription with TeX spacing and display commands removed. It also reads the polynomials defining $Q_j,R_j$ and the two diagonal coefficients in the Lean sources. It accepts a restricted arithmetic grammar. From the repository root, compare the selected formulas with the [revised manuscript](../paper/spkl.tex) in a fresh kernel.
+[ReadFormulas.wl](ReadFormulas.wl) reads [recurrences.txt](recurrences.txt), a transcription with TeX spacing and display commands removed. It also reads the polynomials defining $Q_d,Q_m,Q_i,R_d,R_m,R_i$ and the two diagonal coefficients in the Lean sources. It accepts a restricted arithmetic grammar. From the repository root, compare the selected formulas with the [revised manuscript](../paper/spkl.tex) in a fresh kernel.
 
 ```wl
 Get["Mathematica/Extract.wl"]

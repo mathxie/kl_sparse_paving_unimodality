@@ -42,8 +42,8 @@ import SparsePaving
 #check @SparsePaving.critical_coefficient_difference_pos
 #check @SparsePaving.uniformCoeff_fixed_rank_factorial_sum
 #check @SparsePaving.boundaryQuarticReal_pos_of_endpoints
-#check @SparsePaving.terminalShape_forward_difference
-#check @SparsePaving.evenTerminalLowerBound_endpoints
+#check @SparsePaving.terminalG_forward_difference
+#check @SparsePaving.terminalF_endpoints
 
 #check @SparsePaving.manuscript_base_two_all
 #check @SparsePaving.manuscript_base_three_all
@@ -110,3 +110,13 @@ import SparsePaving
 #check @SparsePaving.normalizedDifference_succ_d
 #check @SparsePaving.normalizedDifference_succ_m
 #check @SparsePaving.normalizedDifference_succ_i
+
+/- The two boundary polynomials, the critical interval and the terminal ratio. -/
+#check @SparsePaving.boundary_residual_left
+#check @SparsePaving.boundary_residual_right
+#check @SparsePaving.boundaryS_product
+#check @SparsePaving.critical_negative_lower_factored
+#check @SparsePaving.critical_bridge_identity
+#check @SparsePaving.terminalTau_odd
+#check @SparsePaving.terminalTau_even
+#check @SparsePaving.terminalF_lt_ratio

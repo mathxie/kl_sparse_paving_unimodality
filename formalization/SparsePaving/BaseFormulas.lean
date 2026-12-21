@@ -13,11 +13,11 @@ def baseB1 (d i : ℚ) : ℚ := baseNumerator1 d i / (baseDenominator1 d i * sig
 
 theorem baseB1_recurrence (d i : ℚ) (hi : 1 ≤ i) (hd : 2*i+3 ≤ d)
     (hQ : signQuartic d i ≠ 0) :
-    baseB1 d i = recurrenceQ3 0 d i * (0) + recurrenceR3 0 d i := by
-  rw [recurrenceR3_factored]
-  unfold baseB1 baseNumerator1 baseDenominator1 recurrenceQ3 recurrenceQ3N recurrenceQ3D
+    baseB1 d i = recurrenceQm 0 d i * (0) + recurrenceRm 0 d i := by
+  rw [recurrenceRm_factored]
+  unfold baseB1 baseNumerator1 baseDenominator1 recurrenceQm recurrenceQmN recurrenceQmD
   field_simp (disch := first | exact hQ | linarith only [hi, hd])
-  dsimp [signQuartic, recurrenceP3]
+  dsimp [signQuartic, recurrencePm]
   ring
 
 def baseNumerator2 (d i : ℚ) : ℚ := ((4 + d) * (-2 + d + (-1 * i)) * (18 + (d ^ 4) + (-17 * (i ^ 3)) + (-14 * d) + (-7 * (d ^ 2)) + (-5 * (i ^ 4)) + (2 * (d ^ 3)) + (3 * (i ^ 5)) + (23 * (i ^ 2)) + (50 * i) + (i * (d ^ 4)) + (-21 * i * (d ^ 2)) + (-10 * d * (i ^ 4)) + (-6 * i * (d ^ 3)) + (-6 * (d ^ 3) * (i ^ 2)) + (4 * d * (i ^ 3)) + (6 * d * i) + (6 * (d ^ 2) * (i ^ 2)) + (12 * (d ^ 2) * (i ^ 3)) + (40 * d * (i ^ 2))))
@@ -28,11 +28,11 @@ def baseB2 (d i : ℚ) : ℚ := baseNumerator2 d i / (baseDenominator2 d i * sig
 
 theorem baseB2_recurrence (d i : ℚ) (hi : 1 ≤ i) (hd : 2*i+3 ≤ d)
     (hQ : signQuartic d i ≠ 0) :
-    baseB2 d i = recurrenceQ3 1 d i * (baseB1 d i) + recurrenceR3 1 d i := by
-  rw [recurrenceR3_factored]
-  unfold baseB2 baseNumerator2 baseDenominator2 baseB1 baseNumerator1 baseDenominator1 recurrenceQ3 recurrenceQ3N recurrenceQ3D
+    baseB2 d i = recurrenceQm 1 d i * (baseB1 d i) + recurrenceRm 1 d i := by
+  rw [recurrenceRm_factored]
+  unfold baseB2 baseNumerator2 baseDenominator2 baseB1 baseNumerator1 baseDenominator1 recurrenceQm recurrenceQmN recurrenceQmD
   field_simp (disch := first | exact hQ | linarith only [hi, hd])
-  dsimp [signQuartic, recurrenceP3]
+  dsimp [signQuartic, recurrencePm]
   ring
 
 def baseNumerator3 (d i : ℚ) : ℚ := (3 * (5 + d) * (-2 + d + (-1 * i)) * (192 + (-156 * d) + (-139 * (i ^ 3)) + (-96 * (i ^ 4)) + (-58 * (d ^ 2)) + (-3 * (i ^ 7)) + (2 * (d ^ 5)) + (8 * (i ^ 6)) + (10 * (d ^ 3)) + (10 * (d ^ 4)) + (34 * (i ^ 5)) + (376 * (i ^ 2)) + (588 * i) + ((d ^ 5) * (i ^ 2)) + (-1 * i * (d ^ 4)) + (-195 * i * (d ^ 2)) + (-137 * d * (i ^ 4)) + (-77 * i * (d ^ 3)) + (-63 * (d ^ 3) * (i ^ 2)) + (-22 * (d ^ 2) * (i ^ 5)) + (-18 * (d ^ 4) * (i ^ 2)) + (-13 * d * (i ^ 5)) + (-10 * (d ^ 2) * (i ^ 4)) + (-7 * (d ^ 4) * (i ^ 3)) + (3 * i * (d ^ 5)) + (13 * d * (i ^ 6)) + (18 * d * i) + (18 * (d ^ 3) * (i ^ 4)) + (30 * (d ^ 3) * (i ^ 3)) + (76 * (d ^ 2) * (i ^ 2)) + (99 * d * (i ^ 3)) + (165 * (d ^ 2) * (i ^ 3)) + (432 * d * (i ^ 2))))
@@ -43,11 +43,11 @@ def baseB3 (d i : ℚ) : ℚ := baseNumerator3 d i / (baseDenominator3 d i * sig
 
 theorem baseB3_recurrence (d i : ℚ) (hi : 1 ≤ i) (hd : 2*i+3 ≤ d)
     (hQ : signQuartic d i ≠ 0) :
-    baseB3 d i = recurrenceQ3 2 d i * (baseB2 d i) + recurrenceR3 2 d i := by
-  rw [recurrenceR3_factored]
-  unfold baseB3 baseNumerator3 baseDenominator3 baseB2 baseNumerator2 baseDenominator2 recurrenceQ3 recurrenceQ3N recurrenceQ3D
+    baseB3 d i = recurrenceQm 2 d i * (baseB2 d i) + recurrenceRm 2 d i := by
+  rw [recurrenceRm_factored]
+  unfold baseB3 baseNumerator3 baseDenominator3 baseB2 baseNumerator2 baseDenominator2 recurrenceQm recurrenceQmN recurrenceQmD
   field_simp (disch := first | exact hQ | linarith only [hi, hd])
-  dsimp [signQuartic, recurrenceP3]
+  dsimp [signQuartic, recurrencePm]
   ring
 
 end SparsePaving

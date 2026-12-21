@@ -3,9 +3,9 @@
    Each positivity test uses all coefficients, with exact arithmetic. *)
 Module[{m,d,i,j,n,e,h,r,x,y,w,k,bin,positive,nonnegative,rise,g,f,scaled,
     baseDen,baseNum,baseB,baseRatio,p2,q2,p3,q3,edge,edgeDen,
-    ell,hh,km,q,r3,kernel,num,den,plus,minus,crit,critDen,
-    u7,b7,left,right,bd,phi,s,coeffs,endpoints,aa,bb,nn,
-    eta,du,ratio,margin,small,first,cubic},
+    ell,hh,km,qm,rm,kernel,num,den,plus,minus,crit,critDen,
+    u7,b7,thetaMinus,thetaPlus,lambdaDen,phi,s,coeffs,endpoints,gamma,sigma,nn,
+    eta,du,ratio,nu,small,first,cubic},
 
   nonnegative[p_,vars_] := PolynomialQ[p,vars] &&
     AllTrue[Values[CoefficientRules[Expand[p],vars]], IntegerQ[#] && # >= 0 &];
@@ -60,15 +60,15 @@ Module[{m,d,i,j,n,e,h,r,x,y,w,k,bin,positive,nonnegative,rise,g,f,scaled,
     zeroQ[(1-edge) edgeDen - 2(d+3)(2d^3+3d^2+27d+81)] &&
     positive[edgeDen/.d->x+6,{x}]];
 
-  (* Lemmas 3.3 and 3.4. Recover the numerator of Q3+R3-1
+  (* Lemmas 3.3 and 3.4. Recover the numerator of Qm+Rm-1
      from the recurrence coefficients in Section 2. *)
   ell[m_,d_,i_] := d^2-3d i-d+3i^2+i m+2i;
   hh[m_,d_,i_] := m(i+2)(d-i-2)(d-i+1)(m+d+2) ell[m,d,i]/
     (4(i+m)(i+m+1) g[d,i]);
   km[m_,d_,i_] := i(i+2)(d-i-2)(d-i-1)(d-i+1)(m+d+1)(m+d+2)/
     (4(i+m)(i+m+1) g[d,i]);
-  q[m_,d_,i_] := (m+1)(m+d+3)/((m+d+1)(m+d-i+1));
-  r3[m_,d_,i_] := hh[m+1,d,i]-q[m,d,i](hh[m,d,i]+km[m,d,i]);
+  qm[m_,d_,i_] := (m+1)(m+d+3)/((m+d+1)(m+d-i+1));
+  rm[m_,d_,i_] := hh[m+1,d,i]-qm[m,d,i](hh[m,d,i]+km[m,d,i]);
   kernel[m_,d_,i_] := With[{n=m+d},
     (n+1)(n-i+1)(i+m) ell[m+1,d,i] -
     (n+2)(i+m+2)(m ell[m,d,i]+i(d-i-1)(n+1))];
@@ -77,7 +77,7 @@ Module[{m,d,i,j,n,e,h,r,x,y,w,k,bin,positive,nonnegative,rise,g,f,scaled,
     4(i+m)(i+m+1)(i+m+2) g[d,i] ((m+1)(n+3)-(n+1)(n-i+1))];
   den = 4(i+m)(i+m+1)(i+m+2)(m+d+1)(m+d-i+1) g[d,i];
   check["3.3: corank recurrence and cancellation of cubic and quartic terms",
-    zeroQ[den (q[m,d,i]+r3[m,d,i]-1)-num[m,d,i]] &&
+    zeroQ[den (qm[m,d,i]+rm[m,d,i]-1)-num[m,d,i]] &&
     With[{j=d-i,e=m+i},zeroQ[kernel[m,d,i] -
       (j(j-1)(j-2i-2)+2i(i+1))e(e+2) -
       (j-1)(j(j-i-1)^2 e-i(i+1)(j+2)(e+2))]] &&
@@ -94,7 +94,7 @@ Module[{m,d,i,j,n,e,h,r,x,y,w,k,bin,positive,nonnegative,rise,g,f,scaled,
     (i+2)(18i^3+71i^2+8i-3), i^2(2i+7)};
   critDen = 3(2i+x+3)(2i+x+4)(2i+x+5)(3i+x+6)(4i+x+6);
   check["3.3: critical line m = i + 3 + x",
-    zeroQ[critDen (q[i+3+x,3i+2,i]+r3[i+3+x,3i+2,i]-1) -
+    zeroQ[critDen (qm[i+3+x,3i+2,i]+rm[i+3+x,3i+2,i]-1) -
       crit . Table[x^r,{r,0,4}]] &&
     AllTrue[crit/.i->y+1,positive[#,{y}] &]];
 
@@ -109,13 +109,13 @@ Module[{m,d,i,j,n,e,h,r,x,y,w,k,bin,positive,nonnegative,rise,g,f,scaled,
     Limit[b7,m->Infinity] === 2/3];
 
   (* Recover both polynomials from the two branches of theta. *)
-  left[m_] := (m+3i+3)/(2(3i+2));
-  right[m_] := (m+3i+3)/(2(m+1));
-  bd = 2(i+m)(i+m+1)(i+m+2)(2i+m+2)(3i+m+2)(8i^2+3i-2);
-  phi = Cancel[Together[(3i+2) bd/(3i+m+4) (
-    q[m,3i+1,i] left[m]+r3[m,3i+1,i]-left[m+1])]];
-  s = Cancel[Together[(m+2) bd/(3i+m+4) (
-    q[m,3i+1,i] right[m]+r3[m,3i+1,i]-right[m+1])]];
+  thetaMinus[m_] := (m+3i+3)/(2(3i+2));
+  thetaPlus[m_] := (m+3i+3)/(2(m+1));
+  lambdaDen = 2(i+m)(i+m+1)(i+m+2)(2i+m+2)(3i+m+2)(8i^2+3i-2);
+  phi = Cancel[Together[(3i+2) lambdaDen/(3i+m+4) (
+    qm[m,3i+1,i] thetaMinus[m]+rm[m,3i+1,i]-thetaMinus[m+1])]];
+  s = Cancel[Together[(m+2) lambdaDen/(3i+m+4) (
+    qm[m,3i+1,i] thetaPlus[m]+rm[m,3i+1,i]-thetaPlus[m+1])]];
   coeffs = {Coefficient[phi,m,1],Coefficient[phi,m,2],-Coefficient[phi,m,4]} /. i->x+2;
   endpoints = {phi/.m->2,phi/.m->3i} /. i->x+2;
   check["3.5: Phi coefficients and its two endpoint values",
@@ -131,15 +131,15 @@ Module[{m,d,i,j,n,e,h,r,x,y,w,k,bin,positive,nonnegative,rise,g,f,scaled,
   check["3.5: derivative of Phi'(m)/m^2 is negative",
     zeroQ[D[D[phi,m]/m^2,m] + 2 Coefficient[phi,m,1]/m^3 +
       2 Coefficient[phi,m,2]/m^2 - 4 Coefficient[phi,m,4]]];
-  aa = 2i(i+1)(i+2);
-  bb = 8i^2+3i-2;
+  gamma = 2i(i+1)(i+2);
+  sigma = 8i^2+3i-2;
   nn = m+3i+1;
   check["3.5: factor comparisons for S",
-    zeroQ[g[3i+1,i]+i bb] && zeroQ[kernel[m,3i+1,i]+2i^2(nn+1)(nn+2)] &&
-    zeroQ[s - aa(2i-1)(m+1)(m+2)(nn+1)(nn+2) +
-      bb(m+i)(m+i+1)(m+i+2)((2i-1)(nn+2)+i+1)] &&
-    zeroQ[3aa-4bb-2(i-2)(i-1)(3i+2)] &&
-    zeroQ[aa(m+2)-bb(m+i+1)-aa(m-3i+5)/4-(3aa-4bb)(m+i+1)/4] &&
+    zeroQ[g[3i+1,i]+i sigma] && zeroQ[kernel[m,3i+1,i]+2i^2(nn+1)(nn+2)] &&
+    zeroQ[s - gamma(2i-1)(m+1)(m+2)(nn+1)(nn+2) +
+      sigma(m+i)(m+i+1)(m+i+2)((2i-1)(nn+2)+i+1)] &&
+    zeroQ[3gamma-4sigma-2(i-2)(i-1)(3i+2)] &&
+    zeroQ[gamma(m+2)-sigma(m+i+1)-gamma(m-3i+5)/4-(3gamma-4sigma)(m+i+1)/4] &&
     zeroQ[(m+1)nn-(m+i)(m+i+2)-i(m-i+1)-1] &&
     zeroQ[(2i-1)(nn+3)-((2i-1)(nn+2)+i+1)-(i-2)]];
   check["3.5: all coefficients of S at i=x+2 and m=3x+7+y",
@@ -152,15 +152,15 @@ Module[{m,d,i,j,n,e,h,r,x,y,w,k,bin,positive,nonnegative,rise,g,f,scaled,
   du = -(m+d+1)(d bin/(m+1)-(m+d))/2 +
     m ell[m,d,1](m+d)/(2(d-2)(d-1)) bin d(d-1)(d-2)/((m+d)(m+1)(m+2));
   ratio = 3 du/eta;
-  margin = d^3 m-4d^3-3d^2 m+18d^2-4d m-26d-6m-12;
+  nu = d^3 m-4d^3-3d^2 m+18d^2-4d m-26d-6m-12;
   check["3.6: normalized difference at i = 1",
     zeroQ[d(d-2)(d-4)/3-(d-1)-eta/3] && positive[eta/.d->x+6,{x}] &&
     zeroQ[ratio - 3(m+d)(m+d+1)/(2eta) -
       3d ((d^2-5d+2)m-2(d+1)) bin/(2eta(m+1)(m+2))] &&
-    zeroQ[2eta(m+1)(m+2)(Coefficient[ratio,bin]-1/(m+1))-margin]];
+    zeroQ[2eta(m+1)(m+2)(Coefficient[ratio,bin]-1/(m+1))-nu]];
   check["3.6: two ranges for the coefficient of the binomial",
-    positive[margin/.{m->x+5,d->y+6},{x,y}] &&
-    positive[margin/.{m->4,d->x+8},{x}]];
+    positive[nu/.{m->x+5,d->y+6},{x,y}] &&
+    positive[nu/.{m->4,d->x+8},{x}]];
   small[m0_,d0_] := With[{c=Binomial[m0+d0,m0]},
     {du,eta/3,du-(eta/3) Floor[c/(d0+1)]} /. {m->m0,d->d0,bin->c}];
   check["3.6: the three remaining pairs",

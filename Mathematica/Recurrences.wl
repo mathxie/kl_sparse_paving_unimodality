@@ -73,10 +73,10 @@ Print["  manuscript: ",ToString[printedZ,InputForm]];
 Print["  residuals {alpha,beta} = ",errorsZ];
 check["(4.1) diagonal recurrence",Exponent[nextZ,z0] == 1 && errorsZ === {0,0}];
 (* Read the Lean polynomials independently of the typeset formulas. *)
-Do[With[{suffix=ToString[j],dir={"d","i","m"}[[j]]},
-  check["Lean Q"<>suffix<>" and R"<>suffix,
+Do[check["Lean Q"<>dir<>" and R"<>dir,
     zeroQ[derived["b-rec-"<>dir] -
-      (paper["lean-Q"<>suffix] b0 + paper["lean-R"<>suffix])]]],{j,1,3}];
+      (paper["lean-Q"<>dir] b0 + paper["lean-R"<>dir])]],
+   {dir,{"d","m","i"}}];
 check["Lean diagonalf2 and diagonalg2",
   AllTrue[derivedZ-Lookup[paper,{"diagonalf2","diagonalg2"}],zeroQ]];
 Length[derived] == 6

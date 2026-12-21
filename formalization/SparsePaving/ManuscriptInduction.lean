@@ -54,7 +54,7 @@ theorem manuscript_signQuartic_neg_from_delta (d i : ℕ)
 
 theorem manuscript_m_step_increasing (m d i : ℕ)
     (hm : 3 ≤ m) (hi : 2 ≤ i) (hd : 3*i+3 ≤ d) :
-    1 < recurrenceQ3 m d i + recurrenceR3 m d i := by
+    1 < recurrenceQm m d i + recurrenceRm m d i := by
   have hmQ : (3 : ℚ) ≤ m := by exact_mod_cast hm
   have hiQ : (2 : ℚ) ≤ i := by exact_mod_cast hi
   have hdQ : 3*(i : ℚ)+3 ≤ d := by exact_mod_cast hd
@@ -74,7 +74,7 @@ theorem manuscript_m_step_increasing (m d i : ℕ)
 
 theorem manuscript_m_step_decreasing (m d i : ℕ)
     (hm : 3 ≤ m) (hd : 2*i+3 ≤ d) (hi : d ≤ 3*i) :
-    1 < recurrenceQ3 m d i + recurrenceR3 m d i := by
+    1 < recurrenceQm m d i + recurrenceRm m d i := by
   have hmQ : (3 : ℚ) ≤ m := by exact_mod_cast hm
   have hdQ : 2*(i : ℚ)+3 ≤ d := by exact_mod_cast hd
   have hiQ : (d : ℚ) ≤ 3*i := by exact_mod_cast hi
@@ -94,7 +94,7 @@ theorem manuscript_m_step_decreasing (m d i : ℕ)
   linarith only [he,hp]
 
 theorem manuscript_m_step_critical (m i : ℕ) (hi : 1 ≤ i) (hm : i+3 ≤ m) :
-    1 < recurrenceQ3 m (3*i+2) i + recurrenceR3 m (3*i+2) i := by
+    1 < recurrenceQm m (3*i+2) i + recurrenceRm m (3*i+2) i := by
   have hiQ : (1 : ℚ) ≤ i := by exact_mod_cast hi
   have hmQ : (i : ℚ)+3 ≤ m := by exact_mod_cast hm
   have h := manuscript_corank_critical_certificate ((i : ℚ)-1) ((m : ℚ)-i-3)

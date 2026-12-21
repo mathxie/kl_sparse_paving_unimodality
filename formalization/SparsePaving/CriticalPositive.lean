@@ -9,10 +9,10 @@ set_option maxRecDepth 16384
 
 /-- One corank shift carries the lower endpoint -3/8 to L_i. -/
 theorem critical_bridge_lower (q : ℕ) (hq : 2 ≤ q) :
-    criticalBridgeLower q < normalizedDifference (q+3) (3*q+2) q := by
+    criticalMu q < normalizedDifference (q+3) (3*q+2) q := by
   have hz := (critical_negative_interval q hq).1
   have hqq : (2 : ℚ) ≤ q := by exact_mod_cast hq
-  have hQ := recurrenceQ3_pos (q+2) (3*q+2) q (by omega)
+  have hQ := recurrenceQm_pos (q+2) (3*q+2) q (by omega)
   have hr := normalizedDifference_succ_m (q+2) (3*q+2) q (by omega) (by omega)
   push_cast at hQ hr
   rw [show q+2+1=q+3 by omega] at hr
@@ -31,7 +31,7 @@ theorem critical_two_step_positive (q : ℕ) (hq : 2 ≤ q) :
     1 < normalizedDifference (q+4) (3*q+2) q := by
   have hl := critical_bridge_lower q hq
   have hqq : (2 : ℚ) ≤ q := by exact_mod_cast hq
-  have hQ := recurrenceQ3_pos (q+3) (3*q+2) q (by omega)
+  have hQ := recurrenceQm_pos (q+3) (3*q+2) q (by omega)
   have hr := normalizedDifference_succ_m (q+3) (3*q+2) q (by omega) (by omega)
   push_cast at hQ hr
   rw [show q+3+1=q+4 by omega] at hr

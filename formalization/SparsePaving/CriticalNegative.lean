@@ -22,8 +22,8 @@ theorem base_two_critical_neg (q : ℕ) (hq : 1 ≤ q) :
     linarith
   · positivity
 
-theorem recurrenceR3_critical_neg (m q : ℕ) (hm : 1 ≤ m) (hmq : m ≤ q) :
-    recurrenceR3 m (3*q+2) q < 0 := by
+theorem recurrenceRm_critical_neg (m q : ℕ) (hm : 1 ≤ m) (hmq : m ≤ q) :
+    recurrenceRm m (3*q+2) q < 0 := by
   have hmq' : (1 : ℚ) ≤ m := by exact_mod_cast hm
   have hqq : (m : ℚ) ≤ q := by exact_mod_cast hmq
   have hr : (0 : ℚ) ≤ q-m := by linarith
@@ -33,13 +33,13 @@ theorem recurrenceR3_critical_neg (m q : ℕ) (hm : 1 ≤ m) (hmq : m ≤ q) :
           3*(q-m)^3+6*(q-m)^2+3*(q-m) := by ring
     rw [he]
     positivity
-  have he : recurrenceR3 m (3*q+2) q =
+  have he : recurrenceRm m (3*q+2) q =
       -((q : ℚ)+2)*(2*q+3)*(m+1)*(3*q+m+5)*
         (3*q^3-2*q^2*m+6*q^2-q*m^2-4*q*m+3*q-m) /
       (3*(q+m)*(q+m+1)*(q+m+2)*(2*q+m+3)*(3*q+m+3)) := by
-    rw [recurrenceR3_factored]
+    rw [recurrenceRm_factored]
     rw [signQuartic_critical]
-    unfold recurrenceP3
+    unfold recurrencePm
     field_simp (disch := linarith only [hmq', hqq])
     ring
   rw [he]
@@ -93,9 +93,9 @@ theorem critical_negative_below_boundary_from_one (m q : ℕ)
     have hqm : m ≤ q := by omega
     have hneg := ih (by omega)
     rw [normalizedDifference_succ_m m (3*q+2) q (by omega) (by omega)]
-    exact add_neg (mul_neg_of_pos_of_neg (recurrenceQ3_pos m (3*q+2) q (by omega)) hneg)
+    exact add_neg (mul_neg_of_pos_of_neg (recurrenceQm_pos m (3*q+2) q (by omega)) hneg)
       (by simpa only [Nat.cast_add, Nat.cast_mul, Nat.cast_ofNat] using
-        recurrenceR3_critical_neg m q hm hqm)
+        recurrenceRm_critical_neg m q hm hqm)
 
 theorem critical_negative_below_boundary (m q : ℕ) (hm : 2 ≤ m) (hmq : m ≤ q+1) :
     normalizedDifference m (3*q+2) q < 0 := by

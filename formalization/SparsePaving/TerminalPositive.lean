@@ -2,10 +2,10 @@ import SparsePaving.ManuscriptTerminalBounds
 
 namespace SparsePaving
 
-theorem oddTerminalRatio_gt_min (m k : ℚ) (hm : 2 ≤ m) (hk : 2 ≤ k) :
-    min (1/(m+1)) (1/(2*k+2)) < oddTerminalRatio m k := by
+theorem oddTauOverC_gt_min (m k : ℚ) (hm : 2 ≤ m) (hk : 2 ≤ k) :
+    min (1/(m+1)) (1/(2*k+2)) < oddTauOverC m k := by
   have hkbase : 0 < k^2-k-1 := by nlinarith [sq_nonneg (k-2)]
-  unfold oddTerminalRatio
+  unfold oddTauOverC
   by_cases hmk : m ≤ 2*k+1
   · apply lt_of_le_of_lt (min_le_right _ _)
     apply (div_lt_div_iff₀ (by positivity) (by positivity)).2
@@ -23,16 +23,16 @@ theorem oddTerminalRatio_gt_min (m k : ℚ) (hm : 2 ≤ m) (hk : 2 ≤ k) :
     have hprod : 0 < k*(m^2-3*m-2*k-2) := mul_pos (by linarith) hp
     nlinarith only [hprod]
 
-/-- Section 5: first pass below the terminal ratio to `F_k`, then use
+/-- Section 5: first pass below the terminal ratio to `f_k`, then use
 its endpoint minimum or the increasing product on the tail. -/
-theorem evenTerminalRatio_gt_min (m k : ℕ) (hm : 2 ≤ m) (hk : 3 ≤ k) :
-    min (1/((m : ℚ)+1)) (1/(2*(k : ℚ)+1)) < evenTerminalRatio m k := by
+theorem evenTauOverC_gt_min (m k : ℕ) (hm : 2 ≤ m) (hk : 3 ≤ k) :
+    min (1/((m : ℚ)+1)) (1/(2*(k : ℚ)+1)) < evenTauOverC m k := by
   have hkq : (3 : ℚ) ≤ k := by exact_mod_cast hk
-  have hF := evenTerminalLowerBound_lt_ratio k m hkq (by exact_mod_cast hm)
+  have hF := terminalF_lt_ratio k m hkq (by exact_mod_cast hm)
   by_cases hmk : m ≤ 2*k
-  · exact (min_le_right _ _).trans_lt ((evenTerminalLowerBound_low k m hk hm hmk).trans hF)
+  · exact (min_le_right _ _).trans_lt ((terminalF_low k m hk hm hmk).trans hF)
   · have hhigh : 2*(k : ℚ) ≤ m := by exact_mod_cast (show 2*k ≤ m by omega)
-    exact (min_le_left _ _).trans_lt ((evenTerminalLowerBound_high k m hkq hhigh).trans hF)
+    exact (min_le_left _ _).trans_lt ((terminalF_high k m hkq hhigh).trans hF)
 
 theorem coeff_pos_of_terminal_ratio (m d i : ℕ) (lam ratio : ℚ)
     (h : Admissible m d lam) (hcor : 0 < correction d i)
@@ -63,17 +63,17 @@ theorem terminal_coefficient_pos (m d : ℕ) (lam : ℚ)
   rcases he with he | he
   · have hu := terminal_odd_factor m k (by omega)
     have hc := correction_terminal_odd_pos k (by omega)
-    have hr := oddTerminalRatio_gt_min m k hmq hkq
+    have hr := oddTauOverC_gt_min m k hmq hkq
     rw [← he] at hu hc
-    apply coeff_pos_of_terminal_ratio m d k lam (oddTerminalRatio m k) h hc _ hu
+    apply coeff_pos_of_terminal_ratio m d k lam (oddTauOverC m k) h hc _ hu
     have heq : (d : ℚ) = 2*(k : ℚ)+1 := by exact_mod_cast he
     simpa only [heq,add_assoc,show (1:ℚ)+1=2 by norm_num] using hr
   · have hu := terminal_even_factor m k (by omega)
     have hc := correction_terminal_even_pos k (by omega)
-    have hr := evenTerminalRatio_gt_min m (k+1) hm (by omega)
+    have hr := evenTauOverC_gt_min m (k+1) hm (by omega)
     push_cast at hr
     rw [← he] at hu hc
-    apply coeff_pos_of_terminal_ratio m d k lam (evenTerminalRatio m (k+1)) h hc _ hu
+    apply coeff_pos_of_terminal_ratio m d k lam (evenTauOverC m (k+1)) h hc _ hu
     have heq : (d : ℚ)+1 = 2*((k : ℚ)+1)+1 := by exact_mod_cast (by omega : d+1 = 2*(k+1)+1)
     simpa only [heq] using hr
 

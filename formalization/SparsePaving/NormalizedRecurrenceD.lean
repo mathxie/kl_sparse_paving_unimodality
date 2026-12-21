@@ -30,7 +30,7 @@ theorem delta_succ_d (d i : ℕ) (hi : 1 ≤ i) (hd : 2*i+3 ≤ d) :
   ring
 
 def differenceTransferD (m d i : ℚ) : ℚ :=
-  m*recurrenceP1 m d i / (i*(d-2*i)*(d-i)*(i+1)*(d-i-1)*(d-i+1)*(d-i+m+1))
+  m*recurrencePd m d i / (i*(d-2*i)*(d-i)*(i+1)*(d-i-1)*(d-i+1)*(d-i+m+1))
 
 def normalizationRatioD (m d i : ℚ) : ℚ :=
   (d+m+1)*(d+m+2)*(d-i-2)*signQuartic (d+1) i /
@@ -51,7 +51,7 @@ theorem uniformDifference_succ_d (m d i : ℕ) (hi : 1 ≤ i) (hd : 2*i+3 ≤ d)
   unfold differenceTransferD indexBoundaryFactor rankBoundaryFactor
   push_cast
   field_simp (disch := linarith only [hiq, hdq, hm0])
-  unfold recurrenceP1
+  unfold recurrencePd
   ring
 
 theorem normalization_succ_d (m d i : ℕ) (hi : 1 ≤ i) (hd : 2*i+3 ≤ d) :
@@ -66,14 +66,14 @@ theorem normalization_succ_d (m d i : ℕ) (hi : 1 ≤ i) (hd : 2*i+3 ≤ d) :
   field_simp (disch := first | exact hQ | linarith only [hiq, hdq, hm0])
 
 theorem transferD_Q (m d i : ℕ) (hi : 1 ≤ i) (hd : 2*i+3 ≤ d) :
-    (((d : ℚ)+m+2)/(d-i+m+1))/normalizationRatioD m d i = recurrenceQ1 m d i := by
+    (((d : ℚ)+m+2)/(d-i+m+1))/normalizationRatioD m d i = recurrenceQd m d i := by
   have hiq : (1 : ℚ) ≤ i := by exact_mod_cast hi
   have hdq : 2*(i : ℚ)+3 ≤ d := by exact_mod_cast hd
   have hm0 : (0 : ℚ) ≤ m := by positivity
   have hQ := signQuartic_ne_zero d i hi hd
   have hQnext := signQuartic_ne_zero (d+1) i hi (by omega)
   norm_num only [Nat.cast_add, Nat.cast_one] at hQnext
-  rw [recurrenceQ1_factored]
+  rw [recurrenceQd_factored]
   unfold normalizationRatioD
   generalize hquartic : signQuartic (d : ℚ) i = q at *
   generalize hquarticNext : signQuartic ((d : ℚ)+1) i = qnext at *
@@ -81,14 +81,14 @@ theorem transferD_Q (m d i : ℕ) (hi : 1 ≤ i) (hd : 2*i+3 ≤ d) :
 
 theorem transferD_R (m d i : ℕ) (hi : 1 ≤ i) (hd : 2*i+3 ≤ d) :
     differenceTransferD m d i * normalizedProduct m d i / normalizationRatioD m d i =
-      recurrenceR1 m d i := by
+      recurrenceRd m d i := by
   have hiq : (1 : ℚ) ≤ i := by exact_mod_cast hi
   have hdq : 2*(i : ℚ)+3 ≤ d := by exact_mod_cast hd
   have hm0 : (0 : ℚ) ≤ m := by positivity
   have hQ := signQuartic_ne_zero d i hi hd
   have hQnext := signQuartic_ne_zero (d+1) i hi (by omega)
   norm_num only [Nat.cast_add, Nat.cast_one] at hQnext
-  rw [recurrenceR1_factored]
+  rw [recurrenceRd_factored]
   unfold differenceTransferD normalizedProduct normalizationRatioD
   generalize hquartic : signQuartic (d : ℚ) i = q at *
   generalize hquarticNext : signQuartic ((d : ℚ)+1) i = qnext at *
@@ -97,8 +97,8 @@ theorem transferD_R (m d i : ℕ) (hi : 1 ≤ i) (hd : 2*i+3 ≤ d) :
 
 /-- The rank recurrence for b, using the coefficients in the proof of `prop:b-rec`. -/
 theorem normalizedDifference_succ_d (m d i : ℕ) (hi : 1 ≤ i) (hd : 2*i+3 ≤ d) :
-    normalizedDifference m (d+1) i = recurrenceQ1 m d i * normalizedDifference m d i +
-      recurrenceR1 m d i := by
+    normalizedDifference m (d+1) i = recurrenceQd m d i * normalizedDifference m d i +
+      recurrenceRd m d i := by
   have hL := ne_of_gt (lambdaMax_pos m d)
   have hD := delta_ne_zero d i hi hd
   have hnext := normalization_succ_d m d i hi hd

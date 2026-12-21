@@ -6,7 +6,7 @@ namespace SparsePaving
 set_option maxRecDepth 16384
 
 def differenceTransferM (m d i : ℚ) : ℚ :=
-  recurrenceP3 m d i / (i*(d-i)*(i+1)*(d-i-1)*(i+m+2)*(d-i+m+1))
+  recurrencePm m d i / (i*(d-i)*(i+1)*(d-i-1)*(i+m+2)*(d-i+m+1))
 
 def normalizationRatioM (m d : ℚ) : ℚ :=
   (d+m+1)*(d+m+2)/((m+1)*(d+m+3))
@@ -26,7 +26,7 @@ theorem uniformDifference_succ_m (m d i : ℕ) (hi : 1 ≤ i) (hd : 2*i+3 ≤ d)
   unfold differenceTransferM indexBoundaryFactor
   push_cast
   field_simp (disch := linarith only [hiq, hdq, hm0])
-  unfold recurrenceP3
+  unfold recurrencePm
   ring
 
 theorem normalizedDifference_mul (m d i : ℕ) (hi : 1 ≤ i) (hd : 2*i+3 ≤ d) :
@@ -41,22 +41,22 @@ theorem normalizationRatioM_pos (m d : ℕ) : 0 < normalizationRatioM m d := by
   positivity
 
 theorem transferM_Q (m d i : ℕ) (hi : 1 ≤ i) (hd : 2*i+3 ≤ d) :
-    (((d : ℚ)+m+2)/(d-i+m+1))/normalizationRatioM m d = recurrenceQ3 m d i := by
+    (((d : ℚ)+m+2)/(d-i+m+1))/normalizationRatioM m d = recurrenceQm m d i := by
   have hiq : (1 : ℚ) ≤ i := by exact_mod_cast hi
   have hdq : 2*(i : ℚ)+3 ≤ d := by exact_mod_cast hd
   have hm0 : (0 : ℚ) ≤ m := by positivity
-  unfold normalizationRatioM recurrenceQ3 recurrenceQ3N recurrenceQ3D
+  unfold normalizationRatioM recurrenceQm recurrenceQmN recurrenceQmD
   field_simp (disch := linarith only [hiq, hdq, hm0])
   ring
 
 theorem transferM_R (m d i : ℕ) (hi : 1 ≤ i) (hd : 2*i+3 ≤ d) :
     differenceTransferM m d i * normalizedProduct m d i / normalizationRatioM m d =
-      recurrenceR3 m d i := by
+      recurrenceRm m d i := by
   have hiq : (1 : ℚ) ≤ i := by exact_mod_cast hi
   have hdq : 2*(i : ℚ)+3 ≤ d := by exact_mod_cast hd
   have hm0 : (0 : ℚ) ≤ m := by positivity
   have hQ := signQuartic_ne_zero d i hi hd
-  rw [recurrenceR3_factored]
+  rw [recurrenceRm_factored]
   unfold differenceTransferM normalizedProduct normalizationRatioM
   generalize hquartic : signQuartic (d : ℚ) i = q at *
   field_simp (disch := first | exact hQ | linarith only [hiq, hdq, hm0])
@@ -64,8 +64,8 @@ theorem transferM_R (m d i : ℕ) (hi : 1 ≤ i) (hd : 2*i+3 ≤ d) :
 
 /-- The corank recurrence for b, using the coefficients in the proof of `prop:b-rec`. -/
 theorem normalizedDifference_succ_m (m d i : ℕ) (hi : 1 ≤ i) (hd : 2*i+3 ≤ d) :
-    normalizedDifference (m+1) d i = recurrenceQ3 m d i * normalizedDifference m d i +
-      recurrenceR3 m d i := by
+    normalizedDifference (m+1) d i = recurrenceQm m d i * normalizedDifference m d i +
+      recurrenceRm m d i := by
   have hL := ne_of_gt (lambdaMax_pos m d)
   have hD := delta_ne_zero d i hi hd
   have hR := ne_of_gt (normalizationRatioM_pos m d)

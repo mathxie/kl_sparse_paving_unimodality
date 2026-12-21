@@ -39,47 +39,47 @@ theorem uniformDifference_succ_i (m d i : ℕ) (hi : 1 ≤ i) (hd : 2*i+5 ≤ d)
   ring
 
 theorem transferI_Q (m d i : ℕ) (hi : 1 ≤ i) (hd : 2*i+5 ≤ d) :
-    (((i:ℚ)-d-m)/(i+2))/normalizationRatioI d i = recurrenceQ2 m d i := by
+    (((i:ℚ)-d-m)/(i+2))/normalizationRatioI d i = recurrenceQi m d i := by
   have hiq : (1:ℚ) ≤ i := by exact_mod_cast hi
   have hdq : 2*(i:ℚ)+5 ≤ d := by exact_mod_cast hd
   have hm0 : (0:ℚ) ≤ m := by positivity
   have hQ := signQuartic_ne_zero d i hi (by omega)
   have hQnext := signQuartic_ne_zero d (i+1) (by omega) (by omega)
   push_cast at hQnext
-  have hden : recurrenceQ2D m d i =
+  have hden : recurrenceQiD m d i =
       ((i:ℚ)+2)*(d-2*i-2)*(d-2*i-1)*(d-i+1)*signQuartic d (i+1) := by
-    unfold recurrenceQ2D signQuartic
+    unfold recurrenceQiD signQuartic
     ring
-  unfold recurrenceQ2
+  unfold recurrenceQi
   rw [hden]
   unfold normalizationRatioI
   field_simp (disch := first | exact hQ | exact hQnext | linarith only [hiq,hdq,hm0])
-  dsimp [recurrenceQ2N,signQuartic]
+  dsimp [recurrenceQiN,signQuartic]
   ring
 
 theorem transferI_R (m d i : ℕ) (hi : 1 ≤ i) (hd : 2*i+5 ≤ d) :
     differenceTransferI m d i * normalizedProduct m d i / normalizationRatioI d i =
-      recurrenceR2 m d i := by
+      recurrenceRi m d i := by
   have hiq : (1:ℚ) ≤ i := by exact_mod_cast hi
   have hdq : 2*(i:ℚ)+5 ≤ d := by exact_mod_cast hd
   have hm0 : (0:ℚ) ≤ m := by positivity
   have hQ := signQuartic_ne_zero d i hi (by omega)
   have hQnext := signQuartic_ne_zero d (i+1) (by omega) (by omega)
   push_cast at hQnext
-  have hden : recurrenceR2D m d i =
+  have hden : recurrenceRiD m d i =
       4*((d:ℚ)-2*i-2)*(d-2*i-1)*signQuartic d (i+1)*(i+m)*(i+m+1)*(i+m+2) := by
-    unfold recurrenceR2D signQuartic
+    unfold recurrenceRiD signQuartic
     ring
-  unfold recurrenceR2
+  unfold recurrenceRi
   rw [hden]
   unfold differenceTransferI normalizedProduct normalizationRatioI
   field_simp (disch := first | exact hQ | exact hQnext | linarith only [hiq,hdq,hm0])
-  dsimp [recurrenceR2N,signQuartic]
+  dsimp [recurrenceRiN,signQuartic]
   ring
 
 theorem normalizedDifference_succ_i (m d i : ℕ) (hi : 1 ≤ i) (hd : 2*i+5 ≤ d) :
-    normalizedDifference m d (i+1) = recurrenceQ2 m d i * normalizedDifference m d i +
-      recurrenceR2 m d i := by
+    normalizedDifference m d (i+1) = recurrenceQi m d i * normalizedDifference m d i +
+      recurrenceRi m d i := by
   have hL := ne_of_gt (lambdaMax_pos m d)
   have hD := delta_ne_zero d i hi (by omega)
   have hnext := delta_succ_i d i hi hd

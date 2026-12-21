@@ -5,32 +5,32 @@ import SparsePaving.RecurrenceCertificates
 /-! Induction on the unbounded regions in Lemma `lem:b-inductive`. -/
 namespace SparsePaving
 
-theorem recurrenceQ3_pos (m d i : ℕ) (hi : i ≤ d) : 0 < recurrenceQ3 m d i := by
+theorem recurrenceQm_pos (m d i : ℕ) (hi : i ≤ d) : 0 < recurrenceQm m d i := by
   have hid : (i : ℚ) ≤ d := by exact_mod_cast hi
   have hm : (0 : ℚ) ≤ m := by positivity
-  unfold recurrenceQ3 recurrenceQ3N recurrenceQ3D
+  unfold recurrenceQm recurrenceQmN recurrenceQmD
   apply div_pos
   · positivity
   · exact mul_pos (by positivity) (by linarith)
 
 theorem normalizedDifference_step_m (m d i : ℕ) (hi : 1 ≤ i) (hd : 2*i+3 ≤ d)
     (h : 1 < normalizedDifference m d i)
-    (hc : 1 < recurrenceQ3 m d i + recurrenceR3 m d i) :
+    (hc : 1 < recurrenceQm m d i + recurrenceRm m d i) :
     1 < normalizedDifference (m+1) d i := by
   rw [normalizedDifference_succ_m m d i hi hd]
-  exact affine_step_gt_one h.le (recurrenceQ3_pos m d i (by omega)) hc
+  exact affine_step_gt_one h.le (recurrenceQm_pos m d i (by omega)) hc
 
 theorem normalizedDifference_induct_m (m₀ d i : ℕ) (hi : 1 ≤ i) (hd : 2*i+3 ≤ d)
     (hbase : 1 < normalizedDifference m₀ d i)
-    (hstep : ∀ m, m₀ ≤ m → 1 < recurrenceQ3 m d i + recurrenceR3 m d i) :
+    (hstep : ∀ m, m₀ ≤ m → 1 < recurrenceQm m d i + recurrenceRm m d i) :
     ∀ m, m₀ ≤ m → 1 < normalizedDifference m d i := by
   intro m hm
   induction m, hm using Nat.le_induction with
   | base => exact hbase
   | succ m hm ih => exact normalizedDifference_step_m m d i hi hd ih (hstep m hm)
 
-theorem recurrenceQ1_pos_increasing (m d i : ℕ)
-    (hm : 4 ≤ m) (hi : 2 ≤ i) (hd : 3*i+3 ≤ d) : 0 < recurrenceQ1 m d i := by
+theorem recurrenceQd_pos_increasing (m d i : ℕ)
+    (hm : 4 ≤ m) (hi : 2 ≤ i) (hd : 3*i+3 ≤ d) : 0 < recurrenceQd m d i := by
   have hmq : (4 : ℚ) ≤ m := by exact_mod_cast hm
   have hiq : (2 : ℚ) ≤ i := by exact_mod_cast hi
   have hdq : 3*(i : ℚ)+3 ≤ d := by exact_mod_cast hd
@@ -42,10 +42,10 @@ theorem recurrenceQ1_pos_increasing (m d i : ℕ)
 theorem normalizedDifference_step_d (m d i : ℕ)
     (hm : 4 ≤ m) (hi : 2 ≤ i) (hd : 3*i+3 ≤ d)
     (h : 1 < normalizedDifference m d i)
-    (hc : 1 < recurrenceQ1 m d i + recurrenceR1 m d i) :
+    (hc : 1 < recurrenceQd m d i + recurrenceRd m d i) :
     1 < normalizedDifference m (d+1) i := by
   rw [normalizedDifference_succ_d m d i (by omega) (by omega)]
-  exact affine_step_gt_one h.le (recurrenceQ1_pos_increasing m d i hm hi hd) hc
+  exact affine_step_gt_one h.le (recurrenceQd_pos_increasing m d i hm hi hd) hc
 
 theorem increasing_at_i_two (m d : ℕ) (hm : 3 ≤ m) (hd : 10 ≤ d) :
     1 < normalizedDifference m d 2 := by
@@ -121,7 +121,7 @@ theorem decreasing_at_3i1 (m i : ℕ) (hm : 3 ≤ m) (hi : 6 ≤ i) :
 
 theorem decreasing_affine_bound (m d i : ℕ)
     (hm : 3 ≤ m) (hd16 : 16 ≤ d) (hi : d ≤ 3*i) (hd : 2*i+3 ≤ d) :
-    1 < recurrenceQ3 m d i + recurrenceR3 m d i := by
+    1 < recurrenceQm m d i + recurrenceRm m d i := by
   have hmq : (3 : ℚ) ≤ m := by exact_mod_cast hm
   have hiq : (d : ℚ) ≤ 3*i := by exact_mod_cast hi
   have hdq : 2*(i : ℚ)+3 ≤ d := by exact_mod_cast hd

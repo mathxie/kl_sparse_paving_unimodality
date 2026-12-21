@@ -8,9 +8,9 @@ set_option maxRecDepth 16384
 def fixedB_9_3 (m : ℚ) : ℚ := (21 * m * (11 + m) * (130 + (3 * (m ^ 2)) + (39 * m))) / (58 * (3 + m) * (4 + m) * (5 + m) * (6 + m))
 
 theorem fixedB_9_3_recurrence (m : ℚ) (hm : 0 ≤ m) :
-    fixedB_9_3 (m+1) = recurrenceQ3 m 9 3 * fixedB_9_3 m + recurrenceR3 m 9 3 := by
-  rw [recurrenceR3_factored]
-  norm_num [fixedB_9_3, recurrenceQ3, recurrenceQ3N, recurrenceQ3D, signQuartic, recurrenceP3]
+    fixedB_9_3 (m+1) = recurrenceQm m 9 3 * fixedB_9_3 m + recurrenceRm m 9 3 := by
+  rw [recurrenceRm_factored]
+  norm_num [fixedB_9_3, recurrenceQm, recurrenceQmN, recurrenceQmD, signQuartic, recurrencePm]
   field_simp (disch := first | positivity | linarith only [hm])
   ring
 

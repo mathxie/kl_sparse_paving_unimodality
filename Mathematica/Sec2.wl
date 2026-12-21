@@ -6,7 +6,7 @@ Module[
   {m, d, i, h, n, j, t, p, r, k, s, fac, f, choose, v, u1, ratio,
    ell, shift, z, y, em, ed, vi, term, omega, rho, g, delta,
    lambdaMax, theta, lambda, scale, diff, u, b, hh, kd, km,
-   q1, q2, q3, r1, r2, r3, transfer, transferI, co, rest, advance,
+   qd, qi, qm, rd, ri, rm, transfer, transferI, co, rest, advance,
    positive, x, w, a, inc, domain, signG},
 
   (* f[a+s] represents (a+s)!, with the symbolic part a left as fac[a].
@@ -137,23 +137,23 @@ Module[
     zeroQ[(n-i+1)/(i+1) ed/scale - kd] &&
     zeroQ[(n-i+1)/(i+1) em/scale - km]];
 
-  q1 = (d-2 i) (j+2) (n+3) g[d, i]/((j-2) (n+1) (n-i+1) g[d+1, i]);
-  q2 = -(i+1) (i+3) (j-3) (n-i) g[d, i]/
+  qd = (d-2 i) (j+2) (n+3) g[d, i]/((j-2) (n+1) (n-i+1) g[d+1, i]);
+  qi = -(i+1) (i+3) (j-3) (n-i) g[d, i]/
     ((i+2) (d-2 i-2) (d-2 i-1) (j+1) g[d, i+1]);
-  q3 = (m+1) (n+3)/((n+1) (n-i+1));
-  r1 = (hh /. d -> d+1) - q1 (hh+kd);
-  r2 = (hh /. i -> i+1) + (i+1)/(n-i) q2 hh;
-  r3 = (hh /. m -> m+1) - q3 (hh+km);
+  qm = (m+1) (n+3)/((n+1) (n-i+1));
+  rd = (hh /. d -> d+1) - qd (hh+kd);
+  ri = (hh /. i -> i+1) + (i+1)/(n-i) qi hh;
+  rm = (hh /. m -> m+1) - qm (hh+km);
 
   (* HomogeneousSigns.lean. The sign of G(r,k) is positive
      exactly when r >= 3k+2. Only linear integer comparisons remain
      after removing the positive factors of the Q's. *)
   signG[r_, k_] := r >= 3 k+2;
-  check["2. Signs of Q1, Q2 and Q3",
-    positive[(Cancel[q1 g[d+1, i]/g[d, i]] /. domain) /. m -> m+1] &&
-    positive[Cancel[-q2 g[d, i+1]/g[d, i]] /.
+  check["2. Signs of Qd, Qi and Qm",
+    positive[(Cancel[qd g[d+1, i]/g[d, i]] /. domain) /. m -> m+1] &&
+    positive[Cancel[-qi g[d, i+1]/g[d, i]] /.
       {d -> 2 (x+1)+5+w, i -> x+1, m -> m+1}] &&
-    positive[(q3 /. domain) /. m -> m+1] &&
+    positive[(qm /. domain) /. m -> m+1] &&
     Resolve[ForAll[{d, i}, Equivalent[Xor[signG[d, i], signG[d+1, i]],
       d == 3 i+1]], Integers] &&
     Resolve[ForAll[{d, i}, Equivalent[Xor[signG[d, i], signG[d, i+1]],
@@ -171,16 +171,16 @@ Module[
     zeroQ[(transferI /. diff -> -(n+1) u/(i+1)+p) -
       (-(n+1)/(i+2) ((i-n)/(i+1) u+p)+t)]];
   check["2. Rank recurrence for b",
-    zeroQ[co scale/advance[scale, d] - q1] &&
+    zeroQ[co scale/advance[scale, d] - qd] &&
     zeroQ[(transfer /. {diff -> 0, p -> vi, rest -> ed, t -> advance[vi, d]})/
-      advance[scale, d] - r1]];
+      advance[scale, d] - rd]];
   check["2. Index recurrence for b",
-    zeroQ[-(n-i)/(i+2) scale/advance[scale, i] - q2] &&
+    zeroQ[-(n-i)/(i+2) scale/advance[scale, i] - qi] &&
     zeroQ[(transferI /. {diff -> 0, p -> vi, t -> advance[vi, i]})/
-      advance[scale, i] - r2]];
+      advance[scale, i] - ri]];
   check["2. Corank recurrence for b",
-    zeroQ[co scale/advance[scale, m] - q3] &&
+    zeroQ[co scale/advance[scale, m] - qm] &&
     zeroQ[(transfer /. {diff -> 0, p -> vi, rest -> em, t -> advance[vi, m]})/
-      advance[scale, m] - r3]];
+      advance[scale, m] - rm]];
 ];
 True

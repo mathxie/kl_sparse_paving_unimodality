@@ -1,4 +1,4 @@
-(* Section 5. Compare T_{m,d}/Binomial[m+d,m] with the two branches
+(* Section 5. Compare \tau(m,d)/Binomial[m+d,m] with the two branches
    of the upper bound for the number of circuit-hyperplanes. *)
 Module[{m,k,x,y,j,t,term,ratio,odd,even,g,f,p,q,positive},
   positive[a_] := PolynomialQ[a,{x,y}] &&

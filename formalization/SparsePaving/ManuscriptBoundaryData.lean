@@ -7,9 +7,9 @@ namespace SparsePaving
 set_option maxHeartbeats 2000000
 set_option maxRecDepth 16384
 
-def boundaryL (d m : ℚ) : ℚ := (m+d+2)/(2*(d+1))
-def boundaryT (d m : ℚ) : ℚ := (m+d+2)/(2*(m+1))
-def boundaryDen (i m : ℚ) : ℚ := (((2 * i) + (2 * m)) * (1 + i + m) * (-2 + (3 * i) + (8 * (i ^ 2))) * (2 + i + m) * (2 + m + (2 * i)) * (2 + m + (3 * i)))
+def boundaryThetaMinus (d m : ℚ) : ℚ := (m+d+2)/(2*(d+1))
+def boundaryThetaPlus (d m : ℚ) : ℚ := (m+d+2)/(2*(m+1))
+def boundaryLambda (i m : ℚ) : ℚ := (((2 * i) + (2 * m)) * (1 + i + m) * (-2 + (3 * i) + (8 * (i ^ 2))) * (2 + i + m) * (2 + m + (2 * i)) * (2 + m + (3 * i)))
 
 def boundaryP0 (i : ℚ) : ℚ := (i * ((1 + i) ^ 2) * (2 + i) * (-22 + (-15 * i) + (60 * (i ^ 3)) + (64 * (i ^ 2))))
 
@@ -21,7 +21,7 @@ def boundaryP3 (i : ℚ) : ℚ := ((1 + i) * (2 + (-70 * (i ^ 3)) + (-44 * (i ^ 
 
 def boundaryP4 (i : ℚ) : ℚ := (-2 * i * (-2 + (3 * i) + (8 * (i ^ 2))))
 
-def boundaryP (i m : ℚ) : ℚ :=
+def boundaryPhi (i m : ℚ) : ℚ :=
   boundaryQuartic (boundaryP0 i) (boundaryP1 i) (boundaryP2 i) (boundaryP3 i) (boundaryP4 i) m
 
 def boundaryS (i m : ℚ) : ℚ := ((-122 * (i ^ 6)) + (-80 * (i ^ 2)) + (-56 * i) + (-48 * (i ^ 7)) + (70 * (i ^ 5)) + (178 * (i ^ 3)) + (346 * (i ^ 4)) + (m * (-8 + (-112 * i) + (-60 * (i ^ 2)) + (-52 * (i ^ 6)) + (14 * (i ^ 5)) + (347 * (i ^ 3)) + (369 * (i ^ 4)) + (m * (-16 + (-60 * i) + (30 * (i ^ 5)) + (36 * (i ^ 6)) + (44 * (i ^ 2)) + (56 * (i ^ 4)) + (159 * (i ^ 3)) + (m * (-10 + (-4 * (i ^ 4)) + (-3 * i) + (24 * (i ^ 5)) + (35 * (i ^ 2)) + (m * (-2 + (-6 * (i ^ 3)) + (3 * i) + (4 * (i ^ 2)) + (4 * (i ^ 4)))))))))))
@@ -36,14 +36,14 @@ def boundaryS3 (i : ℚ) : ℚ := (-18 + (24 * (i ^ 3)) + (3 * i * (-5 + (29 * i
 
 def boundaryS4 (i : ℚ) : ℚ := ((-1 + (2 * i)) * (2 + i + (2 * (i ^ 2) * (-1 + i))))
 
-theorem boundaryP_at_two (i : ℚ) :
-    boundaryP i 2 = ((2 + i) * (24 + (2 * i) + (453 * (i ^ 4)) + ((i ^ 2) * (-657 + (908 * (i ^ 3)))) + ((i ^ 3) * (-886 + (276 * (i ^ 3)))))) := by
-  unfold boundaryP boundaryQuartic boundaryP0 boundaryP1 boundaryP2 boundaryP3 boundaryP4
+theorem boundaryPhi_at_two (i : ℚ) :
+    boundaryPhi i 2 = ((2 + i) * (24 + (2 * i) + (453 * (i ^ 4)) + ((i ^ 2) * (-657 + (908 * (i ^ 3)))) + ((i ^ 3) * (-886 + (276 * (i ^ 3)))))) := by
+  unfold boundaryPhi boundaryQuartic boundaryP0 boundaryP1 boundaryP2 boundaryP3 boundaryP4
   ring
 
-theorem boundaryP_at_three_i (i : ℚ) :
-    boundaryP i (3*i) = (4 * i * (1 + (2 * i)) * (1 + (3 * i)) * (-8 + (-67 * (i ^ 4)) + (-50 * (i ^ 3)) + (-22 * i) + (3 * (i ^ 2)) + (54 * (i ^ 5)))) := by
-  unfold boundaryP boundaryQuartic boundaryP0 boundaryP1 boundaryP2 boundaryP3 boundaryP4
+theorem boundaryPhi_at_three_i (i : ℚ) :
+    boundaryPhi i (3*i) = (4 * i * (1 + (2 * i)) * (1 + (3 * i)) * (-8 + (-67 * (i ^ 4)) + (-50 * (i ^ 3)) + (-22 * i) + (3 * (i ^ 2)) + (54 * (i ^ 5)))) := by
+  unfold boundaryPhi boundaryQuartic boundaryP0 boundaryP1 boundaryP2 boundaryP3 boundaryP4
   ring
 
 theorem boundaryS_translate (i y : ℚ) :
@@ -82,22 +82,22 @@ theorem boundaryP4_neg (i : ℚ) (hi : 2 ≤ i) : 0 < -boundaryP4 i := by
   rw [he]
   positivity
 
-theorem boundaryP_two_pos (i : ℚ) (hi : 2 ≤ i) : 0 < boundaryP i 2 := by
+theorem boundaryPhi_two_pos (i : ℚ) (hi : 2 ≤ i) : 0 < boundaryPhi i 2 := by
   let a := i-2
   have ha : 0 ≤ a := by dsimp [a]; linarith
-  have he : boundaryP i 2 = (177120 + (a * (551760 + (a * (701986 + (a * (476651 + (a * (187590 + (a * (42973 + (a * (5324 + (276 * a)))))))))))))) := by
+  have he : boundaryPhi i 2 = (177120 + (a * (551760 + (a * (701986 + (a * (476651 + (a * (187590 + (a * (42973 + (a * (5324 + (276 * a)))))))))))))) := by
     dsimp [a]
-    unfold boundaryP boundaryQuartic boundaryP0 boundaryP1 boundaryP2 boundaryP3 boundaryP4
+    unfold boundaryPhi boundaryQuartic boundaryP0 boundaryP1 boundaryP2 boundaryP3 boundaryP4
     ring
   rw [he]
   positivity
 
-theorem boundaryP_three_i_pos (i : ℚ) (hi : 2 ≤ i) : 0 < boundaryP i (3*i) := by
+theorem boundaryPhi_three_i_pos (i : ℚ) (hi : 2 ≤ i) : 0 < boundaryPhi i (3*i) := by
   let a := i-2
   have ha : 0 ≤ a := by dsimp [a]; linarith
-  have he : boundaryP i (3*i) = (60480 + (a * (518832 + (a * (1294176 + (a * (1601108 + (a * (1151612 + (a * (507172 + (a * (135436 + (a * (20208 + (1296 * a)))))))))))))))) := by
+  have he : boundaryPhi i (3*i) = (60480 + (a * (518832 + (a * (1294176 + (a * (1601108 + (a * (1151612 + (a * (507172 + (a * (135436 + (a * (20208 + (1296 * a)))))))))))))))) := by
     dsimp [a]
-    unfold boundaryP boundaryQuartic boundaryP0 boundaryP1 boundaryP2 boundaryP3 boundaryP4
+    unfold boundaryPhi boundaryQuartic boundaryP0 boundaryP1 boundaryP2 boundaryP3 boundaryP4
     ring
   rw [he]
   positivity
@@ -152,14 +152,14 @@ theorem boundaryS4_pos (i : ℚ) (hi : 2 ≤ i) : 0 < boundaryS4 i := by
   rw [he]
   positivity
 
-theorem boundaryDen_pos (i m : ℚ) (hi : 2 ≤ i) (hm : 2 ≤ m) :
-    0 < boundaryDen i m := by
+theorem boundaryLambda_pos (i m : ℚ) (hi : 2 ≤ i) (hm : 2 ≤ m) :
+    0 < boundaryLambda i m := by
   have hi0 : 0 < i := by linarith
   have hm0 : 0 < m := by linarith
   have hq : 0 < 8*i^2+3*i-2 := by nlinarith [sq_nonneg i]
-  have he : boundaryDen i m =
+  have he : boundaryLambda i m =
       2*(i+m)*(i+m+1)*(i+m+2)*(2*i+m+2)*(3*i+m+2)*(8*i^2+3*i-2) := by
-    unfold boundaryDen
+    unfold boundaryLambda
     ring
   rw [he]
   positivity
@@ -170,25 +170,25 @@ theorem boundary_signQuartic (i : ℚ) :
   ring
 
 theorem boundary_residual_left (i m : ℚ) (hi : 2 ≤ i) (hm : 2 ≤ m) :
-    recurrenceQ3 m (3*i+1) i * boundaryL (3*i+1) m +
-      recurrenceR3 m (3*i+1) i - boundaryL (3*i+1) (m+1) =
-    (3*i+m+4)*boundaryP i m/((3*i+2)*boundaryDen i m) := by
+    recurrenceQm m (3*i+1) i * boundaryThetaMinus (3*i+1) m +
+      recurrenceRm m (3*i+1) i - boundaryThetaMinus (3*i+1) (m+1) =
+    (3*i+m+4)*boundaryPhi i m/((3*i+2)*boundaryLambda i m) := by
   have hi0 : 0 < i := by linarith
   have hq : 0 < 8*i^2+3*i-2 := by nlinarith [sq_nonneg i]
-  rw [recurrenceR3_factored, boundary_signQuartic]
-  unfold recurrenceQ3 recurrenceQ3N recurrenceQ3D recurrenceP3 boundaryL boundaryP boundaryDen
+  rw [recurrenceRm_factored, boundary_signQuartic]
+  unfold recurrenceQm recurrenceQmN recurrenceQmD recurrencePm boundaryThetaMinus boundaryPhi boundaryLambda
   unfold boundaryQuartic boundaryP0 boundaryP1 boundaryP2 boundaryP3 boundaryP4
   field_simp (disch := first | positivity | linarith only [hi, hm, hq])
   ring
 
 theorem boundary_residual_right (i m : ℚ) (hi : 2 ≤ i) (hm : 2 ≤ m) :
-    recurrenceQ3 m (3*i+1) i * boundaryT (3*i+1) m +
-      recurrenceR3 m (3*i+1) i - boundaryT (3*i+1) (m+1) =
-    (3*i+m+4)*boundaryS i m/((m+2)*boundaryDen i m) := by
+    recurrenceQm m (3*i+1) i * boundaryThetaPlus (3*i+1) m +
+      recurrenceRm m (3*i+1) i - boundaryThetaPlus (3*i+1) (m+1) =
+    (3*i+m+4)*boundaryS i m/((m+2)*boundaryLambda i m) := by
   have hi0 : 0 < i := by linarith
   have hq : 0 < 8*i^2+3*i-2 := by nlinarith [sq_nonneg i]
-  rw [recurrenceR3_factored, boundary_signQuartic]
-  unfold recurrenceQ3 recurrenceQ3N recurrenceQ3D recurrenceP3 boundaryT boundaryS boundaryDen
+  rw [recurrenceRm_factored, boundary_signQuartic]
+  unfold recurrenceQm recurrenceQmN recurrenceQmD recurrencePm boundaryThetaPlus boundaryS boundaryLambda
   field_simp (disch := first | positivity | linarith only [hi, hm, hq])
   ring
 

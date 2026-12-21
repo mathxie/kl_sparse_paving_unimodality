@@ -8,18 +8,18 @@ readFormulas[path_] := Module[
   If[!ListQ[lines], bad["cannot open file"]];
   rows = StringSplit[#, {" ", "="}] & /@ lines;
   ids = {"v-def","u-shift-m","u-shift-d","u-shift-i","quartic-G",
-    "H-compact","Kd-compact","Km-compact","Q1-compact","Q2-compact",
-    "Q3-compact","R1-compact","R2-compact","R3-compact","b-rec-d","b-rec-m","b-rec-i","alpha","beta"};
+    "H-compact","Kd-compact","Km-compact","Qd-compact","Qm-compact",
+    "Qi-compact","Rd-compact","Rm-compact","Ri-compact","b-rec-d","b-rec-m","b-rec-i","alpha","beta"};
   expected = {"v_h(m,d,i)","u(m+1,d,i)","u(m,d+1,i)","u(m,d,i+1)","G(d,i)",
-    "H(m,d,i)","K_d(m,d,i)","K_m(m,d,i)","Q_1(m,d,i)","Q_2(m,d,i)","Q_3(m,d,i)",
-    "R_1(m,d,i)","R_2(m,d,i)","R_3(m,d,i)","b(m,d+1,i)","b(m+1,d,i)","b(m,d,i+1)","\\alpha(i)","\\beta(i)"};
+    "H(m,d,i)","K_d(m,d,i)","K_m(m,d,i)","Q_d(m,d,i)","Q_m(m,d,i)","Q_i(m,d,i)",
+    "R_d(m,d,i)","R_m(m,d,i)","R_i(m,d,i)","b(m,d+1,i)","b(m+1,d,i)","b(m,d,i+1)","\\alpha(i)","\\beta(i)"};
   If[Dimensions[rows] =!= {Length[ids],3} || rows[[All,1]] =!= ids ||
      rows[[All,2]] =!= expected, bad["check labels and left sides"]];
 
   parse[str_] := Module[{tokens, at = 1, peek, take, need, expr, product, atom,
       vars = <|"d"->d, "i"->i, "m"->m, "h"->h, "n"->m+d|>, answer},
     tokens = DeleteCases[StringCases[str, "\\frac" | "\\binom" | "K_d" | "K_m" |
-      (("Q_"|"R_") ~~ DigitCharacter) | DigitCharacter.. | _],"*"];
+      (("Q_"|"R_") ~~ ("d"|"m"|"i")) | DigitCharacter.. | _],"*"];
     peek[] := If[at > Length[tokens], "end", tokens[[at]]];
     take[] := With[{item = peek[]}, at++; item];
     need[t_] := If[take[] =!= t, bad[name <> " expected " <> t]];
@@ -79,7 +79,7 @@ readFormulas[path_] := Module[
         bad[prefix]];
       poly[body[prefix<>"N"]]/poly[body[prefix<>"D"]]];
     Do[AssociateTo[formulas,("lean-"<>key)->frac[key]],
-      {key,{"Q1","R1","Q2","R2","Q3","R3"}}];
+      {key,{"Qd","Rd","Qi","Ri","Qm","Rm"}}];
     Do[parts = StringSplit[body[key],"/"];
        If[Length[parts]!=2,bad[key]];
        AssociateTo[formulas,key->(poly[First[parts]]/poly[Last[parts]])],

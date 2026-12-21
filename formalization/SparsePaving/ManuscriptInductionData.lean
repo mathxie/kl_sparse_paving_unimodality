@@ -7,13 +7,13 @@ def manuscriptCorankN (m d i : ℚ) : ℚ := ((-316 * (i ^ 3)) + (-268 * (i ^ 2)
 
 theorem manuscript_corank_residual (m d i : ℚ) (hm : 0 ≤ m)
     (hi : 1 ≤ i) (hd : 2*i+3 ≤ d) (hQ : signQuartic d i ≠ 0) :
-    recurrenceQ3 m d i + recurrenceR3 m d i - 1 =
+    recurrenceQm m d i + recurrenceRm m d i - 1 =
       manuscriptCorankN m d i /
         (4*(i+m)*(i+m+1)*(i+m+2)*(m+d+1)*(m+d-i+1)*signQuartic d i) := by
-  rw [recurrenceR3_factored]
-  unfold recurrenceQ3 recurrenceQ3N recurrenceQ3D
+  rw [recurrenceRm_factored]
+  unfold recurrenceQm recurrenceQmN recurrenceQmD
   field_simp (disch := first | exact hQ | linarith only [hm,hi,hd])
-  unfold manuscriptCorankN recurrenceP3 signQuartic
+  unfold manuscriptCorankN recurrencePm signQuartic
   ring
 
 theorem manuscript_corank_increasing_numerator (a b c : ℚ) (ha : 0 ≤ a) (hb : 0 ≤ b) (hc : 0 ≤ c) :
@@ -43,16 +43,16 @@ theorem manuscript_corank_decreasing_quartic (a b : ℚ) (ha : 0 ≤ a) (hb : 0 
   linarith only [hp]
 
 theorem manuscript_corank_critical_certificate (a b : ℚ) (ha : 0 ≤ a) (hb : 0 ≤ b) :
-    1 < recurrenceQ3 ((a+1)+3+b) (3*(a+1)+2) (a+1) + recurrenceR3 ((a+1)+3+b) (3*(a+1)+2) (a+1) := by
-  have he : recurrenceQ3 ((a+1)+3+b) (3*(a+1)+2) (a+1) + recurrenceR3 ((a+1)+3+b) (3*(a+1)+2) (a+1) - 1 =
+    1 < recurrenceQm ((a+1)+3+b) (3*(a+1)+2) (a+1) + recurrenceRm ((a+1)+3+b) (3*(a+1)+2) (a+1) := by
+  have he : recurrenceQm ((a+1)+3+b) (3*(a+1)+2) (a+1) + recurrenceRm ((a+1)+3+b) (3*(a+1)+2) (a+1) - 1 =
       (9900 + (a * (30900 + (a * (37136 + (a * (22404 + (a * (7244 + (a * (1200 + (a * (80 + (32 * b))) + (b * (676 + (48 * b))))) + (b * (5136 + (b * (672 + (18 * b))))))) + (b * (18735 + (b * (3412 + (b * (179 + (2 * b))))))))) + (b * (35008 + (b * (7838 + (b * (579 + (13 * b))))))))) + (b * (31691 + (b * (8047 + (b * (706 + (20 * b))))))))) + (b * (10770 + (b * (2943 + (b * (282 + (9 * b)))))))) / (3 * (5 + b + (2 * a)) * (6 + b + (2 * a)) * (7 + b + (2 * a)) * (9 + b + (3 * a)) * (10 + b + (4 * a))) := by
-    rw [recurrenceR3_factored]
+    rw [recurrenceRm_factored]
     have hQ : signQuartic (3*(a+1)+2) (a+1) = 3*(a+1)*(a+2) := by unfold signQuartic; ring
     rw [hQ]
-    unfold recurrenceQ3 recurrenceQ3N recurrenceQ3D recurrenceP3
+    unfold recurrenceQm recurrenceQmN recurrenceQmD recurrencePm
     field_simp (disch := first | positivity | linarith only [ha,hb])
     ring
-  have hp : 0 < recurrenceQ3 ((a+1)+3+b) (3*(a+1)+2) (a+1) + recurrenceR3 ((a+1)+3+b) (3*(a+1)+2) (a+1) - 1 := by
+  have hp : 0 < recurrenceQm ((a+1)+3+b) (3*(a+1)+2) (a+1) + recurrenceRm ((a+1)+3+b) (3*(a+1)+2) (a+1) - 1 := by
     rw [he]
     positivity
   linarith only [hp]

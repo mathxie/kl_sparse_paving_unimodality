@@ -36,6 +36,25 @@ The names below are in the namespace `SparsePaving`. In the paper $m$ denotes th
 
 The earlier `paper_strict_iff` is the high-rank step. Use `paper_strict_iff_all_ranks` for the full theorem. The parameter bound `Admissible` alone does not imply that the parameters occur for a matroid.
 
+## Notation in the manuscript
+
+The subscript on each recurrence coefficient specifies which argument increases by one. In particular, $Q_m$ acts on the corank and $Q_i$ acts on the coefficient index. The arguments of all six functions in Lean are `m d i`, in that order.
+
+| Manuscript | Lean | Definitions |
+|---|---|---|
+| $Q_d,R_d$ in (2.28) | `recurrenceQd`, `recurrenceRd` | [Rank shift](SparsePaving/RecurrenceCoefficients.lean) |
+| $Q_m,R_m$ in (2.29) | `recurrenceQm`, `recurrenceRm` | [Corank shift](SparsePaving/RecurrenceCoefficients.lean) |
+| $Q_i,R_i$ in (2.30) | `recurrenceQi`, `recurrenceRi` | [Index shift](SparsePaving/IndexRecurrenceData.lean) |
+| $\theta_d^-,\theta_d^+,\Lambda_i$ | `boundaryThetaMinus`, `boundaryThetaPlus`, `boundaryLambda` | [Boundary formulas](SparsePaving/ManuscriptBoundaryData.lean) |
+| $\Phi_i,S_i$ | `boundaryPhi`, `boundaryS` | [Quartics in the corank](SparsePaving/ManuscriptBoundaryData.lean) |
+| $\gamma,\sigma$ | `boundaryGamma`, `boundarySigma` | [Product formula for the second quartic](SparsePaving/ManuscriptNotation.lean) |
+| $\nu(m,d)$ | `secondNu m d` | [First two positive indices](SparsePaving/SecondCoefficient.lean) |
+| $I(i),\mu(i)$ | `criticalI i`, `criticalMu i` | [Critical interval and first corank step](SparsePaving/CriticalSandwich.lean) |
+| $\tau(m,d)$ | `terminalTau m d` | [Terminal ratio](SparsePaving/ManuscriptNotation.lean) |
+| $f_k(m),g(m)$ | `terminalF k m`, `terminalG k m` | [Bounds for even rank](SparsePaving/ManuscriptTerminalBounds.lean) |
+
+The symbols `boundaryP0` through `boundaryP4` denote the five coefficients of $\Phi_i$. In Section 5, $C=\binom{m+d}{m}$. The functions `oddTauOverC m k` and `evenTauOverC m k` give $\tau(m,d)/C$ at $d=2k+1$ and $d=2k$, respectively. The theorems `terminalTau_odd` and `terminalTau_even` recover the unnormalized ratio. The even theorem writes the rank as $2k+2$ to keep the last index equal to $k$.
+
 ## Hypotheses
 
 [PaperInputs](SparsePaving/PaperTheorems.lean) makes the following assumptions about a matroid polynomial family $K$ and a uniform polynomial family $U$.

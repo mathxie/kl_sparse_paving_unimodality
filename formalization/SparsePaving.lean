@@ -1,3 +1,4 @@
+import SparsePaving.ManuscriptNotation
 import SparsePaving.Basic
 import SparsePaving.Shape
 import SparsePaving.Quartic

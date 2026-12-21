@@ -26,33 +26,33 @@ private theorem common_four (h : SeparatedFamily E 5 S)
   rw [card_sdiff_of_subset hfb, (h.1 B hb).2, hF] at hle
   omega
 
-private def through (S : Finset (Finset ℕ)) (T : Finset ℕ) :=
-  S.filter (fun B => T ⊆ B)
+private def through (S : Finset (Finset ℕ)) (X : Finset ℕ) :=
+  S.filter (fun B => X ⊆ B)
 
-private def coveredPoints (S : Finset (Finset ℕ)) (T : Finset ℕ) :=
-  (through S T).biUnion (fun B => B \ T)
+private def coveredPoints (S : Finset (Finset ℕ)) (X : Finset ℕ) :=
+  (through S X).biUnion (fun B => B \ X)
 
 /-- The two remaining points of the blocks through a triple form disjoint pairs. -/
 private theorem covered_pairs (h : SeparatedFamily E 5 S)
-    {T : Finset ℕ} (ht : T.card = 3) :
-    coveredPoints S T ⊆ E \ T ∧ (coveredPoints S T).card = (through S T).card * 2 := by
+    {X : Finset ℕ} (ht : X.card = 3) :
+    coveredPoints S X ⊆ E \ X ∧ (coveredPoints S X).card = (through S X).card * 2 := by
   constructor
   · intro x hx
     obtain ⟨B, hb, hx⟩ := mem_biUnion.mp hx
-    exact sdiff_subset_sdiff (h.1 B (mem_filter.mp hb).1).1 (Subset.refl T) hx
-  · have hd : Set.PairwiseDisjoint (↑(through S T) : Set (Finset ℕ)) (fun B => B \ T) := by
+    exact sdiff_subset_sdiff (h.1 B (mem_filter.mp hb).1).1 (Subset.refl X) hx
+  · have hd : Set.PairwiseDisjoint (↑(through S X) : Set (Finset ℕ)) (fun B => B \ X) := by
       intro B hb C hc hne
       apply disjoint_left.mpr
       intro x hxb hxc
       obtain ⟨hb, htb⟩ := mem_filter.mp hb
       obtain ⟨hc, htc⟩ := mem_filter.mp hc
       obtain ⟨hxb, hxt⟩ := mem_sdiff.mp hxb
-      exact hne (common_four h (F := insert x T) (by rw [card_insert_of_notMem hxt, ht]) hb hc
+      exact hne (common_four h (F := insert x X) (by rw [card_insert_of_notMem hxt, ht]) hb hc
         (insert_subset_iff.mpr ⟨hxb, htb⟩) (insert_subset_iff.mpr ⟨(mem_sdiff.mp hxc).1, htc⟩))
     unfold coveredPoints
     rw [card_biUnion hd]
     calc
-      _ = ∑ _ ∈ through S T, 2 := by
+      _ = ∑ _ ∈ through S X, 2 := by
         refine sum_congr rfl fun B hb => ?_
         obtain ⟨hb, htb⟩ := mem_filter.mp hb
         rw [card_sdiff_of_subset htb, (h.1 B hb).2, ht]
@@ -61,9 +61,9 @@ private theorem covered_pairs (h : SeparatedFamily E 5 S)
 /-- Equality in the incidence bound forces every triple to lie in six blocks. -/
 private theorem six_through_each_triple (hn : E.card = 16)
     (h : SeparatedFamily E 5 S) (hc : S.card = 336) :
-    ∀ T ∈ E.powersetCard 3, (through S T).card = 6 := by
-  have hle : ∀ T ∈ E.powersetCard 3, (through S T).card ≤ 6 := by
-    intro T ht
+    ∀ X ∈ E.powersetCard 3, (through S X).card = 6 := by
+  have hle : ∀ X ∈ E.powersetCard 3, (through S X).card ≤ 6 := by
+    intro X ht
     obtain ⟨he, ht⟩ := mem_powersetCard.mp ht
     obtain ⟨hsub, heq⟩ := covered_pairs h ht
     have hcard := card_le_card hsub
@@ -71,13 +71,13 @@ private theorem six_through_each_triple (hn : E.card = 16)
     omega
   apply (sum_eq_sum_iff_of_le hle).mp
   calc
-    _ = ∑ B ∈ S, ∑ T ∈ E.powersetCard 3, if T ⊆ B then 1 else 0 := by
+    _ = ∑ B ∈ S, ∑ X ∈ E.powersetCard 3, if X ⊆ B then 1 else 0 := by
       simp only [through, card_filter]
       rw [sum_comm]
     _ = ∑ _ ∈ S, 10 := by
       refine sum_congr rfl fun B hb => ?_
-      have heq : (E.powersetCard 3).filter (fun T => T ⊆ B) = B.powersetCard 3 := by
-        ext T
+      have heq : (E.powersetCard 3).filter (fun X => X ⊆ B) = B.powersetCard 3 := by
+        ext X
         simp only [mem_filter, mem_powersetCard]
         exact ⟨fun hx => ⟨hx.2, hx.1.2⟩,
           fun hx => ⟨⟨hx.1.trans (h.1 B hb).1, hx.2⟩, hx.1⟩⟩
@@ -90,11 +90,11 @@ private theorem six_through_each_triple (hn : E.card = 16)
 private def uncovered (E : Finset ℕ) (S : Finset (Finset ℕ)) :=
   (E.powersetCard 4).filter (fun F => ¬ ∃ B ∈ S, F ⊆ B)
 
-private theorem uncovered_insert_iff {T : Finset ℕ} (he : T ⊆ E) (ht : T.card = 3)
-    {x : ℕ} (hx : x ∈ E \ T) :
-    insert x T ∈ uncovered E S ↔ x ∉ coveredPoints S T := by
+private theorem uncovered_insert_iff {X : Finset ℕ} (he : X ⊆ E) (ht : X.card = 3)
+    {x : ℕ} (hx : x ∈ E \ X) :
+    insert x X ∈ uncovered E S ↔ x ∉ coveredPoints S X := by
   obtain ⟨hxe, hxt⟩ := mem_sdiff.mp hx
-  have hp : insert x T ∈ E.powersetCard 4 :=
+  have hp : insert x X ∈ E.powersetCard 4 :=
     mem_powersetCard.mpr ⟨insert_subset_iff.mpr ⟨hxe, he⟩, by rw [card_insert_of_notMem hxt, ht]⟩
   simp only [uncovered, mem_filter, hp, true_and, coveredPoints, mem_biUnion, through,
     mem_sdiff, insert_subset_iff, hxt, not_false_eq_true, and_true]
@@ -107,23 +107,23 @@ private theorem uncovered_insert_iff {T : Finset ℕ} (he : T ⊆ E) (ht : T.car
 /-- Among the thirteen ways of extending a triple by one point,
 the six pairs cover twelve, leaving exactly one uncovered extension. -/
 private theorem unique_uncovered (hn : E.card = 16) (h : SeparatedFamily E 5 S)
-    (hc : S.card = 336) {T : Finset ℕ} (he : T ⊆ E) (ht : T.card = 3) :
-    ∃! F, F ∈ uncovered E S ∧ T ⊆ F := by
-  have h6 := six_through_each_triple hn h hc T (mem_powersetCard.mpr ⟨he, ht⟩)
+    (hc : S.card = 336) {X : Finset ℕ} (he : X ⊆ E) (ht : X.card = 3) :
+    ∃! F, F ∈ uncovered E S ∧ X ⊆ F := by
+  have h6 := six_through_each_triple hn h hc X (mem_powersetCard.mpr ⟨he, ht⟩)
   obtain ⟨hsub, heq⟩ := covered_pairs h ht
-  have h1 : ((E \ T) \ coveredPoints S T).card = 1 := by
+  have h1 : ((E \ X) \ coveredPoints S X).card = 1 := by
     rw [card_sdiff_of_subset hsub, card_sdiff_of_subset he, hn, ht, heq, h6]
   obtain ⟨x, hx⟩ := card_eq_one.mp h1
-  have hmem : x ∈ (E \ T) \ coveredPoints S T := by rw [hx]; simp
+  have hmem : x ∈ (E \ X) \ coveredPoints S X := by rw [hx]; simp
   obtain ⟨hxt, hxo⟩ := mem_sdiff.mp hmem
-  refine ⟨insert x T, ⟨(uncovered_insert_iff he ht hxt).mpr hxo, subset_insert x T⟩, ?_⟩
+  refine ⟨insert x X, ⟨(uncovered_insert_iff he ht hxt).mpr hxo, subset_insert x X⟩, ?_⟩
   rintro F ⟨hf, htf⟩
   obtain ⟨hfe, hf4⟩ := mem_powersetCard.mp (mem_filter.mp hf).1
-  obtain ⟨y, hyf, hyt⟩ := exists_mem_notMem_of_card_lt_card (show T.card < F.card by omega)
-  have heqF : insert y T = F := eq_of_subset_of_card_le
+  obtain ⟨y, hyf, hyt⟩ := exists_mem_notMem_of_card_lt_card (show X.card < F.card by omega)
+  have heqF : insert y X = F := eq_of_subset_of_card_le
     (insert_subset_iff.mpr ⟨hyf, htf⟩) (by rw [card_insert_of_notMem hyt, ht, hf4])
-  have hy : y ∈ E \ T := mem_sdiff.mpr ⟨hfe hyf, hyt⟩
-  have hu : y ∈ (E \ T) \ coveredPoints S T :=
+  have hy : y ∈ E \ X := mem_sdiff.mpr ⟨hfe hyf, hyt⟩
+  have hu : y ∈ (E \ X) \ coveredPoints S X :=
     mem_sdiff.mpr ⟨hy, (uncovered_insert_iff he ht hy).mp (heqF.symm ▸ hf)⟩
   rw [hx, mem_singleton] at hu
   rw [← heqF, hu]

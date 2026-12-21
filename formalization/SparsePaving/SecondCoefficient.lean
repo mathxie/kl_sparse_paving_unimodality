@@ -34,6 +34,10 @@ theorem delta_one (d : ℕ) (hd : 5 ≤ d) :
 theorem delta_one_pos (d : ℕ) (hd : 5 ≤ d) : 0 < delta d 1 := by
   exact delta_pos_from_ratio (by omega) (by omega)
 
+/-- The polynomial ν(m,d) in the comparison of the first two positive indices. -/
+def secondNu (m d : ℚ) : ℚ :=
+  d^3*m-4*d^3-3*d^2*m+18*d^2-4*d*m-26*d-6*m-12
+
 theorem secondCoeff_gt_first_paper_large (m d : ℕ) (lam : ℚ)
     (hm : 4 ≤ m) (hd : 6 ≤ d) (hrange : 5 ≤ m ∨ 8 ≤ d) (hlam : Admissible m d lam) :
     0 < deltaI (coeff m d lam) 1 := by
@@ -47,7 +51,8 @@ theorem secondCoeff_gt_first_paper_large (m d : ℕ) (lam : ℚ)
     simpa only [div_eq_mul_inv, one_mul, mul_comm] using
       mul_le_mul_of_nonneg_right (min_le_left (1/((m : ℚ)+1)) (1/((d : ℚ)+1))) hC.le
   have hδ := delta_one_pos d (by omega)
-  have hpoly : 0 < (d : ℚ)^3*m-4*d^3-3*d^2*m+18*d^2-4*d*m-26*d-6*m-12 := by
+  have hpoly : 0 < secondNu m d := by
+    unfold secondNu
     by_cases hm5 : 5 ≤ m
     · have hh : (5 : ℚ) ≤ m := by exact_mod_cast hm5
       have ha : 0 ≤ (m : ℚ)-5 := by linarith
@@ -72,7 +77,8 @@ theorem secondCoeff_gt_first_paper_large (m d : ℕ) (lam : ℚ)
     apply (sub_pos).1
     have he : (d : ℚ)*(-2*(d+1)+(d^2-5*d+2)*m)/(2*(m+1)*(m+2)) -
         ((d^3-6*d^2+5*d+3)/3)/(m+1) =
-        (d^3*m-4*d^3-3*d^2*m+18*d^2-4*d*m-26*d-6*m-12)/(6*(m+1)*(m+2)) := by
+        secondNu m d/(6*(m+1)*(m+2)) := by
+      unfold secondNu
       field_simp (disch := linarith only [hmq])
       ring
     rw [he]
