@@ -1,154 +1,149 @@
-\documentclass[11pt]{article}
+\documentclass[11pt,reqno]{amsart}
 \usepackage[T1]{fontenc}
-\usepackage{lmodern}
-\usepackage{amsmath,amssymb,amsthm,mathtools}
-\usepackage{microtype,needspace}
-\usepackage{booktabs,array,longtable,enumitem}
+\usepackage{lmodern,amssymb,mathtools,microtype}
 \usepackage[textwidth=5.65in,textheight=8.4in,centering]{geometry}
 \usepackage[hidelinks]{hyperref}
-\setlength{\parskip}{3pt plus 1pt}
-\setlength{\parindent}{1.4em}
-\setlength{\emergencystretch}{1.5em}
 \allowdisplaybreaks[1]
 \newtheorem{theo}{Theorem}[section]
 \newtheorem{prop}[theo]{Proposition}
 \newtheorem{coro}[theo]{Corollary}
 \newtheorem{lem}[theo]{Lemma}
-\theoremstyle{definition}
-\newtheorem{defi}[theo]{Definition}
-\newtheorem{conj}[theo]{Conjecture}
+\theoremstyle{remark}
 \newtheorem{remark}[theo]{Remark}
 \numberwithin{equation}{section}
-\renewcommand\d{\mathop{}\!\mathrm{d}}
-\hypersetup{pdfauthor={Matthew H. Y. Xie and Zuo-Ru Zhang},pdftitle={Unimodality of Kazhdan--Lusztig polynomials of sparse paving matroids}}
+\hypersetup{pdfauthor={Matthew H. Y. Xie and Zuo-Ru Zhang},
+pdftitle={Unimodality of Kazhdan--Lusztig polynomials of sparse paving matroids}}
+\newcommand{\repourl}{\url{https://github.com/mathxie/kl_sparse_paving_unimodality}}
+
+\title[Unimodality for sparse paving matroids]{Unimodality of Kazhdan--Lusztig
+polynomials of sparse paving matroids}
+\author{Matthew H. Y. Xie}
+\address{School of Mathematical Sciences, Tianjin University of Technology,
+Tianjin 300384, P. R. China}
+\email{xie@email.tjut.edu.cn}
+\author[Zuo-Ru Zhang]{Zuo-Ru Zhang\textsuperscript{*}}
+\address{School of Mathematical Sciences, Hebei Normal University,
+Shijiazhuang 050024, P. R. China}
+\email{zrzhang@hebtu.edu.cn}
+\thanks{\textsuperscript{*}Corresponding author.}
+\subjclass[2020]{05B35, 05A20}
+\keywords{Kazhdan--Lusztig polynomial, sparse paving matroid, unimodality,
+mode, non-degeneracy}
 
 \begin{document}
-\title{Unimodality of Kazhdan--Lusztig polynomials\\
-of sparse paving matroids}
-\author{%
-  \begin{minipage}{\dimexpr\textwidth-2\tabcolsep\relax}
-    \centering
-    \normalsize Matthew H. Y. Xie$^1$ and Zuo-Ru Zhang$^{2,*}$ \\[6pt]
-    \small
-    $^1$School of Mathematical Sciences,\\
-    Tianjin University of Technology, Tianjin 300384, P. R. China\\[6pt]
-    $^2$School of Mathematical Sciences,\\
-    Hebei Normal University, Shijiazhuang 050024, P. R. China\\[6pt]
-    Email: $^1$\texttt{xie@email.tjut.edu.cn},
-           $^2$\texttt{zrzhang@hebtu.edu.cn}\\[3pt]
-    $^*$Corresponding author.
-  \end{minipage}%
-}
-\date{}
-\maketitle
 \begin{abstract}
-We prove that the Kazhdan--Lusztig polynomial of a loopless sparse paving
-matroid is unimodal. When the rank is at least five and the corank is
-positive, we show that the coefficient sequence is strictly unimodal
-except for three explicitly determined parameter triples, each giving two
-equal maximal coefficients. We also determine the modes and classify the
-degenerate loopless sparse paving matroids of positive rank
-and corank.
+We prove that the Kazhdan--Lusztig polynomial of every loopless sparse
+paving matroid is unimodal and determine its modes in terms of the rank,
+the corank, and the number of circuit-hyperplanes. Strict unimodality
+fails for only five triples of these parameters. We also classify the
+loopless sparse paving matroids of positive rank $d$ and positive corank
+that are degenerate in the sense that their Kazhdan--Lusztig polynomials
+have degree less than $\lfloor(d-1)/2\rfloor$.
 \end{abstract}
-\noindent\textbf{Keywords.} Kazhdan--Lusztig polynomial, sparse paving matroid,
-unimodality, mode, non-degeneracy.
+\maketitle
 
 \section{Introduction}
-Elias, Proudfoot and Wakefield~\cite{EP2016} introduced the Kazhdan--Lusztig
-polynomial of a matroid and conjectured that its coefficients are nonnegative.
-Braden, Huh, Matherne, Proudfoot and Wang~\cite{BH2020} proved this conjecture using the intersection
-cohomology of matroids. The stronger conjectures of log-concavity and
-real-rootedness do not hold in general: Cheng and Liu~\cite{ChengLiu2026}
-constructed, over every finite field, representable matroids whose
-Kazhdan--Lusztig polynomials are not even unimodal. This leaves the question
-of which natural classes of matroids still satisfy unimodality. We prove
-that it holds for all loopless sparse paving matroids.
+Elias, Proudfoot, and Wakefield~\cite{EP2016} introduced the
+Kazhdan--Lusztig polynomial $P_M(t)$ of a loopless matroid $M$ and
+conjectured that its coefficients are nonnegative and log-concave. Braden,
+Huh, Matherne, Proudfoot, and Wang~\cite{BH2020} proved nonnegativity using
+the intersection cohomology of matroids. However, the log-concavity
+conjecture and the stronger real-rootedness conjecture of Gedeon,
+Proudfoot, and Young~\cite{Gedeon2017} do not hold in general. For every
+finite field, Cheng and Liu~\cite{ChengLiu2026} constructed representable
+matroids over that field whose Kazhdan--Lusztig polynomials are not even
+unimodal.
 
-A matroid of rank $d$ is \emph{paving} if every circuit has at least $d$
-elements. It is \emph{sparse paving} if both it and its dual are paving.
-The size of this class gives our result an asymptotic consequence.
-Let $s_n$ be the number of sparse paving matroids on a fixed $n$-element set,
-and let $N_n$ be the number of all matroids on that set. Mayhew, Newman, Welsh and
-Whittle~\cite{MN2011} conjectured that $s_n/N_n\to1$. Pendavingh and
-van der Pol~\cite{PV2015} proved the weaker statement
+The failure of unimodality for arbitrary matroids leads us to ask
+for which classes of matroids unimodality still holds. Sparse paving
+matroids have often served as a natural testing ground for conjectures in
+matroid theory. For instance, Bonin~\cite{Bonin2013} proved several
+longstanding basis-exchange conjectures for sparse paving matroids, while
+Ferroni~\cite{Ferroni2022} constructed counterexamples to the Ehrhart
+positivity conjecture within this class. Recall that a matroid of rank $d$
+is \emph{paving} if every circuit has
+size at least $d$ and \emph{sparse paving} if both it and its dual are
+paving.
+Every paving matroid of rank at least two is automatically loopless. Let
+$N_n$ and $s_n$ denote the numbers of matroids and sparse paving matroids
+on a fixed $n$-element set. Mayhew, Newman, Welsh, and Whittle~\cite[Conjecture~1.6]{MN2011}
+conjectured that asymptotically almost all matroids are paving, or
+equivalently that $s_n/N_n$ tends to $1$ as $n$ approaches infinity.
+Pendavingh and van der Pol~\cite[Corollary~15]{PV2015} proved that
+$\log s_n/\log N_n$ tends to $1$. In this paper we establish unimodality for all
+loopless sparse paving matroids, determine the exact modes of $P_M(t)$, and
+classify the degenerate cases.
+
+Unimodality and real-rootedness of Kazhdan--Lusztig polynomials have
+previously been established for several special families of matroids and
+for small sparse paving matroids. Write $U_{m,d}$ for the uniform matroid
+of corank $m$ and rank $d$. The polynomial $P_{U_{m,d}}(t)$ was shown to
+have only real zeros for $m=1$ by Gedeon, Proudfoot, and
+Young~\cite[Theorem~3.3]{Gedeon2017} and for $2\leq m\leq15$ by Gao, Lu,
+Xie, Yang, and Zhang~\cite[Theorem~1.4]{GL2021}. Xie and
+Zhang~\cite[Theorem~2]{XZ2023} proved that the coefficients of
+$P_{U_{m,d}}(t)$ are log-concave for all $m\geq1$.
+Real-rootedness of Kazhdan--Lusztig polynomials
+was also proved for fan, wheel, and whirl matroids by Lu, Xie, and
+Yang~\cite{LXY2022} and for thagomizer matroids and graphic matroids of
+$K_{2,n}$ by Zhang~\cite{Zhang2026}. Ferroni and
+Vecchi~\cite[Proposition~1.8]{FV2022} verified that $P_M(t)$ has only real
+zeros for every loopless sparse paving matroid on at most $30$ elements.
+
+We call a finite sequence $(c_0,\ldots,c_s)$ of real numbers
+\emph{unimodal} if there exists an index $0\leq r\leq s$ such that
 \[
-\lim_{n\to\infty}\frac{\log s_n}{\log N_n}=1.
+c_0\leq\cdots\leq c_r\geq\cdots\geq c_s,
 \]
-Together with our unimodality theorem, this implies that logarithmically
-almost all matroids have unimodal Kazhdan--Lusztig polynomials; see
-Corollary~\ref{cor:asymptotic}.
+and \emph{strictly unimodal} if this chain holds with strict inequalities
+for some $r$. An index at which $(c_0,\ldots,c_s)$ attains its maximum is
+a \emph{mode}, and we say that the sequence has a \emph{plateau} when two
+or more consecutive indices are modes. We apply these terms to a nonzero
+polynomial
+$\sum_{i=0}^s c_i t^i$ with $c_s\ne0$ via its coefficient sequence
+$(c_0,\ldots,c_s)$.
 
-Sparse paving matroids also admit an explicit coefficient formula, which
-relates their Kazhdan--Lusztig polynomials to those of uniform matroids.
-Write $U_{m,d}$ for the uniform matroid of rank $d$ on $m+d$ elements.
-Its Kazhdan--Lusztig polynomial is real-rooted for $m=1$
-(see Gedeon, Proudfoot and Young~\cite{Gedeon2017}) and for
-$2\leq m\leq15$ (Gao, Lu, Xie, Yang and Zhang~\cite{GL2021}).
-Xie and Zhang~\cite{XZ2023}
-proved log-concavity for all uniform matroids. Gao, Li, Xie, Yang and Zhang~\cite{GLXYZ2026}
-established induced log-concavity for the equivariant Kazhdan--Lusztig
-polynomials of uniform and $q$-uniform matroids. Each of these results implies
-unimodality of the ordinary Kazhdan--Lusztig polynomials in the corresponding range.
-
-Several families of graphic matroids also have real-rooted, and hence
-unimodal, Kazhdan--Lusztig polynomials. Lu, Xie and Yang~\cite{LXY2022}
-proved real-rootedness for the graphic matroids of fan graphs, wheel graphs
-and squares of paths, and Zhang~\cite{Zhang2026} proved it for those of
-thagomizer graphs $K_{1,1,n}$ and complete bipartite graphs $K_{2,n}$.
-
-For a sparse paving matroid, the formula of
-Lee, Nasr and Radcliffe~\cite{LN2021} expresses its Kazhdan--Lusztig
-polynomial as the uniform polynomial minus a correction proportional to
-the number of circuit-hyperplanes. Subtraction does not preserve unimodality, so the
-uniform case alone does not imply the result proved here.
-
-For a loopless matroid $M$, let $L(M)$ be its lattice of flats,
-$\chi_M(t)$ its characteristic polynomial, and $\operatorname{rk}M$ its rank.
-The Kazhdan--Lusztig polynomial $P_M(t)\in\mathbb Z[t]$ is uniquely determined
-by the following conditions:
-\begin{enumerate}[label=(\roman*),itemsep=2pt]
-\item $P_M(t)=1$ if $\operatorname{rk}M=0$;
-\item $\deg P_M(t)<\operatorname{rk}M/2$ if $\operatorname{rk}M>0$;
-\item
-$\displaystyle t^{\operatorname{rk}M}P_M(t^{-1})
-=\sum_{F\in L(M)}\chi_{M_F}(t)P_{M^F}(t)$.
-\end{enumerate}
-Here $M_F$ denotes the restriction to $F$, and $M^F$ the contraction by $F$.
-We consider Kazhdan--Lusztig polynomials only for loopless matroids.
-
-A finite sequence $(c_0,\ldots,c_s)$ is \emph{unimodal} if, for some
-$r\in\{0,\ldots,s\}$,
-\[
-c_0\leq\cdots\leq c_r\geq c_{r+1}\geq\cdots\geq c_s.
-\]
-It is \emph{strictly unimodal} if
-\[
-c_0<\cdots<c_r>c_{r+1}>\cdots>c_s.
-\]
-Either chain of inequalities may be empty.
-An index $r$ is a \emph{mode} if $c_r=\max_{0\leq j\leq s}c_j$.
-We apply these terms to a polynomial via its coefficient sequence ending
-at its actual degree. Two adjacent equal maximal coefficients form a
-\emph{plateau}.
-
-In the statements below, $M$ is a loopless sparse paving matroid of rank $d$
-on $m+d$ elements, and $\lambda$ is its number of circuit-hyperplanes.
 \begin{theo}\label{thm:strict-unimodality}
-The polynomial $P_M(t)$ is unimodal. If $d\geq5$ and $m\geq1$, it is
-strictly unimodal unless
+Let $M$ be a loopless sparse paving matroid on $m+d$ elements with
+rank $d$, corank $m$, and $\lambda$ circuit-hyperplanes. Then $P_M(t)$
+is unimodal. Moreover, $P_M(t)$ is strictly unimodal if and only if
 \[
-(m,d,\lambda)=(4,5,3),\quad(5,5,25),\quad(6,5,66).
+(m,d,\lambda)\notin\{(2,3,2),(3,3,4),(4,5,3),(5,5,25),(6,5,66)\}.
 \]
-In each of these three cases, its two nonconstant coefficients are equal.
+In the first two cases $P_M(t)=1+t$, and in the last three cases $P_M(t)$
+is a quadratic polynomial whose last two coefficients are equal.
 \end{theo}
 
-We also determine the exact locations of the modes of $P_M(t)$.
-For $m\geq2$ and $d\geq5$, every mode lies in
-$\{\lfloor d/3\rfloor,\lfloor d/3\rfloor+1\}$, and the first of these
-indices is the unique mode when $d\not\equiv2\pmod3$.
+% Let $k_n$ count the loopless matroids on a fixed $n$-element set whose
+% Kazhdan--Lusztig polynomials are unimodal. A sparse paving matroid on
+% $n\geq3$ elements with a loop has rank at most $1$, so its dual has rank at
+% least $n-1\geq2$ and is loopless. Thus at least half of all sparse paving
+% matroids on $n$ elements are loopless, and
+% Theorem~\ref{thm:strict-unimodality} gives $s_n/2\leq k_n\leq N_n$. Since
+% $\log s_n/\log N_n\to1$, it follows that
+% \[
+% \lim_{n\to\infty}\frac{\log k_n}{\log N_n}=1.
+% \]
+
+More remarkably, the location of the maximum of the coefficients is almost
+entirely determined by the rank. For $m\geq2$ and $d\geq5$, every mode of
+$P_M(t)$ is $\lfloor d/3\rfloor$ or $\lfloor d/3\rfloor+1$, and
+$\lfloor d/3\rfloor+1$ occurs only when $d\equiv2\pmod3$. Lee, Nasr,
+and Radcliffe~\cite{LN2021} showed that for $d\geq2$ and $m\geq1$, the
+difference $P_{U_{m,d}}(t)-P_M(t)$ equals $\lambda$ times a polynomial
+depending only on $d$. Write $[t^i]f(t)$ for the coefficient of $t^i$ in a
+polynomial $f(t)$. For example, when $m=4$ and $d=5$, we have
+\[
+[t^2]P_M(t)-[t]P_M(t)=3-\lambda,
+\]
+so the unique mode shifts from $2$ to $1$ once $\lambda\geq4$. The unique
+mode of $P_{U_{m,d}}(t)$ fails to be a mode of $P_M(t)$ for at most four
+pairs $(m,d)$ with $m\geq2$ and $d\geq5$.
 
 \begin{theo}\label{thm:mode}
-Suppose $m\geq2$ and $d\geq5$. Define
+Let $M$ be a sparse paving matroid of rank $d$ and corank $m$ with
+$\lambda$ circuit-hyperplanes.
+Suppose that $m\geq2$ and $d\geq5$, and define
 \[
 \kappa(m,d)=
 \begin{cases}
@@ -156,132 +151,173 @@ Suppose $m\geq2$ and $d\geq5$. Define
 \lfloor d/3\rfloor,&\text{otherwise}.
 \end{cases}
 \]
-Then $\kappa(m,d)$ is a mode of $P_M(t)$ unless $(m,d,\lambda)$ satisfies
-one of the conditions
-\[
-\begin{array}{c@{\qquad}c}
-(m,d)&\lambda\\ \hline
-(4,5)&\lambda\geq4,\\
-(5,5)&\lambda\geq26,\\
-(5,8)&\lambda\geq83,\\
-(6,11)&\lambda\geq940.
-\end{array}
-\]
-In each such case, the unique mode is $\lfloor d/3\rfloor$.
+Then $\kappa(m,d)$ is a mode of $P_M(t)$, except when
+$(m,d)=(4,5),(5,5),(5,8)$, or $(6,11)$ and $\lambda\geq4,26,83$, or $940$,
+respectively, in which case the unique mode is $\lfloor d/3\rfloor$.
 \end{theo}
-The realizability of these exceptional parameters is discussed in
-Section~\ref{subsec:realizability}. In particular, the thresholds in the
-theorem are not assertions that every larger value of $\lambda$ is possible.
 
-For a matroid of rank $d\geq1$, the maximum possible degree of $P_M(t)$
-is $\lfloor(d-1)/2\rfloor$. As a by-product, we also classify the cases of
-positive corank in which this degree is not attained; see
-Theorem~\ref{thm:nondegeneracy}.
+In the definition of Elias, Proudfoot, and Wakefield~\cite{EP2016}, the
+Kazhdan--Lusztig polynomial of a loopless matroid of positive rank $d$ is
+required to have degree at most $\lfloor(d-1)/2\rfloor$. Gedeon,
+Proudfoot, and Young~\cite{Gedeon2017} called a matroid
+\emph{non-degenerate} when its Kazhdan--Lusztig polynomial attains degree
+$\lfloor(d-1)/2\rfloor$ and conjectured that every connected regular
+matroid is non-degenerate. Ferroni and Vecchi~\cite{FV2022} called a
+matroid \emph{degenerate} when this degree is smaller and studied
+non-degeneracy under matroid relaxations. Our third theorem classifies all
+degenerate loopless sparse paving matroids of positive rank and corank.
 
-The sparse paving formula makes each difference between consecutive
-coefficients affine in $\lambda$. Bounds on the number of circuit-hyperplanes
-therefore reduce the sign analysis to comparisons between the uniform and
-correction differences. After normalization, an affine recurrence in the
-corank propagates inequalities from coranks two and three. Separate estimates
-handle the boundary cases, including the comparison between the two possible
-modes when $d\equiv2\pmod3$.
+\begin{theo}\label{thm:nondegeneracy}
+Let $M$ be a loopless sparse paving matroid of rank $d$ on $m+d$ elements,
+with $m,d\geq1$ and $\lambda$ circuit-hyperplanes. Then $M$ is degenerate
+if and only if
+\[
+(m,d,\lambda)=(1,2k+1,1)\text{ for some integer } k\geq1
+\qquad\text{or}\qquad (m,d,\lambda)=(4,3,7).
+\]
+\end{theo}
 
-The rest of the paper is organized as follows.
-Section~\ref{sec:recurrences} contains the coefficient formulas and
-recurrences. The inequalities in Section~\ref{sec:unimodality} prove
-unimodality, and Section~\ref{sec:mode} completes the determination of the
-modes and plateaux. We treat non-degeneracy in
-Section~\ref{sec:nondegeneracy}. The longer algebraic comparisons and the
-explicit recurrence coefficients are collected in the appendices.
+The proofs of Theorems~\ref{thm:strict-unimodality} and~\ref{thm:mode}
+rest on the observation that for $m\geq2$ and $d\geq5$, the sign of
+$[t^{i+1}]P_M(t)-[t^i]P_M(t)$ is independent of $m$ and $\lambda$ at every
+index $0\leq i<\lfloor(d-1)/2\rfloor$ except when $d=3i+2$. We prove this
+by normalizing the consecutive coefficient differences of $P_{U_{m,d}}(t)$
+and arguing by induction on $m$. Only the comparison between $[t^i]P_M(t)$ and
+$[t^{i+1}]P_M(t)$ when $d=3i+2$ depends on $m$ and $\lambda$, which
+accounts for all plateaus and mode shifts in rank at least five.
+
+The paper is organized as follows. Section~\ref{sec:recurrences} treats
+corank one and derives the shift recurrences, and
+Section~\ref{sec:unimodality} determines the signs of the consecutive
+differences outside $d=3i+2$. Section~\ref{sec:mode} analyzes the critical
+line $d=3i+2$ to complete the proofs of
+Theorems~\ref{thm:strict-unimodality} and~\ref{thm:mode} and examines the
+realizability of the exceptional parameters. Finally,
+Section~\ref{sec:nondegeneracy} determines the degree of $P_M(t)$ and
+proves Theorem~\ref{thm:nondegeneracy}.
 
 \section{Coefficient formulas and recurrences}\label{sec:recurrences}
-\subsection{The sparse paving correction}
-Let $\mathrm{SP}(d,m+d)$ denote the set of sparse paving matroids of rank
-$d$ on $m+d$ elements. Throughout this section, $M\in\mathrm{SP}(d,m+d)$
-has $\lambda$ circuit-hyperplanes. For $m\geq1$ and $d\geq2$, the
-coefficient formula of Lee, Nasr and Radcliffe~\cite[Theorem~12 and Lemma~4]{LN2021} gives
+The purpose of this section is to record the explicit coefficient formulas
+for sparse paving matroids and derive the recurrences that underlie our
+inductive proofs.
+
+Let $M$ be a loopless matroid of rank $d$ with lattice of flats $L(M)$ and
+characteristic polynomial $\chi_M(t)$. We write $M_F$ for the restriction
+of $M$ to a flat $F$ and $M^F$ for the contraction of $M$ by $F$. Elias,
+Proudfoot, and Wakefield~\cite[Theorem~2.2]{EP2016} showed that the
+polynomials $P_M(t)$ are uniquely characterized by setting $P_M(t)=1$ when
+$d=0$ and requiring
+\[
+\deg P_M(t)<d/2,\qquad
+t^dP_M(t^{-1})=\sum_{F\in L(M)}\chi_{M_F}(t)P_{M^F}(t)
+\]
+for $d>0$.
+
+\subsection{Coefficients for sparse paving matroids}
+We begin by expressing the coefficients of $P_M(t)$ in terms of uniform
+matroids and recording the upper bounds on the number of
+circuit-hyperplanes. Let $\mathrm{SP}(d,m+d)$ denote the set of sparse
+paving matroids of rank
+$d$ on $m+d$ elements, and fix a loopless matroid
+$M\in\mathrm{SP}(d,m+d)$ with $\lambda$ circuit-hyperplanes.
+Lee, Nasr, and Radcliffe~\cite[Theorem~12 and the proof of Lemma~4]{LN2021}
+obtained a combinatorial formula for the coefficients of $P_M(t)$, which
+Ferroni and Vecchi~\cite[Corollary~3.8 and Theorem~5.2]{FV2022} expressed
+for $m\geq1$ and $d\geq2$ in the form
 \begin{equation}\label{eq:sp-kl-formula}
 P_M(t)=P_{U_{m,d}}(t)
 -\lambda\bigl(P_{U_{1,d}}(t)-P_{U_{1,d-1}}(t)\bigr).
 \end{equation}
-Write $u(m,d,i)=[t^i]P_{U_{m,d}}(t)$ and $a(m,d,i)=[t^i]P_M(t)$.
-We set these coefficients to zero outside the degree range. Although the
-notation for $a$ suppresses $\lambda$, this parameter is fixed whenever
-coefficients of $M$ are compared. Equation~\eqref{eq:sp-kl-formula} becomes
+We write $u(m,d,i)=[t^i]P_{U_{m,d}}(t)$ and $a(m,d,i)=[t^i]P_M(t)$. Here
+we suppress $\lambda$ from the notation $a(m,d,i)$, since $\lambda$ is
+fixed whenever we compare coefficients of $P_M(t)$. Both coefficients vanish for $i<0$ and also for $i\geq d/2$ when $d>0$, so
+\eqref{eq:sp-kl-formula} becomes
 \begin{equation}\label{eq:a-coeff}
 a(m,d,i)=u(m,d,i)-\lambda\omega(d,i),
 \qquad \omega(d,i)=u(1,d,i)-u(1,d-1,i).
 \end{equation}
-Lee, Nasr and Radcliffe~\cite[Corollary~16 and Theorem~17]{LN2021} give the bounds
+Lee, Nasr, and Radcliffe~\cite[Corollary~16 and Theorem~17]{LN2021} also
+established the bounds
 \begin{equation}\label{eq:lambda-range}
 0\leq\lambda\leq\frac1{\max\{m,d\}+1}\binom{m+d}{m}
 \leq\lambda_{\max}(m,d),
 \end{equation}
-where the symmetric bound is denoted by
+where
 \begin{equation}\label{eq:lambda-max}
 \lambda_{\max}(m,d)=\frac2{m+d+2}\binom{m+d}{m}.
 \end{equation}
-We will also occasionally use the sharper first bound.
+We use \eqref{eq:lambda-max} in Subsection~\ref{subsec:b-rec} to normalize
+the consecutive differences of $u(m,d,i)$.
 
-\subsection{Coefficients of Kazhdan--Lusztig polynomials of uniform matroids}
-For $m\geq1$ and $1\leq i\leq\lfloor(d-1)/2\rfloor$,
-Gao, Lu, Xie, Yang and Zhang~\cite{GL2021} give
+\subsection{Uniform matroids}
+The aim of this subsection is to determine the mode in corank one and
+derive shift recurrences together with a fixed-rank summation formula for
+$u(m,d,i)$. Gao, Lu, Xie, Yang, and Zhang~\cite[Theorem~1.3]{GL2021}
+proved that for $m\geq1$ and
+$1\leq i\leq\lfloor(d-1)/2\rfloor$
 \begin{equation}\label{eq:u-def-sum}
 u(m,d,i)=\sum_{h=0}^{m-1}
 \frac1{d-i}\binom{h+i-1}{h}
 \binom{d+h-i}{h+i+1}\binom{d+m}{i}.
 \end{equation}
-The constant coefficient is $u(m,d,0)=1$. Denote the summand by
+Elias, Proudfoot, and Wakefield~\cite[Proposition~2.11]{EP2016} showed that
+$u(m,d,0)=1$. Thus $\omega(d,0)=0$ and $a(m,d,0)=1$ for
+$d\geq2$ by \eqref{eq:a-coeff}.
+For every integer $h\geq0$ we set
 \begin{equation}\label{eq:v-def}
 v_h(m,d,i)=\frac1{d-i}\binom{h+i-1}{h}
-\binom{d+h-i}{h+i+1}\binom{d+m}{i}.
+\binom{d+h-i}{h+i+1}\binom{d+m}{i},
 \end{equation}
-We first record the corank-one case.
+which extends the summand of \eqref{eq:u-def-sum} to all $h\geq0$.
 
 \begin{lem}\label{lem:m-one-mode}
-Let $M\in\mathrm{SP}(d,d+1)$ be loopless of positive rank. Then
-$\lambda\leq1$, and $P_M(t)$ is strictly unimodal. Its mode is
+Let $M\in\mathrm{SP}(d,d+1)$ be a loopless matroid of positive rank. Then
+$\lambda\leq1$ and $P_M(t)$ is strictly unimodal, with unique mode
 $\lfloor d/3\rfloor$ for $\lambda=0$ and $\lfloor(d-1)/3\rfloor$ for
 $\lambda=1$.
 \end{lem}
 \begin{proof}
-For $d=1$, looplessness gives $\lambda=0$ and $P_M(t)=1$.
-For $d\geq2$, use \eqref{eq:lambda-range} and \eqref{eq:sp-kl-formula}:
-the two possible polynomials are $P_{U_{1,d}}$ and $P_{U_{1,d-1}}$.
-It is therefore enough to treat the uniform case. Its coefficients satisfy
+Since $M$ has no loops, $\lambda=0$ and $P_M(t)=1$ when $d=1$. The bound
+\eqref{eq:lambda-range} shows that $\lambda=0$ or $1$ for $d\geq2$.
+Equation \eqref{eq:sp-kl-formula} then yields $P_M(t)=P_{U_{1,d}}(t)$ for
+$\lambda=0$ and $P_M(t)=P_{U_{1,d-1}}(t)$ for $\lambda=1$.
+
+We are thus reduced to determining the mode of $P_{U_{1,d}}(t)$ for
+$d\geq1$. When $d=1$ or $2$, we have $P_{U_{1,d}}(t)=1$, so the unique
+mode is $0=\lfloor d/3\rfloor$. Assume now that $d\geq3$. From
+\eqref{eq:u-def-sum} at $m=1$ and $u(1,d,0)=1$, we have
 \[
 u(1,d,i)=\frac1{d-i}\binom{d+1}{i}\binom{d-i}{i+1},
 \qquad0\leq i\leq\left\lfloor\frac{d-1}{2}\right\rfloor.
 \]
-For $0\leq i<\lfloor(d-1)/2\rfloor$, the consecutive ratios are
+For $0\leq i<\lfloor(d-1)/2\rfloor$, the consecutive ratio
+$r_i(d)=u(1,d,i+1)/u(1,d,i)$ simplifies to
 \[
-R_i(d)=\frac{(d+1-i)(d-2i-1)(d-2i-2)}
+r_i(d)=\frac{(d+1-i)(d-2i-1)(d-2i-2)}
 {(d-i-1)(i+1)(i+2)}.
 \]
-For fixed $i$, the ratio is strictly increasing with $d$ on $d\geq2i+3$.
-Indeed, $(d-2i-2)/(d-i-1)=1-(i+1)/(d-i-1)$ is positive and increasing,
-as are the other factors that depend on $d$. For $i\geq1$, the two
-boundary values are
+The factors $d+1-i$, $d-2i-1$, and $(d-2i-2)/(d-i-1)=1-(i+1)/(d-i-1)$ are
+all positive and strictly increasing in $d$ for $d\geq2i+3$. Thus $r_i(d)$
+is strictly increasing in $d$ for each fixed $i$. We have
+$r_0(d)=(d+1)(d-2)/2>1$ for all $d\geq3$, while for $i\geq1$ we find
 \[
-R_i(3i+2)=\frac{i(2i+3)}{(i+2)(2i+1)}<1,
-\qquad R_i(3i+3)=\frac{i+2}{i+1}>1.
+r_i(3i+2)=\frac{i(2i+3)}{(i+2)(2i+1)}<1,
+\qquad r_i(3i+3)=\frac{i+2}{i+1}>1.
 \]
-For $i=0$, the admissible ratios are $(d+1)(d-2)/2>1$.
-Thus the coefficients increase exactly while $i<\lfloor d/3\rfloor$
-and decrease thereafter. Replacing $d$ by $d-1$ gives the mode
-$\lfloor(d-1)/3\rfloor$ when $\lambda=1$.
+Thus $u(1,d,i)<u(1,d,i+1)$ for $0\leq i<\lfloor d/3\rfloor$ and
+$u(1,d,i)>u(1,d,i+1)$ for
+$\lfloor d/3\rfloor\leq i<\lfloor(d-1)/2\rfloor$. When $\lambda=1$,
+replacing $d$ by $d-1$ gives the unique mode $\lfloor(d-1)/3\rfloor$.
 \end{proof}
 
-We next derive the three recurrences for the uniform coefficients.
-They can be obtained by creative telescoping using the package of
-Koutschan~\cite{KoutschanHF}; we give
-the finite telescoping identities so that the proof can be checked directly.
+We next establish three recurrences for $u(m,d,i)$ directly from
+\eqref{eq:u-def-sum}. They can also be obtained using Koutschan's
+\emph{HolonomicFunctions} package~\cite{KoutschanHF}.
 
 \begin{lem}
 \label{lem:u-inhomogeneous-recurrences}
-For integers $m\geq 1$, $d\geq 1$, and
-$1\leq i\leq \lfloor(d-1)/2\rfloor$, the following recurrences in $m$
-and $d$ hold:
+Let $m\geq 1$ and $1\leq i\leq \lfloor(d-1)/2\rfloor$ be integers. The
+coefficients $u(m,d,i)$ satisfy
 \begin{equation}\label{eq:u-shift-m}
 \begin{aligned}
 u(m+1,d,i)
@@ -292,24 +328,20 @@ u(m+1,d,i)
 \frac{1}{d-i}
 \binom{i+m-1}{m}
 \binom{d+m+1}{i}
-\binom{d-i+m}{i+m+1}.
+\binom{d-i+m}{i+m+1},
 \end{aligned}
 \end{equation}
 \begin{equation}\label{eq:u-shift-d}
 \begin{aligned}
 u(m,d+1,i)
-&=
-\frac{d+m+1}{d-i+m+1}\,u(m,d,i)\\
-&\quad
-+
-\frac{(d+m+1)!}
-{(d-i)(d-i+1)(i+m)(i-1)!i!(m-1)!}\\
-&\quad\times
-\frac{1}{(d-2i)!(d-i+m+1)}.
+&=\frac{d+m+1}{d-i+m+1}\,u(m,d,i)\\
+&\quad+\frac{m}{(d-i)(d-i+1)}
+\binom{i+m-1}{m}
+\binom{d+m+1}{i}
+\binom{d-i+m}{i+m},
 \end{aligned}
 \end{equation}
-Moreover, for $1\leq i\leq \lfloor(d-3)/2\rfloor$, the following recurrence
-in $i$ holds:
+and
 \begin{equation}\label{eq:u-shift-i}
 \begin{aligned}
 u(m,d,i+1)
@@ -327,44 +359,53 @@ u(m,d,i+1)
 \end{equation}
 \end{lem}
 \begin{proof}
-Put $n=m+d$. The identity
+We adopt the standard convention $\binom{r}{k}=0$ for integers $0\leq r<k$.
+At $i=\lfloor(d-1)/2\rfloor$, both $u(m,d,i+1)$ and $v_h(m,d,i+1)$ vanish,
+so \eqref{eq:u-def-sum} remains valid with $i+1$ in place of $i$.
+Let $n=m+d$. From \eqref{eq:v-def} we obtain
 \[
-v_h(m+1,d,i)=\frac{n+1}{n-i+1}v_h(m,d,i)
+v_h(m+1,d,i)=\frac{n+1}{n-i+1}v_h(m,d,i),
 \]
-and the new summand at $h=m$ immediately give \eqref{eq:u-shift-m}.
+and separating the top summand at $h=m$ in \eqref{eq:u-def-sum} yields
+\eqref{eq:u-shift-m}.
 
-For the other two shifts, abbreviate $v_h=v_h(m,d,i)$ and put
+For the shifts in $d$ and $i$, we write $v_h=v_h(m,d,i)$, set
 \[
-\ell(h;d,i)=d^2-3di-d+3i^2+ih+2i.
+\ell_h=d^2-3di-d+3i^2+ih+2i,
 \]
-Define
+and define
 \begin{align*}
 Z_h&=\frac{n+1}{n-i+1}
 \frac{h(h+i+1)}{(d-2i)(d-i+1)}v_h,\\
-Y_h&=\frac{h(n-i)\ell(h;d,i)}
+Y_h&=\frac{h(n-i)\ell_h}
 {i(i+1)(d-i-1)(d+h-i)}v_h.
 \end{align*}
-Using
+From the ratio
 \[
 \frac{v_{h+1}}{v_h}
-=\frac{(h+i)(d+h-i+1)}{(h+1)(h+i+2)},
+=\frac{(h+i)(d+h-i+1)}{(h+1)(h+i+2)}
 \]
-we obtain the two identities
+we verify directly that
 \begin{align*}
 v_h(m,d+1,i)-\frac{n+1}{n-i+1}v_h
 &=Z_{h+1}-Z_h,\\
 v_h(m,d,i+1)-\frac{i-n}{i+1}v_h
 &=Y_{h+1}-Y_h.
 \end{align*}
-Sum over $h=0,\ldots,m-1$. Since $Z_0=Y_0=0$, the right-hand sides
-are $Z_m$ and $Y_m$, respectively. Simplifying these boundary terms gives
-exactly the inhomogeneous terms in \eqref{eq:u-shift-d} and
-\eqref{eq:u-shift-i}. On the respective ranges of the lemma, $v_h>0$ and all the denominators
-in these identities are nonzero.
+Since $Z_0=Y_0=0$, summing both telescoping relations over $0\leq h<m$
+leaves $Z_m$ and $Y_m$ on the right-hand sides. We substitute
+\eqref{eq:v-def} for $v_m$ in $Z_m$ and apply
+\[
+(i+m+1)\binom{d-i+m}{i+m+1}=(d-2i)\binom{d-i+m}{i+m}
+\]
+to obtain \eqref{eq:u-shift-d}, while direct substitution for $v_m$ in
+$Y_m$ yields \eqref{eq:u-shift-i}.
 \end{proof}
 
-To compute the coefficient at index $\lfloor(d-1)/2\rfloor$, we use the
-following formula, whose summation range is independent of $m$.
+The rank recurrence \eqref{eq:u-shift-d} also expresses $u(m,d,i)$ as a sum
+of $d-2i$ terms. In particular, this sum has at most two terms when
+$i=\lfloor(d-1)/2\rfloor$.
+
 \begin{lem}\label{lem:u-fixed-d}
 For $m\geq1$ and $1\leq i\leq\lfloor(d-1)/2\rfloor$,
 \begin{equation}\label{eq:u-fixed-d}
@@ -373,1268 +414,147 @@ u(m,d,i)=\frac{\binom{d+m}{i}}{(i+m)(i-1)!(m-1)!}
 \end{equation}
 \end{lem}
 \begin{proof}
-Fix $m,i$ and put $U_d=u(m,d,i)/\binom{d+m}{i}$.
-Dividing \eqref{eq:u-shift-d} by $\binom{d+m+1}{i}$ gives
+Fix $m$ and $i$, set $U_d=u(m,d,i)/\binom{d+m}{i}$, and divide
+\eqref{eq:u-shift-d} by $\binom{d+m+1}{i}$ to obtain
 \[
 U_{d+1}-U_d=
 \frac{(d-i+m)!}{(i+m)(i-1)!(m-1)!(d-i)(d-i+1)(d-2i)!}.
 \]
-At $d=2i+1$, the defining sum and the identity
-$\sum_{h=0}^{m-1}\binom{h+i-1}{h}=\binom{m+i-1}{m-1}$ give
+The binomial identity
+$\sum_{h=0}^{m-1}\binom{h+i-1}{h}=\binom{m+i-1}{m-1}$ reduces
+\eqref{eq:u-def-sum} at $d=2i+1$ to
 \[
 U_{2i+1}=\frac1{i+1}\binom{m+i-1}{m-1}
-=\frac1{(i+m)(i-1)!(m-1)!}\frac{(i+m)!}{i(i+1)}.
+=\frac1{(i+m)(i-1)!(m-1)!}\frac{(i+m)!}{i(i+1)},
 \]
-This is the $h=2i$ summand in the claimed formula. Summing the differences
-from $2i+1$ to $d-1$ supplies all the remaining terms.
+which equals the $h=2i$ term of \eqref{eq:u-fixed-d} divided by
+$\binom{2i+1+m}{i}$. We add the differences $U_{h+1}-U_h$ over
+$2i+1\leq h<d$ and multiply by $\binom{d+m}{i}$ to obtain
+\eqref{eq:u-fixed-d}.
 \end{proof}
 
-\subsection{The sign of the correction difference}
-We write $\Delta_i f(d,i)=f(d,i+1)-f(d,i)$ and
+\subsection{Differences of \texorpdfstring{$\omega(d,i)$}{omega(d,i)}}
+This subsection is devoted to determining the sign of the consecutive
+differences of $\omega(d,i)$ in \eqref{eq:a-coeff}. Let $\Delta_i$ and
+$\Delta_d$ denote the forward difference operators in
+$i$ and $d$, defined by $\Delta_i f(d,i)=f(d,i+1)-f(d,i)$ and
 $\Delta_d f(d,i)=f(d+1,i)-f(d,i)$.
-For $d\geq3$ and $1\leq i\leq\lfloor(d-1)/2\rfloor$, the
-corank-one coefficient formula gives
+Both $u(1,d-1,i)$ and the expression for $u(1,d-1,i)$ in the
+proof of Lemma~\ref{lem:m-one-mode} vanish at $d=2i+1$. That expression
+therefore gives
 \begin{equation}\label{eq:delta-d-u1}
 \omega(d,i)=\Delta_d u(1,d-1,i)
-=\frac{2d!}{(d-i-1)(d-i+1)(i-1)!(i+1)!(d-2i-1)!}>0.
+=\frac{2d!}{(d-i-1)(d-i+1)(i-1)!(i+1)!(d-2i-1)!}>0
 \end{equation}
-For $d\geq5$ and $1\leq i\leq\lfloor(d-3)/2\rfloor$, put
+for $d\geq3$ and $1\leq i\leq\lfloor(d-1)/2\rfloor$.
+We write $\delta(d,i)=\Delta_i\Delta_d u(1,d-1,i)$ whenever
+$d\geq5$ and $1\leq i\leq\lfloor(d-3)/2\rfloor$. Thus
 \begin{equation}\label{eq:delta-def}
 \delta(d,i)=\omega(d,i+1)-\omega(d,i).
 \end{equation}
 
 \begin{lem}\label{lem:delta-sign}
-For $d\geq5$ and $1\leq i\leq\lfloor(d-3)/2\rfloor$,
-$\delta(d,i)$ is positive if and only if $d\geq3i+2$.
-It is negative if and only if $d\leq3i+1$.
-In particular, $\delta(d,i)$ never vanishes.
+For $d\geq5$ and $1\leq i\leq\lfloor(d-3)/2\rfloor$, we have
+$\delta(d,i)>0$ if and only if $d\geq3i+2$, and $\delta(d,i)<0$ if and
+only if $d\leq3i+1$. In particular, $\delta(d,i)$ never vanishes on this
+domain.
 \end{lem}
 \begin{proof}
-Put $j=d-i$. Formula~\eqref{eq:delta-d-u1} gives
+Set $j=d-i\geq i+3$. By \eqref{eq:delta-d-u1},
 \begin{equation}\label{eq:omega-ratio}
 \frac{\omega(d,i+1)}{\omega(d,i)}
 =\frac{j^2-1}{i(i+2)}
 \left(1-\frac{i+1}{j}\right)
 \left(1-\frac{i}{j-2}\right).
 \end{equation}
-For fixed $i$, each factor is positive and strictly increasing for $j\geq i+3$.
-At $d=3i+2$, the ratio equals
+All three factors on the right-hand side are positive and strictly
+increasing in $j$ for $j\geq i+3$ when $i$ is fixed. At $d=3i+2$, we have
+$j=2i+2$ and this ratio equals
 \[
 \frac{(2i+1)(2i+3)}{4i(i+2)}=1+\frac3{4i(i+2)}>1.
 \]
-The admissible range $2i+3\leq d\leq3i+1$ is nonempty only when
-$i\geq2$. At its upper endpoint, the ratio is
+The interval $2i+3\leq d\leq3i+1$ is nonempty only for $i\geq2$, and at
+its upper endpoint $d=3i+1$ the ratio is
 \[
 \frac{4i(i^2-1)}{(i+2)(4i^2-1)}
 =1-\frac{8i^2+3i-2}{(i+2)(4i^2-1)}<1.
 \]
-Monotonicity and the integrality of $d$ give the stated signs.
+Since $\omega(d,i+1)/\omega(d,i)$ is strictly increasing in $d$, the
+lemma follows.
 \end{proof}
 
-For the rational recurrences below, it is useful to record
+We subtract $1$ from \eqref{eq:omega-ratio} and multiply by $\omega(d,i)$
+to get
 \begin{equation}\label{eq:delta-quartic}
-\delta(d,i)=\frac{2d!\,Q(d,i)}
+\delta(d,i)=\frac{2d!\,G(d,i)}
 {i!(i+2)!(d-2i-1)!(d-i-2)(d-i-1)(d-i)(d-i+1)},
 \end{equation}
-where the quartic has the compact form
-\begin{equation}\label{eq:quartic-Q}
+where $G(d,i)$ is the quartic polynomial
+\begin{equation}\label{eq:quartic-G}
 \begin{aligned}
-Q(d,i)={}&(d-i-1)(d-i+1)(d-2i-1)(d-2i-2)\\
+G(d,i)={}&(d-i-1)(d-i+1)(d-2i-1)(d-2i-2)\\
 &-i(i+2)(d-i-2)(d-i).
 \end{aligned}
 \end{equation}
-These identities follow by subtracting $1$ from the ratio in
-\eqref{eq:omega-ratio} and multiplying by $\omega(d,i)$.
-All denominator factors are positive on the domain of $\delta$.
+Every factor in the denominator of \eqref{eq:delta-quartic} is positive
+on the domain of Lemma~\ref{lem:delta-sign}.
 
 \subsection{Normalized differences}\label{subsec:b-rec}
-For $m\geq1$, $d\geq5$, and $1\leq i\leq\lfloor(d-3)/2\rfloor$,
-define
+We now normalize $\Delta_i u(m,d,i)$ by $\lambda_{\max}(m,d)$ and
+$\delta(d,i)$ and derive linear recurrences for the resulting ratios. Let
+$m\geq1$, $d\geq5$, and $1\leq i\leq\lfloor(d-3)/2\rfloor$. Since
+$\delta(d,i)\ne0$, we may set
 \begin{equation}\label{eq:b-def}
 b(m,d,i)=\frac{\Delta_i u(m,d,i)}
 {\lambda_{\max}(m,d)\delta(d,i)}.
 \end{equation}
-Taking consecutive differences in \eqref{eq:a-coeff} gives
+In view of \eqref{eq:delta-def} and \eqref{eq:b-def}, the forward
+difference of \eqref{eq:a-coeff} in $i$ factors as
 \begin{equation}\label{eq:b-factor}
 \Delta_i a(m,d,i)=\delta(d,i)
 \bigl(\lambda_{\max}(m,d)b(m,d,i)-\lambda\bigr).
 \end{equation}
-Since $\lambda\leq\lambda_{\max}$, the inequality $b>1$ implies that
-$\Delta_i a(m,d,i)$ has the same sign as $\delta(d,i)$.
-The sharper bound in \eqref{eq:lambda-range} shows that the weaker comparison
+The upper bound $\lambda\leq\lambda_{\max}(m,d)$ implies that
+$\Delta_i a(m,d,i)$ has the same sign as $\delta(d,i)$ whenever
+$b(m,d,i)>1$. Let
 \begin{equation}\label{eq:sharp-barrier}
-b(m,d,i)>\theta_d(m),\qquad
-\theta_d(m)=\frac{m+d+2}{2(\max\{m,d\}+1)}
+\theta_d(m)=\frac{m+d+2}{2(\max\{m,d\}+1)}\leq1.
 \end{equation}
-also suffices. Notice that $0<\theta_d(m)\leq1$.
-To obtain recurrences for $b$, we eliminate $u(m,d,i)$ from the uniform
-coefficient recurrences.
-
-\begin{prop}\label{prop:b-rec}
-Let $m\geq1$, $d\geq5$, and
-$1\leq i\leq\lfloor(d-3)/2\rfloor$. Then
-\begin{align}
-b(m,d+1,i)&=Q_1(m,d,i)b(m,d,i)+R_1(m,d,i),
-\label{eq:b-rec-d}\\
-b(m+1,d,i)&=Q_3(m,d,i)b(m,d,i)+R_3(m,d,i).
-\label{eq:b-rec-m}
-\end{align}
-If also $d\geq7$ and $1\leq i\leq\lfloor(d-5)/2\rfloor$, then
-\begin{equation}\label{eq:b-rec-i}
-b(m,d,i+1)=Q_2(m,d,i)b(m,d,i)+R_2(m,d,i).
-\end{equation}
-The rational functions $Q_j,R_j$ are given in
-Appendix~\ref{app:b-rec-data}. On its stated domain, $Q_1(m,d,i)$ is
-negative if and only if $d=3i+1$, and is positive otherwise.
-On the domain of \eqref{eq:b-rec-i}, $Q_2(m,d,i)$ is positive if and only if
-$3i+2\leq d\leq3i+4$, and is negative otherwise. Finally,
-\begin{equation}\label{eq:Q3-positive}
-Q_3(m,d,i)=\frac{(m+1)(d+m+3)}{(d+m+1)(d-i+m+1)}>0.
-\end{equation}
-\end{prop}
-\begin{proof}
-Write $n=m+d$, $D(m,d,i)=\Delta_i u(m,d,i)$, and let $V(m,d,i)$ be
-the inhomogeneous term in \eqref{eq:u-shift-i}. Thus
-\begin{equation}\label{eq:D-elimination}
-D(m,d,i)=-\frac{n+1}{i+1}u(m,d,i)+V(m,d,i).
-\end{equation}
-Let $E_m$ and $E_d$ denote the inhomogeneous terms in
-\eqref{eq:u-shift-m} and \eqref{eq:u-shift-d}, respectively.
-Both recurrences have coefficient $(n+1)/(n-i+1)$.
-Eliminating $u$ by \eqref{eq:D-elimination} gives, for either the $m$-shift
-or the $d$-shift,
-\begin{equation}\label{eq:D-shift}
-\begin{aligned}
-D_{\mathrm{new}}
-&=\frac{n+2}{n-i+1}D+V_{\mathrm{new}}
--\frac{n+2}{n-i+1}V-\frac{n+2}{i+1}E,
-\end{aligned}
-\end{equation}
-where $E=E_m$ or $E_d$, as appropriate.
-For the shift in $i$, the same elimination gives
-\begin{equation}\label{eq:D-shift-i}
-D(m,d,i+1)=-\frac{n-i}{i+2}D(m,d,i)
-+V(m,d,i+1)-\frac{i+1}{i+2}V(m,d,i).
-\end{equation}
-Divide these identities by the shifted values of
-$\lambda_{\max}\delta$. Cancellation of factorials yields the expressions
-in Appendix~\ref{app:b-rec-data} and hence all three recurrences.
-
-Every shifted index stays in the domain of $b$. Lemma~\ref{lem:delta-sign}
-shows that the quartic factors are nonzero, while all remaining denominator
-factors are positive. Thus each division is valid.
-The quartic $Q(d,i)$ has the same sign as $\delta(d,i)$ by
-\eqref{eq:delta-quartic}. In \eqref{eq:Q1-compact} and \eqref{eq:Q2-compact},
-all factors other than the quartics and the explicit minus sign are positive.
-By Lemma~\ref{lem:delta-sign}, $Q(d,i)$ and $Q(d+1,i)$ have opposite signs
-exactly when $d=3i+1$, whereas $Q(d,i)$ and $Q(d,i+1)$ have opposite signs
-exactly when $3i+2\leq d\leq3i+4$. These comparisons give the stated signs
-of $Q_1$ and $Q_2$. Finally, \eqref{eq:Q3-positive} gives $Q_3>0$.
-\end{proof}
-
-\section{Proof of unimodality}\label{sec:unimodality}
-Throughout this section, $m\geq2$ and $d\geq5$.
-We will determine the signs of all consecutive differences except the one
-at $i=(d-2)/3$ when $d\equiv2\pmod3$. By \eqref{eq:b-factor}, away from
-$d=3i+2$ the required signs follow mainly from $b>1$.
-On $d=3i+1$ we compare $b$ with $\theta_d(m)$, and the case
-$m=2$, $d=3i+3$ is handled directly in the proof of
-Theorem~\ref{thm:first-difference-sign}. The line $d=3i+2$ is treated
-in Section~\ref{sec:mode}.
-
-\subsection{Coranks two and three}
-For $m=2,3$, the coefficient formula is a sum of only two or three terms.
-We use the resulting rational expressions to start the induction on $m$.
-
-\begin{lem}\label{lem:b-base-m2}
-For $d\geq5$ and $1\leq i\leq\lfloor(d-3)/2\rfloor$, we have
-$b(2,d,i)>1$ unless $d=3i+2$ or $d=3i+3$. On these two lines,
-\[
- b(2,3i+2,i)<0,\qquad 0<b(2,3i+3,i)<1.
-\]
-\end{lem}
-\begin{proof}
-Write
-\[
- b(2,d,i)-1=\frac{N_2(d,i)}
- {2(i+1)(i+3)(d-i+2)Q(d,i)}.
-\]
-For $d\geq3i+4$, put $x=i-1$ and $y=d-3i-4$.
-The polynomial $N_2(3x+y+7,x+1)$ has nonnegative coefficients and a
-positive constant term; its coefficient data are summarized in
-Appendix~\ref{app:positivity-certificates}. For $2i+3\leq d\leq3i+1$,
-put $x=3i-d+1$ and $y=d-2i-2$, so that
-\[
-    i=x+y+1,\qquad d=2x+3y+4.
-\]
-Here $x,y\geq0$, and $-N_2(2x+3y+4,x+y+1)$ also has nonnegative
-coefficients and positive constant term. Lemma~\ref{lem:delta-sign} gives
-$Q>0$ in the first range and $Q<0$ in the second. Thus $b(2,d,i)-1>0$
-in both ranges.
-
-On the line $d=3i+2$, direct factorization gives
-\[
- b(2,3i+2,i)
- =
- -\frac{2i^3+4i^2+3i+3}{(i+1)(i+3)}<0.
-\]
-On the other exceptional line, $d=3i+3$, substitution gives
-\[
-b\!\left(2,d,\frac{d-3}{3}\right)=
-\frac{3(d+4)(d+9)(2d-3)(2d+3)}{(d+6)(2d+9)(8d^2+3d-9)},
-\]
-and
-\[
-1-b\!\left(2,d,\frac{d-3}{3}\right)
-=
-\frac{2(d+3)(2d^3+3d^2+27d+81)}
-{(d+6)(2d+9)(8d^2+3d-9)}>0.
-\]
-\end{proof}
-
-\begin{lem}\label{lem:b-base-m3}
-For $d\geq5$ and $1\leq i\leq\lfloor(d-3)/2\rfloor$, we have
-$b(3,d,i)>1$ unless $d=3i+2$. On that line, $b(3,3i+2,i)<0$.
-\end{lem}
-\begin{proof}
-The same calculation gives
-\[
- b(3,d,i)-1=
-\frac{N_3(d,i)}
-{4(i+1)(i+3)(i+4)(d-i+2)(d-i+3)Q(d,i)}.
-\]
-For $d\geq3i+3$, substitute $i=x+1$ and $d=3x+y+6$.
-For $2i+3\leq d\leq3i+1$, use $i=x+y+1$ and $d=2x+3y+4$.
-In both cases the new variables are nonnegative. The respective
-polynomials $N_3$ and $-N_3$ have nonnegative coefficients and positive
-constant term, as recorded in Appendix~\ref{app:positivity-certificates}.
-The signs of $Q$ then give $b(3,d,i)>1$.
-
-On the remaining line $d=3i+2$,
-\[
-b(3,3i+2,i)
-=-\frac{(3i+7)(2i^4+5i^3+4i^2-2i+6)}
-{(i+1)(i+3)(i+4)(2i+5)}.
-\]
-For $i=z+1$, the quartic factor in the numerator becomes
-\[
-2z^4+13z^3+31z^2+29z+15,
-\]
-which is positive for $z\geq0$.  Hence $b(3,3i+2,i)<0$, as
-required.
-\end{proof}
-
-\subsection{Induction on the corank}
-To extend these estimates to larger coranks, we use the elementary identity
-\[
-x'-1=Q(x-1)+(Q+R-1),\qquad x'=Qx+R.
-\]
-In particular, $x>1$ implies $x'>1$ whenever $Q>0$ and $Q+R>1$.
-The next lemma supplies the latter inequality for the recurrence in $m$.
-
-\begin{lem}\label{lem:m-step}
-The inequality $Q_3(m,d,i)+R_3(m,d,i)>1$ holds in the following ranges:
-\begin{align*}
-&m\geq3,\quad i\geq2,\quad d\geq3i+3;\\
-&m\geq3,\quad i\geq3,\quad 2i+3\leq d\leq3i;\\
-&i\geq1,\quad d=3i+2,\quad m\geq i+3.
-\end{align*}
-\end{lem}
-\begin{proof}
-For the first two ranges, write
-\begin{equation}\label{eq:m-step-numerator}
-Q_3+R_3-1=
-\frac{N(m,d,i)}{4(i+m)(i+m+1)(i+m+2)(m+d+1)(m+d-i+1)Q(d,i)}.
-\end{equation}
-The compact recurrence formulas in Appendix~\ref{app:b-rec-data} define
-$N$ explicitly and show that it is a polynomial.
-In the first range, substitute
-\[
-m=a+3,\qquad i=b+2,\qquad d=3b+9+c.
-\]
-In the second range, substitute
-\[
-m=a+3,\qquad i=b+c+3,\qquad d=2b+3c+9.
-\]
-In both cases $a,b,c\geq0$. The corresponding polynomials $N$ and $-N$
-have nonnegative coefficients and a positive constant term, as recorded in
-Appendix~\ref{app:positivity-certificates}. The sign of $Q$ is positive
-in the first range and negative in the second by
-Lemma~\ref{lem:delta-sign}. Thus $Q_3+R_3>1$ in both ranges.
-
-For the third range, put $x=m-i-3\geq0$. Evaluating $Q_3,R_3$ at
-$(m,3i+2,i)$ and simplifying \eqref{eq:m-step-numerator}, we obtain
-\begin{equation}\label{eq:critical-m-step}
-Q_3+R_3-1=\frac{\sum_{j=0}^4 c_j(i)x^j}
-{3(2i+x+3)(2i+x+4)(2i+x+5)(3i+x+6)(4i+x+6)},
-\end{equation}
-where
-\begin{align*}
-c_0(i)&=4(i+2)^2(2i+3)(10i^3+35i^2+13i-3),\\
-c_1(i)&=(i+2)(32i^5+420i^4+1396i^3+1519i^2+301i-78),\\
-c_2(i)&=48i^5+432i^4+1204i^3+1154i^2+159i-54,\\
-c_3(i)&=(i+2)(18i^3+71i^2+8i-3),\\
-c_4(i)&=i^2(2i+7).
-\end{align*}
-$c_j(i)>0$ for $i\geq1$ and $0\leq j\leq4$, so $Q_3+R_3>1$ here as well.
-\end{proof}
-
-\begin{lem}\label{lem:b-inductive}
-For $m\geq3$ and $i\geq2$, one has $b(m,d,i)>1$ whenever
-\[
-d\geq3i+3\qquad\text{or}\qquad 2i+3\leq d\leq3i.
-\]
-\end{lem}
-\begin{proof}
-Fix $(d,i)$. Lemma~\ref{lem:b-base-m3} gives the assertion at $m=3$.
-Since $Q_3>0$, the recurrence \eqref{eq:b-rec-m} and
-Lemma~\ref{lem:m-step} preserve $b>1$ as $m$ increases.
-\end{proof}
-
-\subsection{The boundary \texorpdfstring{$d=3i+1$}{d=3i+1}}
-The estimate $b>1$ is unnecessarily strong on this line. We use the sharper
-bound $\theta_d$ from \eqref{eq:sharp-barrier} instead.
-
-\begin{lem}\label{lem:boundary-pairs}
-For $i\geq2$, $d=3i+1$, and $m\geq2$, one has
-\[
-b(m,d,i)>\theta_d(m).
-\]
-\end{lem}
-\begin{proof}
-For $m=2$, Lemma~\ref{lem:b-base-m2} gives $b(2,d,i)>1$, whereas
-$\theta_d(2)=(d+4)/(2d+2)<1$. Define the two rational branches
-\[
-L_d(m)=\frac{m+d+2}{2(d+1)},\qquad
-T_d(m)=\frac{m+d+2}{2(m+1)}.
-\]
-They agree at $m=d$. The algebraic inequalities in
-Lemma~\ref{lem:boundary-affine} are
-\begin{align*}
-Q_3L_d(m)+R_3&>L_d(m+1) &&(2\leq m\leq d-1),\\
-Q_3T_d(m)+R_3&>T_d(m+1) &&(m\geq d).
-\end{align*}
-Because $Q_3>0$, the first inequality propagates $b>L_d$ from $m=2$ to
-$m=d$, and the second propagates $b>T_d$ from there. These are exactly
-the two branches of $\theta_d$, which proves the claim.
-\end{proof}
-
-\subsection{The first two nonconstant coefficients}\label{subsec:boundary-i1}
-The comparison at $i=1$ admits a shorter argument directly from the
-coefficient formula. The following proposition covers every rank needed
-in this section.
-
-\begin{prop}\label{prop:i1-large}
-For $m\geq2$ and $d\geq6$, every $M\in\mathrm{SP}(d,m+d)$ satisfies
-\[
-a(m,d,2)>a(m,d,1).
-\]
-\end{prop}
-\begin{proof}
-For $m=2$, $d\geq7$, and for $m=3$, $d\geq6$,
-Lemmas~\ref{lem:b-base-m2} and~\ref{lem:b-base-m3} give $b(m,d,1)>1$.
-Since $\delta(d,1)>0$, formula~\eqref{eq:b-factor} proves the claim in
-these cases.
-
-Now let $m\geq4$. Put $C=\binom{m+d}{m}$ and
-$\eta=d^3-6d^2+5d+3$, so that $\delta(d,1)=\eta/3>0$.
-The coefficient formula at $i=1$ is
-\[
-u(m,d,1)=\frac{d}{m+1}C-(m+d).
-\]
-Substituting this into \eqref{eq:u-shift-i} with $i=1$ gives
-\[
-\begin{aligned}
-\frac{u(m,d,2)-u(m,d,1)}{\delta(d,1)}
-&=\frac{3(m+d)(m+d+1)}{2\eta}\\
-&\quad+\frac{3d\bigl((d^2-5d+2)m-2(d+1)\bigr)}
-{2\eta(m+1)(m+2)}C.
-\end{aligned}
-\]
-The first term is positive. Subtracting $1/(m+1)$ from the coefficient
-of $C$ in the second term gives
-\[
-\frac{N(m,d)}{2\eta(m+1)(m+2)},
-\]
-where
-\[
-N(m,d)=d^3m-4d^3-3d^2m+18d^2-4dm-26d-6m-12.
-\]
-For $m\geq5$, $d\geq6$, write $m=a+5$ and $d=c+6$. Then
-\[
-N(m,d)=a(c^3+15c^2+68c+78)+c^3+21c^2+98c+6>0.
-\]
-For $m=4$, $d\geq8$, we instead have
-\[
-N(4,d)=6(d^2-7d-6)=6\bigl((d-8)^2+9(d-8)+2\bigr)>0.
-\]
-Thus the ratio above exceeds $C/(m+1)\geq\lambda$ in both ranges.
-Equation~\eqref{eq:a-coeff} proves the desired comparison.
-
-Only $(m,d)=(2,6),(4,6),(4,7)$ remain. Using
-$\lambda\leq C/(d+1)$, the respective lower bounds for
-$a(m,d,2)-a(m,d,1)$ are
-\[
-6,\qquad103,\qquad\frac{2871}{4}.
-\]
-All are positive, which completes the proof.
-\end{proof}
-
-\begin{lem}\label{lem:a1-positive}
-Let $M\in \mathrm{SP}(d,m+d)$ with $m\geq 2$ and $d\geq 5$.
-Then
-\[
-a(m,d,1)>1=a(m,d,0).
-\]
-\end{lem}
-\begin{proof}
-Put $n=m+d$ and $C=\binom{n}{m}$. The coefficient formula gives
-\[
-a(m,d,1)=\frac{dC}{m+1}-n-\lambda(d-1).
-\]
-For $m=2$, the bound $\lambda\leq C/(d+1)=(d+2)/2$ yields
-\[
-a(2,d,1)\geq\frac{(d+2)(d-3)(d+1)}6\geq14.
-\]
-
-Now let $m\geq3$. Using the weaker bound $\lambda\leq C/(m+1)$ gives
-\[
-a(m,d,1)\geq\frac{C}{m+1}-n
-=\frac1d\binom{n}{d-1}-n.
-\]
-Here $n\geq8$ and $4\leq d-1\leq n-4$. The symmetry and unimodality
-of a row of binomial coefficients imply
-$\binom{n}{d-1}\geq\binom{n}{4}$; this also follows immediately from
-$\binom{n}{j+1}/\binom{n}{j}=(n-j)/(j+1)$.
-Since $d\leq n-3$, we obtain
-\[
-a(m,d,1)\geq\frac1{n-3}\binom{n}{4}-n
-=n\left(\frac{(n-1)(n-2)}{24}-1\right)
-\geq\frac{3n}{4}\geq6.
-\]
-Thus $a(m,d,1)>1$ in both cases.
-\end{proof}
-
-\subsection{The signs of all noncritical differences}
-We now combine the estimates for $b$ with the sign of $\delta$.
-The two ranges in the next theorem cover every nonconstant consecutive
-comparison except $i=(d-2)/3$ when $d\equiv2\pmod3$.
-
-\begin{theo}\label{thm:first-difference-sign}
-Let $M\in\mathrm{SP}(d,m+d)$, with $m\geq2$ and $d\geq5$. Then
-\begin{align*}
-a(m,d,i+1)&>a(m,d,i)
-&&\left(1\leq i\leq\left\lfloor\frac{d-3}{3}\right\rfloor\right),\\
-a(m,d,i+1)&<a(m,d,i)
-&&\left(\left\lceil\frac{d-1}{3}\right\rceil
-\leq i\leq\left\lfloor\frac{d-1}{2}\right\rfloor-1\right).
-\end{align*}
-\end{theo}
-\begin{proof}
-The comparison at $i=1$ occurs only for $d\geq6$, and is precisely
-Proposition~\ref{prop:i1-large}.
-
-Now let $i\geq2$. On the increasing side, $d\geq3i+3$, so $\delta>0$.
-For $m\geq3$, Lemma~\ref{lem:b-inductive} gives $b>1$ and hence the
-desired sign. For $m=2$, the same argument uses
-Lemma~\ref{lem:b-base-m2}, except when $d=3i+3$.
-On that line,
-\[
-\lambda_{\max}(2,d)b(2,d,i)-\frac{d+2}{2}
-=\frac{d(d+2)(8d^3+66d^2-315d-513)}
-{2(d+6)(2d+9)(8d^2+3d-9)}>0.
-\]
-The cubic is $8x^3+282x^2+2817x+7830$ for $d=x+9$.
-Since $\lambda\leq(d+2)/2$, formula~\eqref{eq:b-factor} again gives
-$a(m,d,i+1)>a(m,d,i)$.
-
-On the decreasing side, $2i+3\leq d\leq3i+1$ and $\delta<0$.
-If $d\leq3i$, use $b>1$ from Lemma~\ref{lem:b-inductive} for $m\geq3$
-and Lemma~\ref{lem:b-base-m2} for $m=2$.
-If $d=3i+1$, Lemma~\ref{lem:boundary-pairs} gives $b>\theta_d(m)$.
-In either case $\lambda_{\max}b-\lambda>0$, which gives the negative
-sign in \eqref{eq:b-factor}.
-\end{proof}
-
-Together with Lemma~\ref{lem:a1-positive}, this proves unimodality for
-$m\geq2$ and $d\geq5$. For $d\not\equiv2\pmod3$, the unique mode is
-$\lfloor d/3\rfloor$. For $d\equiv2\pmod3$, only the comparison between indices
-$\lfloor d/3\rfloor$ and $\lfloor d/3\rfloor+1$ remains.
-Either sign, as well as equality, gives a unimodal sequence.
-
-\Needspace{20\baselineskip}
-\section{The mode}\label{sec:mode}
-
-Throughout this section, $M\in\mathrm{SP}(d,m+d)$ has $\lambda$
-circuit-hyperplanes, with $m\geq2$ and $d\geq5$.
-We determine which of the two possible indices is a mode, completing the
-proof of Theorem~\ref{thm:mode}.
-
-By Theorem~\ref{thm:first-difference-sign}, it remains to consider
-$d=3i+2$. The sign of
-\[
-a(m,3i+2,i+1)-a(m,3i+2,i)
-=\delta(3i+2,i)\bigl(\lambda_{\max}(m,3i+2)b(m,3i+2,i)-\lambda\bigr)
-\]
-decides the mode. Since $\delta(3i+2,i)>0$, we need only compare
-$\lambda_{\max}b$ with $\lambda$. We first treat $i\geq2$; rank five
-will be considered separately. We bound $b$ on the diagonal $m=i+2$.
-The same bound will then give the positive comparisons by recurrence in $m$.
-
-\subsection{The negative range}
-\begin{lem}\label{lem:critical-sign}
-For $i\geq2$ and $1\leq m\leq i+2$, one has
-\[
-b(m,3i+2,i)<0.
-\]
-\end{lem}
-\begin{proof}
-We first treat $m\leq i+1$. The corank-one case follows from
-Lemma~\ref{lem:m-one-mode} and $\delta(3i+2,i)>0$.
-On $d=3i+2$, the inhomogeneous term in the $m$-recurrence factors as
-\[
-R_3(m,3i+2,i)=
--\frac{(i+2)(2i+3)(m+1)(3i+m+5)P(m,i)}
-{3(i+m)(i+m+1)(i+m+2)(2i+m+3)(3i+m+3)},
-\]
-where
-\[
-P(m,i)=3i^3-2mi^2+6i^2-m^2i-4mi+3i-m.
-\]
-For $1\leq m\leq i$, put $r=i-m\geq0$. Then
-\[
-P(m,m+r)=4m^2r+2m^2+7mr^2+8mr+2m+3r^3+6r^2+3r>0.
-\]
-Hence $R_3<0$ in every step from $m=1$ to $m=i+1$.
-Since $Q_3>0$, induction in $m$ preserves negativity on this range.
-
-For the remaining boundary, put $z(i)=b(i+2,3i+2,i)$.
-Appendix~\ref{app:diagonal-recurrences} gives
-\[
-z(i+1)=\alpha_2(i)z(i)+\beta_2(i),\qquad \alpha_2(i)<0.
-\]
-We claim the stronger bound
-\begin{equation}\label{eq:z-bounds}
--\frac38<z(i)<0\qquad(i\geq2).
-\end{equation}
-The initial value is $z(2)=-49/135$, with $z(2)+3/8=13/1080>0$.
-For the induction step, we have
-\begin{align}
-\beta_2(i)-\frac38\alpha_2(i)
-&=-\frac{(i+3)^2(2i+5)(50i^2+151i+105)}
-{24(i+2)(2i+1)(2i+3)(3i+5)(3i+7)}<0,
-\label{eq:z-upper-residual}\\
-\beta_2(i)+\frac38
-&=\frac{(4i+9)K(i)}
-{24(i+2)(2i+1)(3i+5)(3i+7)(4i+5)}>0,
-\label{eq:z-lower-residual}
-\end{align}
-where
-\[
-\begin{aligned}
-K(i)&=106 i^4+377 i^3+32 i^2-965 i-750\\
-&=(106i^4-750)+i(377i^2-965)+32i^2>0
-\qquad(i\geq2).
-\end{aligned}
-\]
-Since $\alpha_2(i)<0$, the inductive hypothesis gives
-\[
--\frac38<\beta_2(i)<z(i+1)
-<\beta_2(i)-\frac38\alpha_2(i)<0.
-\]
-This proves \eqref{eq:z-bounds} and hence the remaining case $m=i+2$.
-\end{proof}
-
-\subsection{The positive range}
-We apply the corank recurrence first at $m=i+2$ and then at $m=i+3$.
-The first step uses $z(i)>-3/8$ from \eqref{eq:z-bounds} to obtain a lower
-bound for $b(i+3,3i+2,i)$; the second uses that bound to prove
-$b(i+4,3i+2,i)>1$.
-\begin{lem}\label{lem:positive-diagonal}
-One has
-\begin{align*}
-b(i+3,3i+2,i)&>\theta_{3i+2}(i+3) &&(i\geq4),\\
-b(m,3i+2,i)&>1 &&(i\geq2,\ m\geq i+4).
-\end{align*}
-\end{lem}
-\begin{proof}
-With $z(i)=b(i+2,3i+2,i)$, the recurrence \eqref{eq:b-rec-m} gives
-\begin{equation}\label{eq:critical-corank-bridge}
-b(i+3,3i+2,i)
-=\frac{(i+3)(4i+7)}{(3i+5)(4i+5)}
-\left(z(i)+\frac{3i^2+5i+1}{6(i+1)}\right).
-\end{equation}
-The coefficient of $z(i)$ in \eqref{eq:critical-corank-bridge} is positive.
-We substitute the lower bound $z(i)>-3/8$ and use the identity
-\[
--\frac38+\frac{3i^2+5i+1}{6(i+1)}
-=\frac{(3i-1)(4i+5)}{24(i+1)}.
-\]
-The factor $4i+5$ then cancels with the denominator in
-\eqref{eq:critical-corank-bridge}, giving
-\begin{equation}\label{eq:critical-corank-lower}
-b(i+3,3i+2,i)>L(i):=\frac{(i+3)(3i-1)(4i+7)}
-{24(i+1)(3i+5)}.
-\end{equation}
-At this point $\theta_{3i+2}(i+3)=(4i+7)/(6(i+1))$, so
-\begin{equation}\label{eq:critical-corank-sharp}
-L(i)-\theta_{3i+2}(i+3)
-=\frac{(4i+7)(3i^2-4i-23)}{24(i+1)(3i+5)}>0
-\qquad(i\geq4).
-\end{equation}
-This proves the first inequality.
-
-Apply \eqref{eq:b-rec-m} once more. Since $Q_3>0$, we obtain
-\begin{equation}\label{eq:critical-corank-margin}
-\begin{aligned}
-b(i+4,3i+2,i)-1
-&>Q_3(i+3,3i+2,i)L(i)+R_3(i+3,3i+2,i)-1\\
-&=\frac{H(i)}{12(i+1)(2i+3)(2i+5)(3i+5)},
-\end{aligned}
-\end{equation}
-where
-\[
-\begin{aligned}
-H(i)&=48 i^5+286 i^4+391 i^3-502 i^2-1543 i-960\\
-&=(48i^5-960)+i^2(286i^2-502)+i(391i^2-1543)>0
-\qquad(i\geq2).
-\end{aligned}
-\]
-Each parenthesized expression is positive for $i\geq2$.
-Thus $b(i+4,3i+2,i)>1$. Lemma~\ref{lem:m-step} propagates this
-inequality to every $m\geq i+4$.
-\end{proof}
-
-Together with Lemma~\ref{lem:critical-sign}, this settles all comparisons
-with $i\geq2$ except $i=2,3$ at $m=i+3$, namely $(m,d)=(5,8),(6,11)$.
-
-\subsection{Rank five and the remaining exceptions}
-For $d=5$, the coefficient formula gives
-\begin{align*}
-a(m,5,1)&=\frac{m(m+5)(m^2+9m+26)}{24}-4\lambda,\\
-a(m,5,2)&=\frac{m(m+1)(m+4)(m+5)}{12}-5\lambda.
-\end{align*}
-Hence
-\begin{equation}\label{eq:rank-five-difference}
-a(m,5,2)-a(m,5,1)=T(m)-\lambda,
-\qquad T(m)=\frac{m(m+5)(m^2+m-18)}{24}.
-\end{equation}
-Since $T(2)=-7$ and $T(3)=-6$, the difference is negative for $m=2,3$.
-For $m\geq5$, put
-\[
-B(m)=\frac1{m+1}\binom{m+5}{m},
-\]
-which bounds $\lambda$ by \eqref{eq:lambda-range}. The factorization
-\[
-T(m)-B(m)=\frac{(m+5)(m-6)(m^2+5m+1)}{30}
-\]
-shows that the difference is positive for $m\geq7$.
-The intervening values are
-\[
-T(4)=3,\qquad T(5)=25,\qquad T(6)=B(6)=66.
-\]
-Thus the mode shifts from $2$ to $1$ at $\lambda=4$ for $m=4$, and at
-$\lambda=26$ for $m=5$. At $m=6$, equality is possible only when
-$\lambda=66$, and the difference is otherwise positive.
-The three plateaux have polynomials
-\begin{equation}\label{eq:plateau-polynomials}
-1+105t+105t^2,\qquad1+100t+100t^2,\qquad1+55t+55t^2.
-\end{equation}
-Their existence will be verified below.
-
-For the two parameter pairs $(m,d)=(5,8),(6,11)$ left above,
-the same coefficient formula gives
-\begin{align}
-a(5,8,3)-a(5,8,2)&=494-6\lambda,
-\label{eq:rank-eight-difference}\\
-a(6,11,4)-a(6,11,3)&=51680-55\lambda.
-\label{eq:rank-eleven-difference}
-\end{align}
-The zeros of these affine expressions are $247/3$ and $10336/11$,
-respectively. Neither is an integer. The differences are therefore negative
-exactly when $\lambda\geq83$ and $\lambda\geq940$, respectively, and
-no additional plateau occurs.
-
-\begin{proof}[Proof of Theorem~\ref{thm:mode}]
-For $d\not\equiv2\pmod3$, Theorem~\ref{thm:first-difference-sign} and
-Lemma~\ref{lem:a1-positive} give the unique mode $\lfloor d/3\rfloor$.
-Suppose $d=3i+2$.
-For $i\geq2$, Lemma~\ref{lem:critical-sign} puts the mode at $i$ when
-$m\leq i+2$. For $i\geq2$ and $m\geq i+4$,
-Lemma~\ref{lem:positive-diagonal} puts the mode at $i+1$.
-The same conclusion holds at $m=i+3$ for $i\geq4$.
-The two remaining cases, $i=2,3$ at $m=i+3$, are exactly
-$(m,d)=(5,8),(6,11)$. Their thresholds follow from
-\eqref{eq:rank-eight-difference} and \eqref{eq:rank-eleven-difference}.
-Finally, \eqref{eq:rank-five-difference} settles $i=1$.
-Since $m\geq i+3$ is equivalent to $d\leq3m-7$ on $d=3i+2$, these
-comparisons give exactly $\kappa(m,d)$ and the four exceptions stated.
-\end{proof}
-
-\begin{proof}[Proof of Theorem~\ref{thm:strict-unimodality}]
-If $M$ has rank zero or corank zero, then $P_M(t)=1$.
-For $1\leq d\leq4$, the coefficient sequence has at most two terms, so
-it is unimodal. We may therefore assume $d\geq5$ and $m\geq1$.
-The case $m=1$ follows from Lemma~\ref{lem:m-one-mode}.
-For $m\geq2$, Lemma~\ref{lem:a1-positive} gives
-$a(m,d,0)=1<a(m,d,1)$.
-If $d\not\equiv2\pmod3$, all the remaining differences have the strict
-signs given by Theorem~\ref{thm:first-difference-sign}.
-
-If $d=3i+2$, those signs give
-\[
-a(m,d,0)<\cdots<a(m,d,i),\qquad
- a(m,d,i+1)>a(m,d,i+2)>\cdots.
-\]
-The second chain is vacuous when $i+1=\lfloor(d-1)/2\rfloor$.
-Either sign for the difference between indices $i$ and $i+1$ gives strict
-unimodality; equality gives a plateau of length two. The preceding
-comparisons show that equality occurs exactly at
-\[
-(m,d,\lambda)=(4,5,3),\quad(5,5,25),\quad(6,5,66).
-\]
-The rank-five calculation gives the three polynomials in
-\eqref{eq:plateau-polynomials}, whose realizability is established in the
-next subsection.
-\end{proof}
-
-\subsection{Realizability of the exceptional parameters}\label{subsec:realizability}
-We distinguish the coefficient comparisons above from the existence of
-matroids with the specified parameters. We recall, with a proof, the standard
-description of sparse paving matroids by circuit-hyperplanes; see
-Lee, Nasr and Radcliffe~\cite{LN2021} and
-Pendavingh and van der Pol~\cite{PV2015}.
-
-\begin{lem}\label{lem:stable-family-construction}
-Let $1\leq r<n$, and let $\mathcal H$ be a family of $r$-subsets of an
-$n$-element set $E$ such that
-\[
-|H\cap H'|\leq r-2\qquad(H,H'\in\mathcal H,\ H\ne H').
-\]
-Then $\binom Er\setminus\mathcal H$ is the set of bases of a rank-$r$
-sparse paving matroid whose circuit-hyperplanes are exactly $\mathcal H$.
-The matroid is loopless when $r\geq2$.
-\end{lem}
-\begin{proof}
-Every $(r-1)$-subset of $E$ lies in at least two $r$-subsets, at most one
-of which is in $\mathcal H$. It therefore extends to a member of
-$\mathcal B=\binom Er\setminus\mathcal H$, and in particular
-$\mathcal B\ne\varnothing$.
-To check basis exchange, take $B_1,B_2\in\mathcal B$ and
-$e\in B_1\setminus B_2$. If $B_2\setminus B_1$ has one element $f$,
-then $(B_1\setminus\{e\})\cup\{f\}=B_2$. Otherwise there are at least
-two candidate sets $(B_1\setminus\{e\})\cup\{f\}$, and any two share
-$r-1$ elements. At most one candidate is in $\mathcal H$, so a basis
-exchange is again possible.
-
-Every $(r-1)$-subset is independent, hence the resulting matroid is
-paving. Each $H\in\mathcal H$ is a circuit of rank $r-1$. For
-$e\notin H$ and $h\in H$, the set $(H\setminus\{h\})\cup\{e\}$
-is a basis, so $H$ is also a flat. Conversely, every circuit-hyperplane
-has size $r$ and is a nonbasis, hence belongs to $\mathcal H$.
-The complements of the members of $\mathcal H$ have pairwise intersections
-of size at most $n-r-2$. Applying the same argument to the complementary
-bases shows that the dual is paving. If $r\geq2$, every singleton lies in
-an independent $(r-1)$-subset, so there are no loops.
-\end{proof}
-
-Let $A(n,4,w)$ be the largest size of a family of $w$-subsets of an
-$n$-element set with pairwise intersections of size at most $w-2$.
-Equivalently, this is the usual binary constant-weight code number with
-minimum Hamming distance at least four. By Lemma~\ref{lem:stable-family-construction},
-for $2\leq d<n$, the possible circuit-hyperplane counts at fixed $n,d$
-are precisely
-\[
-0,1,\ldots,A(n,4,d).
-\]
-Indeed, every subfamily of an admissible family is again admissible.
-Complementation gives $A(n,4,w)=A(n,4,n-w)$.
-
-For the rank-five plateaux, take the Witt $4$-$(11,5,1)$
-design~\cite{Witt1938}. It has $66$ blocks, and distinct blocks intersect
-in at most three points. Each point lies in $30$ blocks and each pair in
-$12$ blocks. Thus $36$ blocks avoid a fixed point, and $18$ avoid two fixed
-points. On the remaining ten and nine points, respectively, these families
-satisfy the hypotheses of Lemma~\ref{lem:stable-family-construction}.
-Choosing $25$ blocks from the first family, $3$ from the second, and all
-$66$ blocks on eleven points realizes the respective triples
-$(5,5,25)$, $(4,5,3)$, and $(6,5,66)$.
-
-The counts $18$ and $36$ are also optimal. Counting incidences between
-points and blocks gives the elementary bound
-\begin{equation}\label{eq:johnson-count}
-A(n,4,w)\leq
-\left\lfloor\frac{n}{w}A(n-1,4,w-1)\right\rfloor\qquad(w\geq2).
-\end{equation}
-In fact, the blocks containing a fixed point, with that point deleted,
-form a family counted by $A(n-1,4,w-1)$.
-Since a family of $2$-subsets has to be a matching,
-$A(7,4,2)=3$. Successive applications of \eqref{eq:johnson-count} give
-\[
-A(8,4,3)\leq8,\qquad A(9,4,4)\leq18,\qquad A(10,4,5)\leq36.
-\]
-Together with the Witt constructions and complementation, this proves
-\[
-A(9,4,5)=18,\qquad A(10,4,5)=36.
-\]
-Consequently, all exceptional values $4\leq\lambda\leq18$ and
-$26\leq\lambda\leq36$ occur for $(m,d)=(4,5)$ and $(5,5)$,
-respectively, and no larger value occurs at either pair.
-
-For $(m,d)=(5,8)$, an explicit code of size $123$ is given in
-Brouwer's tables~\cite{BrouwerTables}. Taking complements and subfamilies
-therefore realizes every $83\leq\lambda\leq123$.
-This is a lower-bound construction, not a determination of $A(13,4,5)$.
-For $(m,d)=(6,11)$, the final exceptional case in
-Theorem~\ref{thm:mode} is realizable if and only if $A(17,4,6)\geq940$.
-The same elementary counting bound gives
-\[
-A(14,4,3)\leq28,\quad A(15,4,4)\leq105,\quad
-A(16,4,5)\leq336,\quad A(17,4,6)\leq952,
-\]
-starting with $A(13,4,2)=6$.
-Thus only $940\leq\lambda\leq952$ could realize this exceptional case.
-We do not assert its realizability; the coefficient comparison remains
-valid for every matroid with these parameters.
-
-
-\begin{coro}\label{cor:asymptotic}
-Let $k_n$ be the number of loopless matroids on a fixed $n$-element set
-whose Kazhdan--Lusztig polynomials are unimodal. Then
-\[
-\lim_{n\to\infty}\frac{\log k_n}{\log N_n}=1.
-\]
-\end{coro}
-\begin{proof}
-A sparse paving matroid with a loop has rank at most one, so there are at
-most $2^n$ such matroids. Theorem~\ref{thm:strict-unimodality} therefore gives
-$k_n\geq s_n-2^n$.
-
-For completeness, $2^n/s_n\to0$ follows from a simple construction.
-For $n\geq4$, put $r=\lfloor n/2\rfloor$ and label the ground set by
-$0,\ldots,n-1$. Partition its $r$-subsets according to the sum of their
-elements modulo $n$. Two sets in the same part cannot intersect in
-$r-1$ elements, since the two remaining elements would then be congruent
-modulo $n$. The largest part has at least $\binom nr/n$ members, and each
-of its subfamilies defines a different sparse paving matroid by
-Lemma~\ref{lem:stable-family-construction}. Hence
-\[
-s_n\geq 2^{\binom nr/n},
-\]
-which implies $2^n/s_n\to0$. It follows that
-$\log(s_n-2^n)/\log s_n\to1$. The conclusion now follows from
-$k_n\leq N_n$ and the theorem of Pendavingh and van der Pol~\cite{PV2015}.
-\end{proof}
-
-\section{Non-degeneracy}\label{sec:nondegeneracy}
-
-Following Ferroni and Vecchi~\cite{FV2022}, a matroid of positive rank $d$ is
-\emph{non-degenerate} if
-\[
-\deg P_M(t)=\left\lfloor\frac{d-1}{2}\right\rfloor.
-\]
-
-Gedeon, Proudfoot and Young~\cite[Conjecture~2.5]{Gedeon2017}
-conjectured that every connected regular matroid is non-degenerate.
-For sparse paving matroids, we give a complete classification of the
-degenerate cases of positive rank and corank.
-
-The coefficient at index $\lfloor(d-1)/2\rfloor$ determines whether
-$M$ is non-degenerate. We first prove that it is positive when $m\geq2$
-and $d\geq5$, and then consider the remaining ranks and coranks.
-
-\begin{lem}\label{lem:terminal-positive-spkl}
-Let $m\geq2$ and $d\geq5$, and put
-\[
-r=\left\lfloor\frac{d-1}{2}\right\rfloor.
-\]
-For every $M\in\mathrm{SP}(d,m+d)$, we have $a(m,d,r)>0$.
-\end{lem}
-
-\begin{proof}
-Put $C=\binom{m+d}{m}$ and
-\[
-T_{m,d}=\frac{u(m,d,r)}{\omega(d,r)}.
-\]
-By \eqref{eq:delta-d-u1}, $\omega(d,r)>0$. The coefficient formula gives
-\begin{equation}\label{eq:terminal-factor}
-a(m,d,r)=\omega(d,r)\bigl(T_{m,d}-\lambda\bigr).
-\end{equation}
-It suffices to show that $T_{m,d}$ exceeds the bound for $\lambda$ in
-\eqref{eq:lambda-range}.
-
-Suppose first that $d=2k+1$, where $k\geq2$. The sum in
-Lemma~\ref{lem:u-fixed-d} has one term, so \eqref{eq:delta-d-u1} gives
-\begin{equation}\label{eq:T-odd}
-T_{m,2k+1}
-=C\frac{m(k+2)}{2(k+m)(k+m+1)}.
-\end{equation}
-For $2\leq m\leq2k+1$, we have $\lambda\leq C/(2k+2)$ and
-\[
-T_{m,2k+1}-\frac{C}{2k+2}
-=\frac{C(m-1)(k^2+k-m)}
-{2(k+1)(k+m)(k+m+1)}>0,
-\]
-since $k^2+k-m\geq k^2-k-1>0$. For $m\geq2k+1$, the bound is
-$\lambda\leq C/(m+1)$, and
-\[
-T_{m,2k+1}-\frac{C}{m+1}
-=\frac{Ck(m^2-3m-2k-2)}
-{2(m+1)(k+m)(k+m+1)}>0.
-\]
-The quadratic factor is increasing in $m$ on this range and equals
-$4(k^2-k-1)>0$ at $m=2k+1$.
-
-Now let $d=2k$, where $k\geq3$. The sum in Lemma~\ref{lem:u-fixed-d}
-has two terms. The same calculation gives
-\begin{equation}\label{eq:T-even}
-T_{m,2k}
-=C\frac{km(k+2)(k^2+km-m+1)}
-{2(k-1)(k+1)(k+m-1)(k+m)(k+m+1)}.
-\end{equation}
-The identity
-\[
-k^2+km-m+1=(k-1)(k+m+1)+2
-\]
-provides a useful lower bound:
-\begin{equation}\label{eq:terminal-even-lower}
-\frac{T_{m,2k}}{C}>
-F_k(m):=\frac{k(k+2)}{2(k+1)}
-\frac{m}{(m+k-1)(m+k)}.
-\end{equation}
-We compare $F_k(m)$ with $1/(2k+1)$ for $m\leq2k$, and with
-$1/(m+1)$ for $m\geq2k$.
-
-For $2\leq m\leq2k$, differentiation gives
-\[
-\frac{\d}{\d m}\frac{m}{(m+k-1)(m+k)}
-=\frac{k(k-1)-m^2}{(m+k-1)^2(m+k)^2}.
-\]
-Thus $m/((m+k-1)(m+k))$ first increases and then decreases, so its
-minimum on the interval is at an endpoint. At those endpoints,
-\[
-F_k(2)=\frac{k}{(k+1)^2},\qquad
-F_k(2k)=\frac{k(k+2)}{3(k+1)(3k-1)}.
-\]
-Both exceed $1/(2k+1)$. Indeed,
-\begin{align*}
-(2k+1)F_k(2)-1&=\frac{k^2-k-1}{(k+1)^2}>0,\\
-(2k+1)F_k(2k)-1
-&=\frac{2k^3-4k^2-4k+3}{3(k+1)(3k-1)}>0.
-\end{align*}
-For the second inequality, set $k=x+3$. Its numerator becomes
-$2x^3+14x^2+26x+9>0$.
-It follows that $T_{m,2k}>C/(2k+1)\geq\lambda$ on this interval.
-
-For $m\geq2k$, write
-\[
-(m+1)F_k(m)=\frac{k(k+2)}{2(k+1)}
-\frac{m}{m+k}\frac{m+1}{m+k-1}.
-\]
-Each of the two fractions is increasing in $m$, since $k\geq3$.
-Consequently,
-\[
-(m+1)F_k(m)\geq(2k+1)F_k(2k)>1,
-\]
-and hence $T_{m,2k}>C/(m+1)\geq\lambda$ on this range as well.
-Together with the odd-rank calculation, \eqref{eq:terminal-factor}
-proves the lemma.
-\end{proof}
-
-Together with the corank-one case and the coefficient formulas in low
-rank, this gives the following classification.
-
-\begin{theo}[Non-degeneracy]\label{thm:nondegeneracy}
-Let $M$ be a loopless sparse paving matroid of rank $d$ on $m+d$ elements,
-with $m,d\geq1$ and $\lambda$ circuit-hyperplanes. Then $M$ is degenerate
-if and only if
-\[
- m=1,\quad d\geq3\text{ is odd},\quad\lambda=1,
- \qquad\text{or}\qquad(m,d,\lambda)=(4,3,7).
-\]
-\end{theo}
-
-\begin{proof}
-If $d=1$, looplessness gives $\lambda=0$ and $P_M(t)=1$, so $M$ is
-non-degenerate. Assume $d\geq2$ and put $r=\lfloor(d-1)/2\rfloor$.
-For $m=1$, the bound \eqref{eq:lambda-range} gives
-$\lambda\in\{0,1\}$. If $\lambda=0$, then
-$P_M(t)=P_{U_{1,d}}(t)$ and its coefficient at index $r$ is positive.
-If $\lambda=1$, equation~\eqref{eq:a-coeff} gives
-$P_M(t)=P_{U_{1,d-1}}(t)$. The formula in
-Lemma~\ref{lem:m-one-mode} shows that its coefficient at index $r$
-vanishes exactly when $d\geq3$ is odd.
-
-Now assume $m\geq2$. For $d\leq2$, we have $r=0$ and $P_M(0)=1$.
-When $d=3$, equation~\eqref{eq:a-coeff} gives
-\[
-a(m,3,1)=\frac{m(m+3)}2-2\lambda.
-\]
-A zero would require $\lambda=m(m+3)/4$. This is not an integer for
-$m=2,3$, and it equals $7$ for $m=4$. For $m\geq5$,
-\[
-\lambda\leq\frac{(m+3)(m+2)}6
-<\frac{m(m+3)}4,
-\]
-where the difference between the last two expressions is
-$(m-4)(m+3)/12$. Thus the only degenerate parameter triple in rank three
-is $(m,d,\lambda)=(4,3,7)$.
-
-For $d=4$,
-\[
-a(m,4,1)=\frac{m(m+4)(m+5)}6-3\lambda.
-\]
-For $m=2$, the bound $\lambda\leq3$ gives $a(2,4,1)\geq5$.
-For $m\geq3$, the weaker bound
-$\lambda\leq\binom{m+4}{m}/(m+1)$ gives
-\[
-a(m,4,1)\geq\frac{(m+4)(m^2+5m-18)}{24}>0.
-\]
-Finally, Lemma~\ref{lem:terminal-positive-spkl} covers every $d\geq5$.
-
-\end{proof}
-
-\begin{remark}
-Both kinds of exceptional parameters are realizable. For the corank-one case, let $H$ have
-$d$ elements and adjoin a coloop $e$ to the rank-$(d-1)$ uniform matroid
-on $H$. Its bases are exactly the $d$-subsets of $H\cup\{e\}$ other than
-$H$. Lemma~\ref{lem:stable-family-construction} shows that it is loopless
-and sparse paving, with $H$ as its unique circuit-hyperplane.
-For the rank-three case, take the seven nonzero vectors of $\mathbb F_2^3$.
-The triples $\{x,y,x+y\}$, with $x\ne y$, form seven distinct sets,
-and every pair of points belongs to exactly one of them.
-Lemma~\ref{lem:stable-family-construction} therefore gives a rank-three
-sparse paving matroid with seven circuit-hyperplanes. This is the Fano
-matroid, and $a(4,3,1)=14-2\cdot7=0$.
-\end{remark}
-
-
-\appendix
-\section{Six coefficient comparisons}\label{app:positivity-certificates}
-This appendix records the polynomial comparisons used for coranks two and
-three and for the induction on $m$. All six are obtained from explicit
-rational expressions in the paper. After the indicated substitutions, each
-polynomial has nonnegative coefficients and a positive constant term.
-These facts imply positivity on the required parameter regions.
-
-\subsection{The corank induction}
-The numerator in \eqref{eq:m-step-numerator} can be written without expanded
-recurrence coefficients. Put $n=m+d$ and
-\[
-\ell_m=d^2-3di-d+3i^2+im+2i.
-\]
-Then
-\begin{align}
-W(m,d,i)&=(n+1)(n-i+1)(i+m)\ell_{m+1}\notag\\
-&\quad-(n+2)(i+m+2)\bigl(m\ell_m+i(d-i-1)(n+1)\bigr),
-\label{eq:m-kernel}\\
-N(m,d,i)&=(i+2)(m+1)(d-i-2)(d-i+1)(n+3)W(m,d,i)\notag\\
-&\quad+4(i+m)(i+m+1)(i+m+2)Q(d,i)\notag\\
-&\qquad\times\bigl((m+1)(n+3)-(n+1)(n-i+1)\bigr).
-\label{eq:m-numerator-explicit}
-\end{align}
-Substituting the formulas for $H,K_m,Q_3$ in
-Appendix~\ref{app:b-rec-data} proves these identities.
-Define
-\begin{align*}
-N_+(a,b,c)&=N(a+3,3b+9+c,b+2),\\
-N_-(a,b,c)&=-N(a+3,2b+3c+9,b+c+3).
-\end{align*}
-Write each polynomial as a polynomial in $a$ with coefficients in
-$\mathbb Z[b,c]$. For each power of $a$, Table~\ref{tab:orthant-certificates} gives the
-number of nonzero coefficients in $(b,c)$, the least such coefficient,
-and the constant term. In particular, every entry certifies a polynomial
-that is positive for $b,c\geq0$.
-
-\begin{table}[htbp]
-\centering\small
-\begin{tabular}{@{}ccrrr@{}}
-\toprule
-Polynomial & Power of $a$ & Terms & Least coefficient & Constant term\\
-\midrule
-$N_+$ & $0$ & $51$ & $4$ & $7990080$\\
- & $1$ & $51$ & $1$ & $6868576$\\
- & $2$ & $43$ & $1$ & $1621024$\\
- & $3$ & $34$ & $2$ & $118688$\\
- & $4$ & $25$ & $1$ & $2720$\\
-\midrule
-$N_-$ & $0$ & $54$ & $8$ & $13440000$\\
- & $1$ & $54$ & $4$ & $6739040$\\
- & $2$ & $44$ & $8$ & $896720$\\
- & $3$ & $35$ & $5$ & $38080$\\
- & $4$ & $27$ & $1$ & $400$\\
-\bottomrule
-\end{tabular}
-\caption{Coefficient comparisons for the two corank inductions.}
-\label{tab:orthant-certificates}
-\end{table}
-
-Thus the expansions of $N_+$ and $N_-$ contain $204$ and $214$ nonzero
-terms, respectively, all with positive coefficients.
-The expressions \eqref{eq:m-kernel}--\eqref{eq:m-numerator-explicit}
-fix the polynomials, including their integer scaling.
-
-\subsection{Coranks two and three}
-For clarity, set
-\[
-D_2(d,i)=2(i+1)(i+3)(d-i+2)Q(d,i),
-\]
-\[
-D_3(d,i)=4(i+1)(i+3)(i+4)(d-i+2)(d-i+3)Q(d,i).
-\]
-The polynomials in Lemmas~\ref{lem:b-base-m2} and
-\ref{lem:b-base-m3} are
-\[
-N_2=D_2\bigl(b(2,d,i)-1\bigr),\qquad
-N_3=D_3\bigl(b(3,d,i)-1\bigr).
-\]
-They are obtained from the two- and three-term instances of
-\eqref{eq:u-def-sum}, using \eqref{eq:delta-quartic}.
-\Needspace{10\baselineskip}
-The following table summarizes the coefficient data for the four expanded
-polynomials used in the proofs.
-\begin{center}\small
-\begin{tabular}{@{}lrr@{}}
-\toprule
-Polynomial & Terms & Least coefficient\\
-\midrule
-$N_2(3x+y+7,x+1)$ & $34$ & $1$\\
-$-N_2(2x+3y+4,x+y+1)$ & $33$ & $1$\\
-$N_3(3x+y+6,x+1)$ & $51$ & $3$\\
-$-N_3(2x+3y+4,x+y+1)$ & $54$ & $2$\\
-\bottomrule
-\end{tabular}
-\end{center}
-All four constant terms are positive. The six expansions can be checked
-directly from the displayed formulas using exact arithmetic.
-
-\section{The sharper bound on \texorpdfstring{$d=3i+1$}{d=3i+1}}
-\label{app:boundary-comparison}
-We prove the two inequalities used in Lemma~\ref{lem:boundary-pairs}.
-For the first, a quartic has no interior minimum on the relevant interval,
-so only its endpoint values are needed. For the second, translation by
-the lower endpoint gives a polynomial with positive coefficients.
-
-\begin{lem}\label{lem:boundary-affine}
-Let $i\geq2$, $d=3i+1$, and define
-\[
-L_d(m)=\frac{m+d+2}{2(d+1)},\qquad
-T_d(m)=\frac{m+d+2}{2(m+1)}.
-\]
-Then
-\begin{align*}
-Q_3L_d(m)+R_3-L_d(m+1)&>0 &&(2\leq m\leq3i),\\
-Q_3T_d(m)+R_3-T_d(m+1)&>0 &&(m\geq3i+1).
-\end{align*}
-Here every recurrence coefficient is evaluated at $(m,3i+1,i)$.
-\end{lem}
-\begin{proof}
-Put
-\[
-D(i,m)=2(i+m)(i+m+1)(i+m+2)(2i+m+2)(3i+m+2)(8i^2+3i-2).
-\]
-This denominator is positive for $i\geq2$ and $m\geq2$.
-Substituting the recurrence formulas gives quartic polynomials $P_i(m)$
-and $S_i(m)$ satisfying
-\begin{align}
-Q_3L_d(m)+R_3-L_d(m+1)
-&=\frac{(3i+m+4)P_i(m)}{(3i+2)D(i,m)},\label{eq:boundary-left-residual}\\
-Q_3T_d(m)+R_3-T_d(m+1)
-&=\frac{(3i+m+4)S_i(m)}{(m+2)D(i,m)}.\label{eq:boundary-right-residual}
-\end{align}
-We record below the coefficients and evaluations needed to determine their signs.
-
-Write $P_i(m)=\sum_{j=0}^4 p_j(i)m^j$.
-The coefficients needed for its shape are
-\begin{align*}
-p_1(i)&=(i+1)\bigl(i^3(108i^3-19)+i^2(326i^3-152)
-                         +i(274i^3-58)+4\bigr),\\
-p_2(i)&=i^2(72i^4-96i^2-102)+i(108i^4-221i^2-1)+6,\\
-p_4(i)&=-2i(8i^2+3i-2).
-\end{align*}
-Thus $p_1,p_2>0$ and $p_4<0$ for $i\geq2$.
-For $p_2$, the two bracketed expressions are at least $666$ and $843$,
-respectively, using $i^2\geq4$.
-For $m>0$,
-\[
-\frac{P_i'(m)}{m^2}=\frac{p_1(i)}{m^2}+\frac{2p_2(i)}m+3p_3(i)+4p_4(i)m
-\]
-is strictly decreasing: its derivative is
-$-2p_1(i)/m^3-2p_2(i)/m^2+4p_4(i)<0$.
-It tends to $+\infty$ as $m\downarrow0$ and to $-\infty$ as
-$m\to\infty$. Thus $P_i$ first increases and then decreases, and its
-minimum on $[2,3i]$ is attained at an endpoint. The endpoint values are
-\begin{align*}
-P_i(2)&=(i+2)\bigl(i^3(276i^3-886)+i^2(908i^3-657)
-                    +453i^4+2i+24\bigr)>0,\\
-P_i(3i)&=4i(2i+1)(3i+1)\bigl(54i^5-67i^4-50i^3+3i^2-22i-8\bigr)>0.
-\end{align*}
-For the last inequality, putting $i=x+2$ changes the final factor to
-\[
-54x^5+473x^4+1574x^3+2415x^2+1566x+216.
-\]
-Hence $P_i(m)>0$ throughout $[2,3i]$.
-
-For the second, write $y=m-3i-1\geq0$. Then
-\begin{equation}\label{eq:boundary-tail-expansion}
-S_i(3i+1+y)=\sum_{j=0}^4 s_j(i)y^j,
-\end{equation}
-where the coefficients can be grouped as follows:
-\begin{align*}
-s_0(i)&=6(2i+1)\bigl((108i^7-6)+10i^6+i(44i^4-65)
-                         +338i^4+i^2(192i-81)\bigr),\\
-s_1(i)&=(1296i^7-78)+308i^6+i(338i^4-577)
-                         +2924i^4+i^2(1706i-643),\\
-s_2(i)&=i^5(468i-114)+(68i^4-58)+744i^3+i(146i-213),\\
-s_3(i)&=3\bigl(i^4(24i-20)+(8i^3-6)+i(29i-5)\bigr),\\
-s_4(i)&=(2i-1)\bigl(2i^2(i-1)+i+2\bigr).
-\end{align*}
-Every displayed summand is positive for $i\geq2$.
-Thus $S_i(m)>0$ for $m\geq3i+1$.
-\end{proof}
-
-\section{Explicit recurrence coefficients}\label{app:b-rec-data}
-
-The coefficients in Proposition~\ref{prop:b-rec} have shorter formulas
-when the common factors are kept together. We give those formulas here;
-they also determine the polynomials used in the preceding appendices.
-Put $n=m+d$ and let $Q(d,i)$ be the quartic in \eqref{eq:quartic-Q}.
-Define
+Then $\lambda_{\max}(m,d)\theta_d(m)$ equals
+$\binom{m+d}{m}/(\max\{m,d\}+1)$ in \eqref{eq:lambda-range}, so the weaker
+condition $b(m,d,i)>\theta_d(m)$ also ensures that $\Delta_i a(m,d,i)$ and
+$\delta(d,i)$ have the same sign.
+
+To state the recurrences for $b(m,d,i)$, write $n=m+d$. Since
+$G(d,i)\ne0$ on the domain $d\geq5$ and $1\leq i\leq\lfloor(d-3)/2\rfloor$
+by \eqref{eq:delta-quartic} and Lemma~\ref{lem:delta-sign}, we may set
 \begin{align}
 H(m,d,i)
 &=\frac{m(i+2)(d-i-2)(d-i+1)(n+2)}
-{4(i+m)(i+m+1)Q(d,i)}\notag\\[-2pt]
+{4(i+m)(i+m+1)G(d,i)}\notag\\[-2pt]
 &\qquad\times\bigl(d^2-3di-d+3i^2+im+2i\bigr),
 \label{eq:H-compact}\\
 K_d(m,d,i)
 &=\frac{im(i+2)(d-i-2)(d-i-1)(n+1)(n+2)}
-{4(d-2i)(i+m)Q(d,i)},\label{eq:Kd-compact}\\
+{4(d-2i)(i+m)G(d,i)},\label{eq:Kd-compact}\\
 K_m(m,d,i)
 &=\frac{i(i+2)(d-i-2)(d-i-1)(d-i+1)(n+1)(n+2)}
-{4(i+m)(i+m+1)Q(d,i)}.\label{eq:Km-compact}
+{4(i+m)(i+m+1)G(d,i)}.\label{eq:Km-compact}
 \end{align}
-In the notation of the proof of Proposition~\ref{prop:b-rec}, these are
-\[
-H=\frac{V}{\lambda_{\max}\delta},\qquad
-K_d=\frac{n-i+1}{i+1}\frac{E_d}{\lambda_{\max}\delta},\qquad
-K_m=\frac{n-i+1}{i+1}\frac{E_m}{\lambda_{\max}\delta}.
-\]
-Their rational forms follow by canceling the factorials in the uniform
-coefficient recurrences and in \eqref{eq:delta-quartic}.
-
-The homogeneous coefficients are
+We define $Q_1,Q_3,R_1,R_3$ on the same domain and $Q_2,R_2$ for $d\geq7$
+with $1\leq i\leq\lfloor(d-5)/2\rfloor$ by
 \begin{align}
 Q_1(m,d,i)
-&=\frac{(d-2i)(d-i+2)(n+3)Q(d,i)}
-{(d-i-2)(n+1)(n-i+1)Q(d+1,i)},\label{eq:Q1-compact}\\
+&=\frac{(d-2i)(d-i+2)(n+3)G(d,i)}
+{(d-i-2)(n+1)(n-i+1)G(d+1,i)},\label{eq:Q1-compact}\\
 Q_2(m,d,i)
-&=-\frac{(i+1)(i+3)(d-i-3)(n-i)Q(d,i)}
-{(i+2)(d-2i-2)(d-2i-1)(d-i+1)Q(d,i+1)},
+&=-\frac{(i+1)(i+3)(d-i-3)(n-i)G(d,i)}
+{(i+2)(d-2i-2)(d-2i-1)(d-i+1)G(d,i+1)},
 \label{eq:Q2-compact}\\
 Q_3(m,d,i)
-&=\frac{(m+1)(n+3)}{(n+1)(n-i+1)}.\label{eq:Q3-compact}
+&=\frac{(m+1)(n+3)}{(n+1)(n-i+1)},\label{eq:Q3-compact}
 \end{align}
-The inhomogeneous coefficients are
+and
 \begin{align}
 R_1(m,d,i)
 &=H(m,d+1,i)\notag\\
@@ -1648,86 +568,1211 @@ R_3(m,d,i)
 &\quad-Q_3(m,d,i)\bigl(H(m,d,i)+K_m(m,d,i)\bigr).
 \label{eq:R3-compact}
 \end{align}
-Equations~\eqref{eq:D-shift} and \eqref{eq:D-shift-i} give these formulas
-directly after normalization. In particular, the quartic in the denominator
-of $Q_1$ is $Q(d+1,i)$, and that in the denominator of $Q_2$ is $Q(d,i+1)$.
-The parameter ranges in Proposition~\ref{prop:b-rec} ensure that all denominators
-are nonzero.
 
+\begin{prop}\label{prop:b-rec}
+Let $m\geq1$, $d\geq5$, and $1\leq i\leq\lfloor(d-3)/2\rfloor$. The
+normalized differences $b(m,d,i)$ satisfy
+\begin{align}
+b(m,d+1,i)&=Q_1(m,d,i)b(m,d,i)+R_1(m,d,i),
+\label{eq:b-rec-d}\\
+b(m+1,d,i)&=Q_3(m,d,i)b(m,d,i)+R_3(m,d,i).
+\label{eq:b-rec-m}
+\end{align}
+If also $d\geq7$ and $1\leq i\leq\lfloor(d-5)/2\rfloor$, then
+\begin{equation}\label{eq:b-rec-i}
+b(m,d,i+1)=Q_2(m,d,i)b(m,d,i)+R_2(m,d,i).
+\end{equation}
+On the domain of \eqref{eq:b-rec-d}, $Q_1(m,d,i)$ is negative if $d=3i+1$
+and positive otherwise. Moreover, on the domain of \eqref{eq:b-rec-i},
+$Q_2(m,d,i)$ is positive if $3i+2\leq d\leq3i+4$ and negative
+otherwise. Finally,
+\begin{equation}\label{eq:Q3-positive}
+Q_3(m,d,i)=\frac{(m+1)(d+m+3)}{(d+m+1)(d-i+m+1)}>0.
+\end{equation}
+\end{prop}
+\begin{proof}
+Let $D(m,d,i)=\Delta_i u(m,d,i)$ and denote by $V(m,d,i)$ the
+inhomogeneous term in \eqref{eq:u-shift-i}. From \eqref{eq:u-shift-i} we
+have
+\begin{equation}\label{eq:D-elimination}
+D(m,d,i)=-\frac{n+1}{i+1}u(m,d,i)+V(m,d,i).
+\end{equation}
+Write $E_m(m,d,i)$ and $E_d(m,d,i)$ for the inhomogeneous terms in
+\eqref{eq:u-shift-m} and \eqref{eq:u-shift-d}, respectively. In both
+equations, $u(m,d,i)$ has coefficient $(n+1)/(n-i+1)$. We evaluate
+\eqref{eq:D-elimination} at $(m,d+1,i)$ and $(m+1,d,i)$ and eliminate $u$
+via \eqref{eq:u-shift-m}, \eqref{eq:u-shift-d}, and
+\eqref{eq:D-elimination} to get
+\begin{align}
+D(m,d+1,i)
+&=\frac{n+2}{n-i+1}D(m,d,i)+V(m,d+1,i)\notag\\
+&\quad-\frac{n+2}{n-i+1}V(m,d,i)-\frac{n+2}{i+1}E_d(m,d,i),
+\label{eq:D-shift-d}\\
+D(m+1,d,i)
+&=\frac{n+2}{n-i+1}D(m,d,i)+V(m+1,d,i)\notag\\
+&\quad-\frac{n+2}{n-i+1}V(m,d,i)-\frac{n+2}{i+1}E_m(m,d,i).
+\label{eq:D-shift-m}
+\end{align}
+The same elimination at $(m,d,i+1)$ using \eqref{eq:u-shift-i} gives
+\begin{equation}\label{eq:D-shift-i}
+D(m,d,i+1)=-\frac{n-i}{i+2}D(m,d,i)
++V(m,d,i+1)-\frac{i+1}{i+2}V(m,d,i).
+\end{equation}
 
-\section{The diagonal recurrence}\label{app:diagonal-recurrences}
+In view of \eqref{eq:H-compact}--\eqref{eq:Km-compact},
+Lemma~\ref{lem:u-inhomogeneous-recurrences} and \eqref{eq:delta-quartic}
+give the three identities
+\begin{align*}
+\frac{V(m,d,i)}{\lambda_{\max}(m,d)\delta(d,i)}&=H(m,d,i),\\
+\frac{n-i+1}{i+1}\frac{E_d(m,d,i)}{\lambda_{\max}(m,d)\delta(d,i)}
+&=K_d(m,d,i),\\
+\frac{n-i+1}{i+1}\frac{E_m(m,d,i)}{\lambda_{\max}(m,d)\delta(d,i)}
+&=K_m(m,d,i).
+\end{align*}
+We divide \eqref{eq:D-shift-d} by $\lambda_{\max}(m,d+1)\delta(d+1,i)$,
+\eqref{eq:D-shift-m} by $\lambda_{\max}(m+1,d)\delta(d,i)$, and
+\eqref{eq:D-shift-i} by $\lambda_{\max}(m,d)\delta(d,i+1)$. The preceding
+identities for $H(m,d,i)$, $K_d(m,d,i)$, and $K_m(m,d,i)$ then yield
+\eqref{eq:b-rec-d}--\eqref{eq:b-rec-i} with coefficients
+\eqref{eq:Q1-compact}--\eqref{eq:R3-compact}.
 
-For $i\geq2$, we derive the recurrence for $z(i)=b(i+2,3i+2,i)$ used in
-Lemma~\ref{lem:critical-sign}. Starting from $b(i+2,3i+2,i)$, apply the
-recurrence in $d$ three times, then the recurrence in $m$, and finally the
-recurrence in the coefficient index. The successive arguments are
+By \eqref{eq:delta-quartic} and Lemma~\ref{lem:delta-sign}, the polynomial
+$G(d,i)$ in \eqref{eq:quartic-G} satisfies
+$G(d,i)>0$ for $d\geq3i+2$ and $G(d,i)<0$ for $2i+3\leq d\leq3i+1$. The
+same sign rule applies to $G(d+1,i)$ on the domain of \eqref{eq:b-rec-d}
+and to $G(d,i+1)$ on the domain of \eqref{eq:b-rec-i}.
+Thus $G(d,i)$ and $G(d+1,i)$ have opposite signs if and only if $d=3i+1$,
+while $G(d,i)$ and $G(d,i+1)$ have opposite signs if and only if
+$3i+2\leq d\leq3i+4$. All remaining factors in \eqref{eq:Q1-compact} and
+\eqref{eq:Q2-compact} other than the leading minus sign of $Q_2$ are
+positive, which gives the stated signs of $Q_1$ and $Q_2$. Finally,
+\eqref{eq:Q3-positive} is immediate from \eqref{eq:Q3-compact} with
+$n=m+d$.
+\end{proof}
+
+\section{Unimodality and signs of consecutive differences}\label{sec:unimodality}
+In this section we determine the sign of $\Delta_i a(m,d,i)$ for $m\geq2$
+and $d\geq5$ whenever $0\leq i<\lfloor(d-1)/2\rfloor$ and $d\ne3i+2$, from
+which unimodality follows once $\deg P_M(t)=\lfloor(d-1)/2\rfloor$ is
+established in Section~\ref{sec:nondegeneracy}. We assume $m\geq2$ and
+$d\geq5$ throughout this section.
+
+The difference $\Delta_i a(m,d,i)$ shares the sign of $\delta(d,i)$ by
+\eqref{eq:b-factor} whenever $b(m,d,i)>\theta_d(m)$. After verifying the
+base cases $m=2$ or $3$, we prove the stronger inequality $b(m,d,i)>1$ for
+$i\geq2$ by induction on $m$ across $2i+3\leq d\leq3i$ and $d\geq3i+3$,
+apart from the single line $m=2$ and $d=3i+3$. On the boundary $d=3i+1$ we
+compare $b(m,d,i)$ directly with $\theta_d(m)$ because $b(m,d,i)>1$ does
+not hold for all $m$. Finally, we treat $i=0$ in
+Lemma~\ref{lem:a1-positive} and $i=1$ in Proposition~\ref{prop:i1-large}
+before combining the indices $i\geq1$ in
+Theorem~\ref{thm:first-difference-sign}.
+
+\subsection{The cases \texorpdfstring{$m=2$ and $m=3$}{m=2 and m=3}}
+We first establish the base inequalities $b(m,d,i)>1$ at $m=2$ and $m=3$
+needed to start the induction on $m$. For $m=2$ or $3$ and
+$1\leq i\leq\lfloor(d-3)/2\rfloor$, we set $j=d-i$
+and define
 \[
 \begin{aligned}
-(i+2,3i+2,i)&\longrightarrow(i+2,3i+3,i)
- \longrightarrow(i+2,3i+4,i)\\
-&\longrightarrow(i+2,3i+5,i)
- \longrightarrow(i+3,3i+5,i)\\
-&\longrightarrow(i+3,3i+5,i+1).
+F_2(i,j)&=i(j+2)+2,\\
+F_3(i,j)&=2(i+3)F_2(i,j)+i(i+1)(j+1)(j+2).
 \end{aligned}
 \]
-Every step lies in the domain of the corresponding recurrence, including
-$i=2$. Their composition therefore has the form
-\begin{equation}\label{eq:diagonal-affine}
-z(i+1)=\alpha_2(i)z(i)+\beta_2(i).
-\end{equation}
-Substituting the formulas from Appendix~\ref{app:b-rec-data}, we obtain
+The sum \eqref{eq:u-def-sum} over a common denominator takes the form
+\[
+u(m,d,i)=
+\frac{(d+m)!\,F_m(i,j)}
+{(m-1)!\,i!\,(i+m)!\,(d-2i-1)!\,j(j+1)\cdots(j+m)}.
+\]
+When $i$ increases by one, $j$ becomes $j-1$. From
+\eqref{eq:delta-quartic} and \eqref{eq:b-def} we then obtain
+\[
+b(m,d,i)-1=\frac{N_m(d,i)}{D_m(d,i)},
+\]
+where
+\[
+\begin{aligned}
+D_2(d,i)&=2(i+1)(i+3)(j+2)G(d,i),\\
+D_3(d,i)&=2(i+4)(j+3)D_2(d,i).
+\end{aligned}
+\]
+The numerator is given by
+\[
+\begin{aligned}
+N_m(d,i)={}&\binom{m}{2}(d+m+2)(j-2)\\
+&\times\bigl((j+m)(d-2i-1)(d-2i-2)F_m(i+1,j-1)\\
+&\qquad -(j-1)(i+1)(i+m+1)F_m(i,j)\bigr)-D_m(d,i).
+\end{aligned}
+\]
+
+\begin{lem}\label{lem:b-base-m2}
+For $d\geq5$ and $1\leq i\leq\lfloor(d-3)/2\rfloor$, we have
+$b(2,d,i)>1$ unless $d=3i+2$ or $d=3i+3$, where
+\[
+ b(2,3i+2,i)<0,\qquad 0<b(2,3i+3,i)<1.
+\]
+\end{lem}
+\begin{proof}
+First assume that $d\geq3i+4$, and set $x=i-1\geq0$ and $y=d-3i-4\geq0$.
+The polynomial $N_2(3x+y+7,x+1)$ has degree six in $y$,
+leading coefficient $x+2$, and coefficients in $\mathbb Z_{\geq0}[x]$. Its
+constant term in $y$ equals
+\[
+4(x+2)(x+4)(2x^4+23x^3+102x^2+209x+170),
+\]
+so $N_2(d,i)>0$ throughout this region.
+
+Now assume that $2i+3\leq d\leq3i+1$, and set $x=3i-d+1\geq0$ and
+$y=d-2i-2\geq1$ so that $d=2x+3y+4$ and $i=x+y+1$. The polynomial
+$-N_2(2x+3y+4,x+y+1)$ again has degree six in $y$, with coefficients in
+$\mathbb Z_{\geq0}[x]$ and value $176$ at $x=y=0$.
+By the preceding expansions and Lemma~\ref{lem:delta-sign}, both
+$N_2(d,i)$ and $D_2(d,i)$ have the same sign as $G(d,i)$ in each case,
+and hence $b(2,d,i)>1$.
+
+On the line $d=3i+2$, we obtain
+\[
+ b(2,3i+2,i)
+ =
+ -\frac{2i^3+4i^2+3i+3}{(i+1)(i+3)}<0,
+\]
+while on the line $d=3i+3$ we have
+\[
+b\!\left(2,d,\frac{d-3}{3}\right)=
+\frac{3(d+4)(d+9)(2d-3)(2d+3)}{(d+6)(2d+9)(8d^2+3d-9)}>0,
+\]
+together with
+\[
+1-b\!\left(2,d,\frac{d-3}{3}\right)
+=
+\frac{2(d+3)(2d^3+3d^2+27d+81)}
+{(d+6)(2d+9)(8d^2+3d-9)}>0
+\]
+for $d=3i+3\geq6$.
+\end{proof}
+
+A similar decomposition handles the case $m=3$.
+
+\begin{lem}\label{lem:b-base-m3}
+For $d\geq5$ and $1\leq i\leq\lfloor(d-3)/2\rfloor$, we have
+$b(3,d,i)>1$ unless $d=3i+2$, where $b(3,3i+2,i)<0$.
+\end{lem}
+\begin{proof}
+We set $x=i-1$ and $y=d-3i-3$ for $d\geq3i+3$, and set $x=3i-d+1$ and
+$y=d-2i-2$ as in the proof of Lemma~\ref{lem:b-base-m2} for
+$2i+3\leq d\leq3i+1$. The resulting polynomials
+\[
+N_3(3x+y+6,x+1)\qquad\text{and}\qquad -N_3(2x+3y+4,x+y+1)
+\]
+have degrees $7$ and $8$ in $y$, respectively. Their coefficients as
+polynomials in $y$ all lie in $\mathbb Z_{\geq0}[x]$, and their values at
+$x=y=0$ are $15840$ and $8640$. By these expansions and Lemma~\ref{lem:delta-sign},
+both $N_3(d,i)$ and $D_3(d,i)$ have the sign of $G(d,i)$ in each case, so
+$b(3,d,i)>1$.
+
+When $d=3i+2$, the formula for $b(3,d,i)$ simplifies to
+\[
+b(3,3i+2,i)
+=-\frac{(3i+7)(2i^4+5i^3+4i^2-2i+6)}
+{(i+1)(i+3)(i+4)(2i+5)}.
+\]
+We set $i=x+1$ with $x\geq0$ to rewrite the quartic factor in the
+numerator as
+\[
+2x^4+13x^3+31x^2+29x+15>0,
+\]
+from which $b(3,3i+2,i)<0$ follows.
+\end{proof}
+
+\subsection{Induction on \texorpdfstring{$m$}{m}}
+The aim of this subsection is to extend the bound $b(m,d,i)>1$ to all
+$m\geq3$ by means of the corank recurrence \eqref{eq:b-rec-m}. The relation
+$z=qy+r$ can be rewritten as
+\[
+z-1=q(y-1)+(q+r-1).
+\]
+Thus $y>1$ implies $z>1$ whenever $q>0$ and $q+r>1$.
+
+\begin{lem}\label{lem:m-step}
+The inequality $Q_3(m,d,i)+R_3(m,d,i)>1$ holds on each of the three
+regions
 \begin{align*}
-\alpha_2(i)
+&m\geq3,\quad i\geq2,\quad d\geq3i+3,\\
+&m\geq3,\quad i\geq3,\quad 2i+3\leq d\leq3i,\\
+&i\geq1,\quad d=3i+2,\quad m\geq i+3.
+\end{align*}
+\end{lem}
+\begin{proof}
+With $n=m+d$ and $\ell_m=d^2-3di-d+3i^2+im+2i$, substituting
+\eqref{eq:H-compact} and \eqref{eq:Km-compact} into
+\eqref{eq:R3-compact} and combining the result with \eqref{eq:Q3-compact}
+gives
+\begin{equation}\label{eq:m-step-numerator}
+Q_3+R_3-1=
+\frac{N(m,d,i)}{4(i+m)(i+m+1)(i+m+2)(m+d+1)(m+d-i+1)G(d,i)},
+\end{equation}
+where
+\begin{align}
+W(m,d,i)&=(n+1)(n-i+1)(i+m)\ell_{m+1}\notag\\
+&\quad-(n+2)(i+m+2)\bigl(m\ell_m+i(d-i-1)(n+1)\bigr),
+\label{eq:m-kernel}\\
+N(m,d,i)&=(i+2)(m+1)(d-i-2)(d-i+1)(n+3)W(m,d,i)\notag\\
+&\quad+4(i+m)(i+m+1)(i+m+2)G(d,i)\notag\\
+&\qquad\times\bigl((m+1)(n+3)-(n+1)(n-i+1)\bigr).
+\label{eq:m-numerator-explicit}
+\end{align}
+
+We set $x=m-3\geq0$ on the first two regions, choosing $y=i-2$ and
+$w=d-3i-3$ for $d\geq3i+3$ and choosing $y=3i-d$ and $w=d-2i-3$ for
+$2i+3\leq d\leq3i$. Then $y,w\geq0$ in both cases. Lemma~\ref{lem:delta-sign}
+shows that $G(d,i)$ is positive in the first region and negative in the
+second, so we examine
+\begin{align*}
+N_+(x,y,w)&=N(x+3,3y+9+w,y+2),\\
+N_-(x,y,w)&=-N(x+3,2y+3w+9,y+w+3).
+\end{align*}
+With $e=m+i$ and $j=d-i$, the terms of degrees four and three in
+$m$ cancel in \eqref{eq:m-kernel} to leave
+\[
+\begin{aligned}
+W(m,d,i)={}&\bigl(j(j-1)(j-2i-2)+2i(i+1)\bigr)e(e+2)\\
+&+(j-1)\bigl(j(j-i-1)^2e-i(i+1)(j+2)(e+2)\bigr).
+\end{aligned}
+\]
+The last factor in \eqref{eq:m-numerator-explicit} equals
+$-(j-2)(n+3)-2(i+2)$. Thus $N$ has degree at most four in $m$. Direct
+expansion shows that for $0\leq r\leq4$, the coefficients of $x^r$ in
+$N_+$ and $N_-$ lie in $\mathbb Z_{\geq0}[y,w]$, with
+$N_+(0,0,0)=7990080$ and $N_-(0,0,0)=13440000$. Thus $N$ and $G(d,i)$ have the same sign in both cases, and
+\eqref{eq:m-step-numerator} implies $Q_3+R_3>1$.
+
+On the third region we set $d=3i+2$ and $x=m-i-3\geq0$ in
+\eqref{eq:m-step-numerator} to obtain
+\begin{equation}\label{eq:critical-m-step}
+Q_3+R_3-1=\frac{\sum_{j=0}^4 c_j(i)x^j}
+{3(2i+x+3)(2i+x+4)(2i+x+5)(3i+x+6)(4i+x+6)}
+\end{equation}
+with coefficients
+\begin{align*}
+c_0(i)&=4(i+2)^2(2i+3)(10i^3+35i^2+13i-3),\\
+c_1(i)&=(i+2)(32i^5+420i^4+1396i^3+1519i^2+301i-78),\\
+c_2(i)&=48i^5+432i^4+1204i^3+1154i^2+159i-54,\\
+c_3(i)&=(i+2)(18i^3+71i^2+8i-3),\\
+c_4(i)&=i^2(2i+7).
+\end{align*}
+Clearly $c_j(i)>0$ for all $i\geq1$ and $0\leq j\leq4$, so
+\eqref{eq:critical-m-step} yields $Q_3+R_3>1$.
+\end{proof}
+
+Lemmas~\ref{lem:b-base-m3} and~\ref{lem:m-step} now yield $b(m,d,i)>1$ for
+all $m\geq3$ outside $d=3i+1$ and $d=3i+2$.
+
+\begin{lem}\label{lem:b-inductive}
+For $m\geq3$ and $i\geq2$, we have $b(m,d,i)>1$ whenever
+\[
+d\geq3i+3\qquad\text{or}\qquad 2i+3\leq d\leq3i.
+\]
+\end{lem}
+\begin{proof}
+We have $b(3,d,i)>1$ by Lemma~\ref{lem:b-base-m3}. In the second range,
+the condition $2i+3\leq3i$ forces $i\geq3$, so both ranges lie in the
+domain of Lemma~\ref{lem:m-step}. If $b(m,d,i)>1$ for some $m\geq3$, then
+since $Q_3>0$ by \eqref{eq:Q3-positive}, it follows from
+\eqref{eq:b-rec-m} and Lemma~\ref{lem:m-step} that
+\[
+b(m+1,d,i)=Q_3b(m,d,i)+R_3>Q_3+R_3>1.\qedhere
+\]
+\end{proof}
+
+\subsection{The boundary \texorpdfstring{$d=3i+1$}{d=3i+1}}
+The bound $b(m,d,i)>1$ fails in general on the line $d=3i+1$. For
+example, at $d=7$ and $i=2$, formulas \eqref{eq:u-fixed-d} and
+\eqref{eq:b-def} give
+\[
+b(m,7,2)=\frac{m(m+8)(m+9)(2m+13)}
+{3(m+2)(m+3)(m+4)(m+5)},
+\]
+which tends to $2/3$ as $m$ approaches infinity. Thus $b(m,7,2)<1$ for all
+sufficiently large $m$, whereas $\theta_7(m)$ tends to $1/2$. We
+therefore compare $b(m,d,i)$ directly with $\theta_d(m)$.
+
+\begin{lem}\label{lem:boundary-pairs}
+For $i\geq2$ and $d=3i+1$, we have
+\[
+b(m,d,i)>\theta_d(m)
+\]
+for every $m\geq2$.
+\end{lem}
+\begin{proof}
+Lemma~\ref{lem:b-base-m2} gives $b(2,d,i)>1\geq\theta_d(2)$. Since $Q_3>0$
+by \eqref{eq:Q3-positive}, the recurrence \eqref{eq:b-rec-m} reduces the
+induction step to
+\[
+Q_3\theta_d(m)+R_3>\theta_d(m+1)\qquad(m\geq2),
+\]
+where $Q_3$ and $R_3$ are evaluated at $(m,3i+1,i)$. Write
+\[
+L_d(m)=\frac{m+d+2}{2(d+1)},\qquad
+T_d(m)=\frac{m+d+2}{2(m+1)}.
+\]
+We have $\theta_d(m)=L_d(m)$ for $m\leq d$ and $\theta_d(m)=T_d(m)$ for
+$m\geq d$ by \eqref{eq:sharp-barrier}. The two expressions agree at $m=d$. Thus $\theta_d(m)$ and $\theta_d(m+1)$
+are given by $L_d$ for $2\leq m\leq3i$ and by $T_d$ for $m\geq3i+1$.
+
+Let
+\[
+D(i,m)=2(i+m)(i+m+1)(i+m+2)(2i+m+2)(3i+m+2)(8i^2+3i-2).
+\]
+Formulas \eqref{eq:Q3-compact} and \eqref{eq:R3-compact} at $d=3i+1$
+give
+\begin{align}
+Q_3L_d(m)+R_3-L_d(m+1)
+&=\frac{(3i+m+4)\Phi_i(m)}{(3i+2)D(i,m)},\label{eq:boundary-left-residual}\\
+Q_3T_d(m)+R_3-T_d(m+1)
+&=\frac{(3i+m+4)S_i(m)}{(m+2)D(i,m)},\label{eq:boundary-right-residual}
+\end{align}
+where $\Phi_i$ and $S_i$ are quartic polynomials in $m$.
+Since $D(i,m)>0$, it suffices to show that $\Phi_i(m)>0$ for
+$2\leq m\leq3i$ and $S_i(m)>0$ for $m\geq3i+1$.
+
+Write $\Phi_i(m)=\sum_{j=0}^4 p_j(i)m^j$ and set $i=x+2$ with $x\geq0$.
+Expansion in \eqref{eq:boundary-left-residual} gives
+\begin{align*}
+p_1(i)&=(x+3)\bigl(108x^6+1622x^5+10014x^4+32493x^3\\
+&\qquad{}+58310x^2+54690x+20856\bigr),\\
+p_2(i)&=72x^6+972x^5+5304x^4+14851x^3\\
+&\qquad{}+22188x^2+16331x+4356,\\
+-p_4(i)&=16x^3+102x^2+212x+144.
+\end{align*}
+Since $p_1(i),p_2(i)>0$ and $p_4(i)<0$, the quotient
+\[
+\frac{\Phi_i'(m)}{m^2}=\frac{p_1(i)}{m^2}+\frac{2p_2(i)}m+3p_3(i)+4p_4(i)m
+\]
+is strictly decreasing for $m>0$. Hence $\Phi_i'$ changes sign from
+positive to negative at most once, so $\Phi_i$ attains its minimum on
+$[2,3i]$ at $m=2$ or $m=3i$. Both values are positive, since
+\begin{align*}
+\Phi_i(2)&=(x+4)\bigl(276x^6+4220x^5+26093x^4+83218x^3\\
+&\qquad{}+143779x^2+126870x+44280\bigr),\\
+\Phi_i(3i)&=4(x+2)(2x+5)(3x+7)\bigl(54x^5+473x^4+1574x^3\\
+&\qquad{}+2415x^2+1566x+216\bigr).
+\end{align*}
+
+Now let $m\geq3i+1$, set $y=m-3i-1\geq0$ and $n=m+3i+1$, and write
+$A=2i(i+1)(i+2)$ and $B=8i^2+3i-2$. Since $G(3i+1,i)=-iB$ and
+$W(m,3i+1,i)=-2i^2(n+1)(n+2)$, equations \eqref{eq:m-step-numerator} and
+\eqref{eq:boundary-right-residual} give
+\[
+\begin{aligned}
+S_i(m)={}&A(2i-1)(m+1)(m+2)(n+1)(n+2)\\
+&-B(m+i)(m+i+1)(m+i+2)\bigl((2i-1)(n+2)+i+1\bigr).
+\end{aligned}
+\]
+The relations $3A-4B=2(i-2)(i-1)(3i+2)\geq0$ and
+$4(m+2)-3(m+i+1)=y+6>0$ give
+\[
+A(m+2)-B(m+i+1)=\frac{A}{4}(y+6)+\frac{3A-4B}{4}(m+i+1)>0.
+\]
+The remaining factors satisfy $(n+1)(n+2)=n(n+3)+2>n(n+3)$ together with
+\[
+\begin{aligned}
+(m+1)n-(m+i)(m+i+2)&=i(m-i+1)+1>0,\\
+(2i-1)(n+3)-\bigl((2i-1)(n+2)+i+1\bigr)&=i-2\geq0.
+\end{aligned}
+\]
+All compared factors are positive for $i\geq2$ and $m\geq3i+1$, so the
+first product in $S_i(m)$ exceeds the second and $S_i(m)>0$.
+\end{proof}
+
+\subsection{The coefficients of \texorpdfstring{$t$ and $t^2$}{t and t\textasciicircum 2}}\label{subsec:boundary-i1}
+Lemmas~\ref{lem:b-inductive} and~\ref{lem:boundary-pairs} require
+$i\geq2$, so we treat the comparison between $a(m,d,1)$ and $a(m,d,2)$
+separately using Lemmas~\ref{lem:b-base-m2} and~\ref{lem:b-base-m3} for
+$m=2$ or $3$ and equation \eqref{eq:u-shift-i} at $i=1$ for $m\geq4$. We
+also verify $a(m,d,1)>a(m,d,0)$ in this subsection.
+
+\begin{prop}\label{prop:i1-large}
+For $m\geq2$ and $d\geq6$, every $M\in\mathrm{SP}(d,m+d)$ satisfies
+\[
+a(m,d,2)>a(m,d,1).
+\]
+\end{prop}
+\begin{proof}
+Let $C=\binom{m+d}{m}$. Lemmas~\ref{lem:b-base-m2}
+and~\ref{lem:b-base-m3} give $b(m,d,1)>1$ for $m=2$ with $d\geq7$ and for
+$m=3$ with $d\geq6$. Since $\delta(d,1)>0$ by Lemma~\ref{lem:delta-sign},
+identity \eqref{eq:b-factor} yields $a(m,d,2)>a(m,d,1)$ in these cases.
+
+Assume now that $m\geq4$ and let $\eta=d^3-6d^2+5d+3$, so that
+$\delta(d,1)=\eta/3>0$. At $i=1$ we have $u(m,d,1)=dC/(m+1)-(m+d)$ by \eqref{eq:u-def-sum}, and
+substituting this expression into \eqref{eq:u-shift-i} yields
+\[
+\begin{aligned}
+\frac{u(m,d,2)-u(m,d,1)}{\delta(d,1)}
+&=\frac{3(m+d)(m+d+1)}{2\eta}\\
+&\quad+\frac{3d\bigl((d^2-5d+2)m-2(d+1)\bigr)}
+{2\eta(m+1)(m+2)}C.
+\end{aligned}
+\]
+The first term on the right-hand side is positive. When we subtract
+$1/(m+1)$ from the coefficient of $C$ in the second term, we obtain
+\[
+\frac{N(m,d)}{2\eta(m+1)(m+2)}
+\]
+with numerator
+\[
+N(m,d)=d^3m-4d^3-3d^2m+18d^2-4dm-26d-6m-12.
+\]
+Write $m=x+5$ and $d=y+6$, so that $x,y\geq0$ for $m\geq5$ and $d\geq6$.
+Then
+\[
+N(m,d)=x(y^3+15y^2+68y+78)+y^3+21y^2+98y+6>0,
+\]
+whereas for $m=4$ and $d\geq8$ we have
+\[
+N(4,d)=6(d^2-7d-6)=6\bigl((d-8)^2+9(d-8)+2\bigr)>0.
+\]
+Hence $(u(m,d,2)-u(m,d,1))/\delta(d,1)>C/(m+1)\geq\lambda$ in both ranges,
+and \eqref{eq:a-coeff} implies $a(m,d,2)>a(m,d,1)$.
+
+The preceding cases leave only $(m,d)=(2,6),(4,6)$, or $(4,7)$. Equation
+\eqref{eq:a-coeff} and the integer bound
+$\lambda\leq\lfloor C/(d+1)\rfloor$ yield
+$a(2,6,2)-a(2,6,1)=50-11\lambda\geq6$,
+$a(4,6,2)-a(4,6,1)=433-11\lambda\geq103$, and
+$a(4,7,2)-a(4,7,1)=1914-29\lambda\geq725$.
+\end{proof}
+
+We conclude this subsection by comparing the first two coefficients of
+$P_M(t)$.
+
+\begin{lem}\label{lem:a1-positive}
+For $m\geq 2$ and $d\geq 5$, every $M\in \mathrm{SP}(d,m+d)$ satisfies
+\[
+a(m,d,1)>1=a(m,d,0).
+\]
+\end{lem}
+\begin{proof}
+Write $n=m+d$ and $C=\binom{n}{m}$. Since $u(m,d,1)=dC/(m+1)-n$ and
+$\omega(d,1)=d-1$, equation \eqref{eq:a-coeff} gives
+\[
+a(m,d,1)=\frac{dC}{m+1}-n-\lambda(d-1),
+\]
+and the bound $\lambda\leq C/(d+1)=(d+2)/2$ for $m=2$ yields
+\[
+a(2,d,1)\geq\frac{(d+2)(d-3)(d+1)}6\geq14.
+\]
+
+Assume now that $m\geq3$ so that $n\geq8$, and apply $\lambda\leq C/(m+1)$
+to obtain
+\[
+a(m,d,1)\geq\frac{C}{m+1}-n
+=\frac1d\binom{n}{d-1}-n.
+\]
+Since $4\leq d-1\leq n-4$, we have $\binom{n}{d-1}\geq\binom{n}{4}$, and
+$d\leq n-3$ then gives
+\[
+a(m,d,1)\geq\frac1{n-3}\binom{n}{4}-n
+=n\left(\frac{(n-1)(n-2)}{24}-1\right)
+\geq\frac{3n}{4}\geq6.\qedhere
+\]
+\end{proof}
+
+\subsection{Signs of the differences for \texorpdfstring{$d\ne3i+2$}{d != 3i+2}}
+We now combine Lemma~\ref{lem:delta-sign} with our lower bounds on
+$b(m,d,i)$ to determine the sign of $a(m,d,i+1)-a(m,d,i)$ whenever
+$d\ne3i+2$.
+
+\begin{theo}\label{thm:first-difference-sign}
+For $m\geq2$ and $d\geq5$, every $M\in\mathrm{SP}(d,m+d)$ satisfies
+\begin{align*}
+a(m,d,i+1)&>a(m,d,i)
+&&\text{for }1\leq i\leq\lfloor(d-3)/3\rfloor,\\
+a(m,d,i+1)&<a(m,d,i)
+&&\text{for }\lceil(d-1)/3\rceil
+\leq i\leq\lfloor(d-1)/2\rfloor-1.
+\end{align*}
+\end{theo}
+\begin{proof}
+In the first range, $i=1$ is possible only if $d\geq6$. The desired
+inequality in this case follows from Proposition~\ref{prop:i1-large}.
+
+Assume now that $i\geq2$ and $d\geq3i+3$, so $\delta(d,i)>0$ by
+Lemma~\ref{lem:delta-sign}. If $m\geq3$ or $d\geq3i+4$,
+Lemmas~\ref{lem:b-base-m2} and~\ref{lem:b-inductive} give $b(m,d,i)>1$,
+so \eqref{eq:b-factor} yields $a(m,d,i+1)>a(m,d,i)$.
+For $m=2$ and $d=3i+3\geq9$, we have
+$\lambda\leq(d+2)/2$ by \eqref{eq:lambda-range} and
+\[
+\lambda_{\max}(2,d)b(2,d,i)-\frac{d+2}{2}
+=\frac{d(d+2)(8d^3+66d^2-315d-513)}
+{2(d+6)(2d+9)(8d^2+3d-9)}.
+\]
+With $d=x+9$ and $x\geq0$, the cubic factor equals
+$8x^3+282x^2+2817x+7830>0$, so by \eqref{eq:b-factor}
+we again have $a(2,d,i+1)>a(2,d,i)$.
+
+On the second range $2i+3\leq d\leq3i+1$, we have $\delta(d,i)<0$ by
+Lemma~\ref{lem:delta-sign}. For $d\leq3i$, we have $b(m,d,i)>1$ by
+Lemma~\ref{lem:b-base-m2} at $m=2$ and Lemma~\ref{lem:b-inductive} for
+$m\geq3$. At $d=3i+1$, Lemma~\ref{lem:boundary-pairs} gives
+$b(m,d,i)>\theta_d(m)$. Both cases
+satisfy $\lambda_{\max}(m,d)b(m,d,i)-\lambda>0$, and \eqref{eq:b-factor}
+implies $a(m,d,i+1)<a(m,d,i)$.
+\end{proof}
+
+Lemma~\ref{lem:terminal-positive-spkl} in Section~\ref{sec:nondegeneracy}
+shows that $\deg P_M(t)=\lfloor(d-1)/2\rfloor$, and its proof uses only
+Section~\ref{sec:recurrences}. Together with $a(m,d,0)<a(m,d,1)$
+from Lemma~\ref{lem:a1-positive},
+Theorem~\ref{thm:first-difference-sign} shows that the coefficients of
+$P_M(t)$ increase strictly to index $\lfloor d/3\rfloor$ and decrease
+strictly from there to $\lfloor(d-1)/2\rfloor$ whenever
+$d\not\equiv2\pmod3$. When $d=3i+2$, we have
+$a(m,d,0)<\cdots<a(m,d,i)$ and
+$a(m,d,i+1)>\cdots>a(m,d,\lfloor(d-1)/2\rfloor)$, so $P_M(t)$ is unimodal
+regardless of the sign of $a(m,d,i+1)-a(m,d,i)$.
+
+\section{Modes and strict unimodality}\label{sec:mode}
+
+The goal of this section is to complete the proofs of
+Theorems~\ref{thm:strict-unimodality} and~\ref{thm:mode} by analyzing the
+remaining critical line $d=3i+2$, and then to examine which exceptional
+parameter triples are realizable by sparse paving matroids.
+
+Let $M\in\mathrm{SP}(d,m+d)$ have $\lambda$ circuit-hyperplanes, with
+$m\geq2$ and $d=3i+2\geq5$. To locate the mode of $P_M(t)$, it remains to
+determine the sign of
+\[
+a(m,3i+2,i+1)-a(m,3i+2,i)
+=\delta(3i+2,i)\bigl(\lambda_{\max}(m,3i+2)b(m,3i+2,i)-\lambda\bigr).
+\]
+The factor $\delta(3i+2,i)$ is positive by Lemma~\ref{lem:delta-sign}. Hence the unique
+mode is $i+1$ if $\lambda<\lambda_{\max}(m,3i+2)b(m,3i+2,i)$ and $i$
+if $\lambda>\lambda_{\max}(m,3i+2)b(m,3i+2,i)$, whereas equality gives a
+plateau.
+
+\subsection{The range \texorpdfstring{$m\leq i+2$}{m <= i+2}}\label{subsec:negative-range}
+We first show that $b(m,3i+2,i)<0$ for $i\geq2$ and $m\leq i+2$, so that
+$i$ is the unique mode for every $M\in\mathrm{SP}(3i+2,m+3i+2)$.
+
+\begin{lem}\label{lem:critical-sign}
+Let $i\geq2$ and $1\leq m\leq i+2$. Then
+\[
+b(m,3i+2,i)<0.
+\]
+\end{lem}
+\begin{proof}
+Lemma~\ref{lem:m-one-mode} shows that $P_{U_{1,3i+2}}(t)$ has unique mode
+$i$ at $m=1$, and since $\delta(3i+2,i)>0$ we obtain $b(1,3i+2,i)<0$.
+At $d=3i+2$, formula \eqref{eq:R3-compact} gives
+\[
+R_3(m,3i+2,i)=
+-\frac{(i+2)(2i+3)(m+1)(3i+m+5)\Psi(m,i)}
+{3(i+m)(i+m+1)(i+m+2)(2i+m+3)(3i+m+3)},
+\]
+where
+\[
+\Psi(m,i)=3i^3-2mi^2+6i^2-m^2i-4mi+3i-m.
+\]
+We write $i=m+r$ with $r\geq0$ when $1\leq m\leq i$. Then
+\[
+\Psi(m,m+r)=4m^2r+2m^2+7mr^2+8mr+2m+3r^3+6r^2+3r>0,
+\]
+so $R_3(m,3i+2,i)<0$. Since $b(1,3i+2,i)<0$ and $Q_3(m,3i+2,i)>0$, it
+follows from \eqref{eq:b-rec-m} by induction on $m$ that
+$b(m,3i+2,i)<0$ for $1\leq m\leq i+1$. However,
+$\Psi(i+1,i)=-(i+1)(2i+1)<0$ gives $R_3(i+1,3i+2,i)>0$, so this induction
+stops at $m=i+1$.
+
+Set $z(i)=b(i+2,3i+2,i)$ for the remaining case $m=i+2$. Three
+applications of \eqref{eq:b-rec-d} at $d=3i+2,3i+3,3i+4$ with $m=i+2$
+express $b(i+2,3i+5,i)$ as an affine function of $z(i)$, and
+\eqref{eq:b-rec-m} at $(i+2,3i+5,i)$ followed by \eqref{eq:b-rec-i} at
+$(i+3,3i+5,i)$ then yields
+\begin{equation}\label{eq:diagonal-affine}
+z(i+1)=b(i+3,3i+5,i+1)=\alpha(i)z(i)+\beta(i).
+\end{equation}
+In the product of the homogeneous coefficients from
+\eqref{eq:Q1-compact}--\eqref{eq:Q3-compact}, the factors $G(3i+3,i)$
+through $G(3i+5,i)$ cancel and leave $G(3i+2,i)=3i(i+1)$ and
+$G(3i+5,i+1)=3(i+1)(i+2)$. From
+\eqref{eq:R1-compact}--\eqref{eq:R3-compact} we also find
+\begin{align*}
+\alpha(i)
 &=-\frac{(i+1)(i+3)^2(2i+5)^2(4i+9)}
 {3(i+2)(2i+1)(2i+3)(3i+5)(3i+7)(4i+5)},\\
-\beta_2(i)
+\beta(i)
 &=-\frac{(i+3)^2(2i+5)(28i^2+82i+55)}
 {6(i+2)(2i+1)(3i+5)(3i+7)(4i+5)}.
 \end{align*}
-To check the composition, start with $A=1$ and $B=0$.
-At each successive point, the recurrence $b_{\mathrm{new}}=Q_jb+R_j$
-replaces the pair $(A,B)$ by $(Q_jA,Q_jB+R_j)$.
-After the five shifts, cancellation gives the displayed
-$(\alpha_2,\beta_2)$. Since $\alpha_2<0$, the proof of
-\eqref{eq:z-bounds} uses both endpoints of the interval $(-3/8,0)$.
 
+We prove by induction on $i$ that
+\begin{equation}\label{eq:z-bounds}
+-\frac38<z(i)<0\qquad(i\geq2).
+\end{equation}
+The initial value is $z(2)=-49/135$, with $z(2)+3/8=13/1080>0$.
+Since $\alpha(i)<0$, the affine function in
+\eqref{eq:diagonal-affine} is decreasing. At the endpoints $-3/8$ and
+$0$, we have
+\begin{align}
+\beta(i)-\frac38\alpha(i)
+&=-\frac{(i+3)^2(2i+5)(50i^2+151i+105)}
+{24(i+2)(2i+1)(2i+3)(3i+5)(3i+7)}<0,
+\label{eq:z-upper-residual}\\
+\beta(i)+\frac38
+&=\frac{(4i+9)K(i)}
+{24(i+2)(2i+1)(3i+5)(3i+7)(4i+5)}>0,
+\label{eq:z-lower-residual}
+\end{align}
+where
+\[
+\begin{aligned}
+K(i)&=106 i^4+377 i^3+32 i^2-965 i-750\\
+&=(106i^4-750)+i(377i^2-965)+32i^2>0
+\qquad(i\geq2).
+\end{aligned}
+\]
+Because $\alpha(i)<0$, applying \eqref{eq:diagonal-affine} to the
+induction hypothesis $-3/8<z(i)<0$ together with
+\eqref{eq:z-upper-residual} and \eqref{eq:z-lower-residual} yields
+\[
+-\frac38<\beta(i)<z(i+1)
+<\beta(i)-\frac38\alpha(i)<0.
+\]
+Hence \eqref{eq:z-bounds} holds for all $i\geq2$.
+\end{proof}
+
+\subsection{The range \texorpdfstring{$m\geq i+3$}{m >= i+3}}\label{subsec:positive-range}
+We next use \eqref{eq:b-rec-m} and the lower bound $z(i)>-3/8$ from
+\eqref{eq:z-bounds} to show that $i+1$ is the unique mode for $m\geq i+3$
+when $i\geq2$, apart from $(m,d)=(5,8)$ and $(6,11)$.
+
+\begin{lem}\label{lem:positive-diagonal}
+The normalized differences satisfy
+\begin{align*}
+b(i+3,3i+2,i)&>\theta_{3i+2}(i+3) &&\text{for }i\geq4,\\
+b(m,3i+2,i)&>1 &&\text{for }i\geq2\text{ and }m\geq i+4.
+\end{align*}
+\end{lem}
+\begin{proof}
+Equation \eqref{eq:b-rec-m} at $m=i+2$ and $d=3i+2$ reduces to
+\begin{equation}\label{eq:critical-corank-bridge}
+b(i+3,3i+2,i)
+=\frac{(i+3)(4i+7)}{(3i+5)(4i+5)}
+\left(z(i)+\frac{3i^2+5i+1}{6(i+1)}\right).
+\end{equation}
+The bound $z(i)>-3/8$ from \eqref{eq:z-bounds} and the factorization
+$(3i^2+5i+1)/(6(i+1))-3/8=(3i-1)(4i+5)/(24(i+1))$ together with
+\eqref{eq:critical-corank-bridge} yield
+\begin{equation}\label{eq:critical-corank-lower}
+b(i+3,3i+2,i)>L(i)=\frac{(i+3)(3i-1)(4i+7)}
+{24(i+1)(3i+5)}.
+\end{equation}
+Since $\theta_{3i+2}(i+3)=(4i+7)/(6(i+1))$, we have
+\begin{equation}\label{eq:critical-corank-sharp}
+L(i)-\theta_{3i+2}(i+3)
+=\frac{(4i+7)(3i^2-4i-23)}{24(i+1)(3i+5)}>0
+\qquad(i\geq4).
+\end{equation}
+Hence $b(i+3,3i+2,i)>\theta_{3i+2}(i+3)$ for $i\geq4$ by
+\eqref{eq:critical-corank-lower} and \eqref{eq:critical-corank-sharp}.
+
+The lower bound \eqref{eq:critical-corank-lower} holds for every $i\geq2$.
+A second application of \eqref{eq:b-rec-m} at $m=i+3$ with $Q_3>0$
+yields
+\begin{equation}\label{eq:critical-corank-margin}
+\begin{aligned}
+b(i+4,3i+2,i)-1
+&>Q_3(i+3,3i+2,i)L(i)+R_3(i+3,3i+2,i)-1\\
+&=\frac{J(i)}{12(i+1)(2i+3)(2i+5)(3i+5)},
+\end{aligned}
+\end{equation}
+where
+\[
+\begin{aligned}
+J(i)&=48 i^5+286 i^4+391 i^3-502 i^2-1543 i-960\\
+&=(48i^5-960)+i^2(286i^2-502)+i(391i^2-1543)>0
+\qquad(i\geq2).
+\end{aligned}
+\]
+Thus $b(i+4,3i+2,i)>1$ by \eqref{eq:critical-corank-margin}.
+For $m\geq i+4$ we use the third part of Lemma~\ref{lem:m-step}
+and proceed by induction as in Lemma~\ref{lem:b-inductive}.
+\end{proof}
+
+Lemmas~\ref{lem:critical-sign} and~\ref{lem:positive-diagonal} cover all
+pairs $(m,3i+2)$ with $i\geq2$ except $(5,8)$ and $(6,11)$, where $m=i+3$
+and $i=2$ or $3$.
+
+\subsection{Low ranks and the remaining exceptions}\label{subsec:rank-five}
+In this subsection we treat ranks $d\leq5$ together with the two remaining
+pairs $(m,d)=(5,8)$ and $(6,11)$, and assemble the proofs of
+Theorems~\ref{thm:strict-unimodality} and~\ref{thm:mode}. We obtain from
+\eqref{eq:a-coeff} at $d=5$
+\begin{align*}
+a(m,5,1)&=\frac{m(m+5)(m^2+9m+26)}{24}-4\lambda,\\
+a(m,5,2)&=\frac{m(m+1)(m+4)(m+5)}{12}-5\lambda,
+\end{align*}
+so their difference is
+\begin{equation}\label{eq:rank-five-difference}
+a(m,5,2)-a(m,5,1)=T(m)-\lambda,
+\qquad T(m)=\frac{m(m+5)(m^2+m-18)}{24}.
+\end{equation}
+The values $T(2)=-7$ and $T(3)=-6$ yield $a(m,5,2)<a(m,5,1)$ for $m=2$
+and $m=3$. For $m\geq5$, set
+\[
+B(m)=\frac1{m+1}\binom{m+5}{m},
+\]
+so that $\lambda\leq B(m)$ by \eqref{eq:lambda-range}. The factorization
+\[
+T(m)-B(m)=\frac{(m+5)(m-6)(m^2+5m+1)}{30}
+\]
+implies that $a(m,5,2)>a(m,5,1)$ whenever $m\geq7$. Direct evaluation at
+$m=4,5,6$ gives
+\[
+T(4)=3,\qquad T(5)=25,\qquad T(6)=B(6)=66.
+\]
+The unique mode shifts from $2$ to $1$ when $\lambda\geq4$ for $m=4$
+or $\lambda\geq26$ for $m=5$, whereas for $m=6$ the difference is positive
+for $\lambda\leq65$ and vanishes at $\lambda=66$.
+Equality $a(m,5,2)=a(m,5,1)$ holds precisely at $(m,d,\lambda)=(4,5,3)$,
+$(5,5,25)$, and $(6,5,66)$, where $P_M(t)$ takes the respective forms
+\begin{equation}\label{eq:plateau-polynomials}
+1+105t+105t^2,\qquad1+100t+100t^2,\qquad1+55t+55t^2.
+\end{equation}
+
+Equation \eqref{eq:a-coeff} at $(m,d)=(5,8)$ and $(6,11)$ yields
+\begin{align}
+a(5,8,3)-a(5,8,2)&=494-6\lambda,
+\label{eq:rank-eight-difference}\\
+a(6,11,4)-a(6,11,3)&=51680-55\lambda
+\label{eq:rank-eleven-difference}.
+\end{align}
+Since $\lambda$ is an integer whereas $247/3$ and $10336/11$ are not,
+neither difference can vanish.
+
+We are now ready to prove Theorem~\ref{thm:mode}.
+
+\begin{proof}[Proof of Theorem~\ref{thm:mode}]
+Lemma~\ref{lem:terminal-positive-spkl} gives
+$\deg P_M(t)=\lfloor(d-1)/2\rfloor$. Theorem~\ref{thm:first-difference-sign}
+and Lemma~\ref{lem:a1-positive} show that $\lfloor d/3\rfloor$ is the
+unique mode whenever $d\not\equiv2\pmod3$. Assume now that $d=3i+2$, so
+that $d\leq3m-7$ is equivalent to $m\geq i+3$.
+
+For $i=1$, we have $d=5$. Equation \eqref{eq:rank-five-difference}
+gives the unique mode $1$ if $m=2$ or $3$, if $m=4$ and
+$\lambda\geq4$, or if $m=5$ and $\lambda\geq26$. In all remaining cases
+with $m\geq4$, index $2$ is the unique mode by
+\eqref{eq:rank-five-difference} except at the three triples with $d=5$ in
+Theorem~\ref{thm:strict-unimodality}, where \eqref{eq:plateau-polynomials}
+shows that both $1$ and $2$ are modes.
+
+Now assume that $i\geq2$. Lemma~\ref{lem:critical-sign} shows that the
+unique mode is $i$ for $m\leq i+2$, whereas
+Lemma~\ref{lem:positive-diagonal} shows that it is $i+1$ for $m\geq i+4$
+and for $m=i+3$ with $i\geq4$.
+At $(m,d)=(5,8)$, equation \eqref{eq:rank-eight-difference} gives the
+unique mode $2$ for $\lambda\geq83$ and $3$ for $\lambda\leq82$.
+Similarly, at $(m,d)=(6,11)$, equation \eqref{eq:rank-eleven-difference}
+gives the unique mode $3$ for $\lambda\geq940$ and $4$ for
+$\lambda\leq939$.
+\end{proof}
+
+To prepare for the proofs of Theorems~\ref{thm:strict-unimodality}
+and~\ref{thm:nondegeneracy}, we record the coefficient of $t$ in rank $3$
+or $4$.
+
+\begin{lem}\label{lem:low-rank}
+Let $M\in\mathrm{SP}(d,m+d)$ with $m\geq2$ and $d=3$ or $4$.
+\begin{enumerate}
+\item[\textup{(1)}] If $d=3$, then $P_M(t)=1+a(m,3,1)t$ with $a(m,3,1)\geq0$. We have $a(m,3,1)=0$ if and only if $(m,d,\lambda)=(4,3,7)$, and $a(m,3,1)=1$ if and only if $(m,d,\lambda)$ is $(2,3,2)$ or $(3,3,4)$.
+\item[\textup{(2)}] If $d=4$, then $P_M(t)=1+a(m,4,1)t$ with $a(m,4,1)\geq5$ for $m=2$ and $a(m,4,1)\geq2$ for $m\geq3$.
+\end{enumerate}
+\end{lem}
+\begin{proof}
+We have $P_M(t)=1+a(m,d,1)t$ since $\deg P_M(t)\leq\lfloor(d-1)/2\rfloor=1$.
+First assume that $d=3$. Equation \eqref{eq:a-coeff} gives
+\[
+a(m,3,1)=\frac{m(m+3)}{2}-2\lambda.
+\]
+Distinct circuit-hyperplanes at $m=3$ share at most one element, so each of
+the $6$ elements lies in at most $\lfloor5/2\rfloor=2$
+circuit-hyperplanes. A double count of incidences gives $3\lambda\leq12$,
+so $\lambda\leq4$ and $a(3,3,1)=9-2\lambda\geq1$. From
+\eqref{eq:lambda-range} we have $\lambda\leq2$ at $m=2$ and $\lambda\leq7$
+at $m=4$, so $a(2,3,1)=5-2\lambda\geq1$ and $a(4,3,1)=14-2\lambda\geq0$.
+When $m\geq5$, the bound $\lambda\leq(m+3)(m+2)/6$ from
+\eqref{eq:lambda-range} implies
+\[
+a(m,3,1)\geq\frac{(m-4)(m+3)}{6}>1.
+\]
+Thus $a(m,3,1)\geq0$ in all cases, with $a(m,3,1)=0$ precisely at
+$(4,3,7)$ and $a(m,3,1)=1$ precisely at $(2,3,2)$ and $(3,3,4)$.
+
+Equation \eqref{eq:a-coeff} at $d=4$ gives
+\[
+a(m,4,1)=\frac{m(m+4)(m+5)}{6}-3\lambda.
+\]
+The bound \eqref{eq:lambda-range} yields $\lambda\leq3$ and
+$a(2,4,1)\geq5$ at $m=2$. For $m\geq3$, the bound
+$\lambda\leq\binom{m+4}{m}/(m+1)$ implies
+\[
+a(m,4,1)\geq\frac{(m+4)(m^2+5m-18)}{24}\geq\frac74,
+\]
+and hence the integer $a(m,4,1)$ is at least $2$.
+\end{proof}
+
+We are now in a position to complete the proof of
+Theorem~\ref{thm:strict-unimodality}.
+
+\begin{proof}[Proof of Theorem~\ref{thm:strict-unimodality}]
+A loopless matroid of rank $d=0$ has $m=0$. When $m=0$, the matroid $M$ is
+Boolean and $P_M(t)=1$ by Elias, Proudfoot, and
+Wakefield~\cite[Corollary~2.10]{EP2016}. The degree bound
+$\deg P_M(t)\leq\lfloor(d-1)/2\rfloor=0$ also yields $P_M(t)=1$ for
+$d=1$ or $2$, and the constant polynomial $1$ is strictly unimodal.
+Lemma~\ref{lem:m-one-mode} proves strict unimodality whenever $m=1$ and
+$d\geq1$. For $m\geq2$ and $d=3$ or $4$, Lemma~\ref{lem:low-rank} shows
+that $P_M(t)=1+a(m,d,1)t$ is unimodal and fails to be strictly unimodal if
+and only if $a(m,d,1)=1$, which occurs precisely when
+$(m,d,\lambda)=(2,3,2)$ or $(3,3,4)$.
+
+Assume now that $m\geq2$ and $d\geq5$, so
+$\deg P_M(t)=\lfloor(d-1)/2\rfloor$ by
+Lemma~\ref{lem:terminal-positive-spkl}. Lemma~\ref{lem:a1-positive} and
+Theorem~\ref{thm:first-difference-sign} then imply that $P_M(t)$ is
+strictly unimodal unless $d=3i+2$ and $a(m,d,i)=a(m,d,i+1)$.
+Lemmas~\ref{lem:critical-sign} and~\ref{lem:positive-diagonal} together
+with \eqref{eq:rank-eight-difference} and
+\eqref{eq:rank-eleven-difference} show that $a(m,3i+2,i)\ne a(m,3i+2,i+1)$
+for all $i\geq2$. Equation
+\eqref{eq:rank-five-difference} shows that equality at $i=1$ holds
+precisely when $(m,d,\lambda)=(4,5,3),(5,5,25)$, or $(6,5,66)$,
+and the three polynomials in \eqref{eq:plateau-polynomials} are unimodal
+but not strictly unimodal.
+\end{proof}
+
+\begin{remark}
+Theorem~\ref{thm:mode} and the preceding low-rank and corank-one results
+determine the modes of $P_M(t)$ for every loopless sparse paving matroid
+$M$. The mode in Theorem~\ref{thm:mode} is unique except at
+$(4,5,3),(5,5,25)$, and $(6,5,66)$, where the modes are $1$ and $2$. The
+case $\lambda=0$ of Theorem~\ref{thm:mode} shows that $\kappa(m,d)$ is the
+unique mode of $P_{U_{m,d}}(t)$ for $m\geq2$ and $d\geq5$. We have
+$P_M(t)=1$ with unique mode $0$ when $m=0$ or $d\leq2$.
+Lemma~\ref{lem:m-one-mode} shows that $\lambda=0$ or $1$ and the unique
+mode is $\lfloor(d-\lambda)/3\rfloor$ for $m=1$ and $d\geq1$. Finally,
+Lemma~\ref{lem:low-rank} shows for $m\geq2$ and $d=3$ or $4$ that the
+unique mode is $0$ at $(4,3,7)$ and $1$ in all other cases except $(2,3,2)$
+and $(3,3,4)$, where the modes are $0$ and $1$.
+\end{remark}
+
+\subsection{Realizability of the exceptional parameters}\label{subsec:realizability}
+We conclude this section by examining which of the exceptional parameters
+in Theorems~\ref{thm:strict-unimodality} and~\ref{thm:mode} can be realized
+by sparse paving matroids. The realizable values of $\lambda$ are
+determined by a set-packing condition, which we recall next.
+
+\begin{lem}\label{lem:stable-family-construction}
+Let $1\leq r<n$ and let $\mathcal H$ be a family of $r$-subsets of an
+$n$-element set $E$. Then $\mathcal H$ is the family of circuit-hyperplanes
+of a sparse paving matroid of rank $r$ on $E$ if and only if
+\[
+\lvert H_1\cap H_2\rvert\leq r-2\qquad(H_1,H_2\in\mathcal H,\ H_1\ne H_2).
+\]
+The bases of this matroid are precisely the $r$-subsets of $E$ that
+do not belong to $\mathcal H$.
+\end{lem}
+\begin{proof}
+The intersection condition says that $\mathcal H$ is a stable set in the
+Johnson graph $J(E,r)$. Pendavingh and van der
+Pol~\cite[Lemma~2]{PV2015} showed that this property is equivalent to the
+complement of $\mathcal H$ in the set of $r$-subsets of $E$ being the set
+of bases of a sparse paving matroid. Lee, Nasr,
+and Radcliffe~\cite[p.~3]{LN2021} observed that in a sparse paving
+matroid of rank $r$, the circuit-hyperplanes are precisely the $r$-subsets
+of $E$ that are not bases.
+\end{proof}
+
+Let $A(n,4,w)$ denote the maximum size of a family of $w$-subsets of an
+$n$-element set whose pairwise intersections have size at most $w-2$. This
+number coincides with the maximum size of a binary constant-weight code of
+length $n$, weight $w$, and minimum Hamming distance at least four.
+Complementation in the ground set yields $A(n,4,w)=A(n,4,n-w)$. Every
+subfamily of a family satisfying the condition of
+Lemma~\ref{lem:stable-family-construction} again satisfies that condition,
+so for $2\leq d<n$ the realizable values of $\lambda$ are precisely
+$0,1,\ldots,A(n,4,d)$.
+
+To realize the five triples in Theorem~\ref{thm:strict-unimodality},
+consider first the Fano plane, which consists of $7$ lines of size $3$ on
+a $7$-element set that intersect pairwise in one point. Each element lies
+on $3$ lines and each pair of elements on a unique line, so deleting one
+element leaves $4$ lines on $6$ elements and deleting two elements leaves
+$7-2\cdot3+1=2$ lines on $5$ elements. These two families realize
+$(m,d,\lambda)=(3,3,4)$ and $(2,3,2)$ by
+Lemma~\ref{lem:stable-family-construction}. The Witt
+$4$-$(11,5,1)$ design~\cite{Witt1937} realizes the three rank-five
+triples. It consists of
+$66$ subsets of size $5$ of an $11$-element set, any two of which share at
+most $3$ elements. Each element lies in $30$ blocks and each pair of
+elements in $12$ blocks, so $36$ blocks do not contain a given element and
+$66-2\cdot30+12=18$ blocks contain neither of two given elements. By
+Lemma~\ref{lem:stable-family-construction}, all $66$ blocks realize
+$(m,d,\lambda)=(6,5,66)$, any $25$ of the $36$ blocks on the remaining
+$10$ elements realize $(5,5,25)$, and any $3$ of the $18$ blocks on the
+remaining $9$ elements realize $(4,5,3)$.
+
+Take a family of $w$-subsets on $n$
+elements attaining $A(n,4,w)$ and write $r_x$ for the number of its blocks
+containing a point $x$. When $x$
+is deleted from each of these $r_x$ blocks, pairwise distances are
+preserved, so $r_x\leq A(n-1,4,w-1)$ for every $x$. A double count of point-block
+incidences then gives
+\[
+wA(n,4,w)=\sum_x r_x\leq nA(n-1,4,w-1),
+\]
+and hence the Johnson bound
+\begin{equation}\label{eq:johnson-count}
+A(n,4,w)\leq
+\left\lfloor\frac{n}{w}A(n-1,4,w-1)\right\rfloor\qquad(w\geq2).
+\end{equation}
+A family of pairwise disjoint $2$-subsets of a $7$-element set has size at
+most $3$, so $A(7,4,2)=3$ and three applications of
+\eqref{eq:johnson-count} yield
+\[
+A(8,4,3)\leq8,\qquad A(9,4,4)\leq18,\qquad A(10,4,5)\leq36.
+\]
+The Witt subfamilies give $A(10,4,5)\geq36$ and $A(9,4,5)\geq18$. Together
+with the upper bounds and $A(9,4,5)=A(9,4,4)$, these inequalities yield
+\[
+A(9,4,5)=18,\qquad A(10,4,5)=36.
+\]
+Hence the exceptional mode shifts in Theorem~\ref{thm:mode} occur for
+every $4\leq\lambda\leq18$ at $(m,d)=(4,5)$ and every
+$26\leq\lambda\leq36$ at $(m,d)=(5,5)$, and no larger value of $\lambda$
+is realizable at either pair.
+
+Brouwer's tables~\cite{BrouwerTables} list a binary code of length $13$
+and minimum distance $4$ containing $123$ words of weight $5$. The
+complements of their supports in the $13$-element ground set form $123$
+subsets of size $8$ whose subfamilies realize every integer
+$83\leq\lambda\leq123$ at $(m,d)=(5,8)$ by
+Lemma~\ref{lem:stable-family-construction}. The exact value of
+$A(13,4,5)$ is not needed here.
+
+A shift of the mode occurs for some matroid at $(m,d)=(6,11)$ if and only
+if $A(17,4,6)\geq940$. Three applications of \eqref{eq:johnson-count}
+starting from $A(13,4,2)=6$ give
+\[
+A(14,4,3)\leq28,\qquad A(15,4,4)\leq105,\qquad A(16,4,5)\leq336.
+\]
+We claim that $A(16,4,5)\leq335$. Suppose to the contrary that $\mathcal B$
+is a family of $336$ subsets of size $5$ of a $16$-element set $E$ whose
+pairwise intersections have size at most $3$. Given a $3$-subset
+$T\subset E$, the sets $B\setminus T$ with $T\subset B\in\mathcal B$ are
+pairwise disjoint $2$-subsets of $E\setminus T$, so $T$ lies in at most
+$\lfloor13/2\rfloor=6$ blocks of $\mathcal B$. Since
+$336\binom{5}{3}=6\binom{16}{3}$, every $3$-subset $T\subset E$ lies in
+exactly $6$ blocks of $\mathcal B$. Those $6$ blocks cover $12$ of the
+$13$ subsets of size $4$ containing $T$, leaving a unique uncovered
+$4$-subset of $E$ containing $T$. Let $\infty\notin E$, and adjoin $\infty$
+to each uncovered $4$-subset of $E$. The resulting $5$-subsets together
+with $\mathcal B$ cover every $4$-subset of $E\cup\{\infty\}$ once and
+hence form a Steiner system $S(4,5,17)$. Such a system does not exist by a
+theorem of \"Osterg\aa rd and Pottonen~\cite{OP2008}. Therefore
+$A(16,4,5)\leq335$, and \eqref{eq:johnson-count} yields
+\[
+A(17,4,6)\leq\left\lfloor\frac{17}{6}\cdot335\right\rfloor=949.
+\]
+Brouwer's tables~\cite{BrouwerTables} record $A(17,4,6)\geq858$, so
+$858\leq A(17,4,6)\leq949$ and any mode shift at $(m,d)=(6,11)$ requires
+$940\leq\lambda\leq949$. It remains open whether $A(17,4,6)\geq940$.
+
+\section{Non-degeneracy}\label{sec:nondegeneracy}
+
+This final section is devoted to proving Theorem~\ref{thm:nondegeneracy},
+which classifies all degenerate loopless sparse paving matroids of positive
+rank and corank. A loopless matroid $M\in\mathrm{SP}(d,m+d)$ with
+$m,d\geq1$ satisfies $\deg P_M(t)\leq\lfloor(d-1)/2\rfloor$ and is
+therefore degenerate precisely when $a(m,d,\lfloor(d-1)/2\rfloor)=0$. We
+first show that this top coefficient is positive whenever $m\geq2$ and
+$d\geq5$, which also supplies the degree equality used in
+Sections~\ref{sec:unimodality} and~\ref{sec:mode}.
+
+\begin{lem}\label{lem:terminal-positive-spkl}
+For $m\geq2$ and $d\geq5$ with $r=\lfloor(d-1)/2\rfloor$, every matroid
+$M\in\mathrm{SP}(d,m+d)$ satisfies $a(m,d,r)>0$.
+\end{lem}
+
+\begin{proof}
+Let $C=\binom{m+d}{m}$ and $T_{m,d}=u(m,d,r)/\omega(d,r)$, where
+$\omega(d,r)>0$ by \eqref{eq:delta-d-u1}. At $i=r$, equation
+\eqref{eq:a-coeff} takes the form
+\begin{equation}\label{eq:terminal-factor}
+a(m,d,r)=\omega(d,r)\bigl(T_{m,d}-\lambda\bigr),
+\end{equation}
+so it suffices to show that $T_{m,d}$ exceeds
+$C/(\max\{m,d\}+1)$ in \eqref{eq:lambda-range}.
+
+First assume that $d=2k+1$ with $k\geq2$, so that $r=k$. The sum in
+\eqref{eq:u-fixed-d} consists of the single term $h=2k$, and dividing by
+\eqref{eq:delta-d-u1} yields
+\begin{equation}\label{eq:T-odd}
+T_{m,2k+1}
+=C\frac{m(k+2)}{2(k+m)(k+m+1)}.
+\end{equation}
+For $2\leq m\leq2k+1$, we have $\lambda\leq C/(2k+2)$, and
+\eqref{eq:T-odd} yields
+\[
+T_{m,2k+1}-\frac{C}{2k+2}
+=\frac{C(m-1)(k^2+k-m)}
+{2(k+1)(k+m)(k+m+1)}>0
+\]
+since $k^2+k-m\geq k^2-k-1>0$ for $k\geq2$. If $m>2k+1$, we have
+$\lambda\leq C/(m+1)$ and
+\[
+T_{m,2k+1}-\frac{C}{m+1}
+=\frac{Ck(m^2-3m-2k-2)}
+{2(m+1)(k+m)(k+m+1)}>0,
+\]
+since $m^2-3m-2k-2$ is strictly increasing for $m\geq2k+1$ and already
+equals $4(k^2-k-1)>0$ at $m=2k+1$.
+
+Now assume that $d=2k$ with $k\geq3$, so that $r=k-1$. Here the sum in
+\eqref{eq:u-fixed-d} has two terms, and dividing by \eqref{eq:delta-d-u1}
+gives
+\begin{equation}\label{eq:T-even}
+T_{m,2k}
+=C\frac{km(k+2)(k^2+km-m+1)}
+{2(k-1)(k+1)(k+m-1)(k+m)(k+m+1)}.
+\end{equation}
+In \eqref{eq:T-even} we use $k^2+km-m+1=(k-1)(k+m+1)+2$ to obtain
+\begin{equation}\label{eq:terminal-even-lower}
+\frac{T_{m,2k}}{C}>F_k(m)=\frac{k(k+2)}{2(k+1)}g(m),
+\qquad g(m)=\frac{m}{(m+k-1)(m+k)}.
+\end{equation}
+
+When $2\leq m\leq2k$, by \eqref{eq:lambda-range} and
+\eqref{eq:terminal-even-lower} it suffices to show that
+$F_k(m)>1/(2k+1)$. The forward difference of $g(m)$ in $m$ is
+\[
+\Delta_m g(m)=g(m+1)-g(m)
+=\frac{k-m-1}{(m+k-1)(m+k)(m+k+1)}
+\qquad(m\geq2).
+\]
+The difference is positive for $2\leq m<k-1$, zero at $m=k-1$, and
+negative for $m\geq k$. Thus the minimum of $F_k(m)$ over the integers
+$2\leq m\leq2k$ occurs at $m=2$ or $m=2k$, where
+\[
+F_k(2)=\frac{k}{(k+1)^2},\qquad
+F_k(2k)=\frac{k(k+2)}{3(k+1)(3k-1)}.
+\]
+For $k\geq3$, we have
+\begin{align*}
+(2k+1)F_k(2)-1&=\frac{k^2-k-1}{(k+1)^2}>0,\\
+(2k+1)F_k(2k)-1
+&=\frac{2k^3-4k^2-4k+3}{3(k+1)(3k-1)}.
+\end{align*}
+With $k=x+3$ and $x\geq0$, the numerator of the second expression equals
+$2x^3+14x^2+26x+9>0$. Thus $F_k(2)$ and $F_k(2k)$ both exceed $1/(2k+1)$,
+so $T_{m,2k}>C/(2k+1)\geq\lambda$ for $2\leq m\leq2k$.
+
+Now suppose that $m>2k$. Here $\lambda\leq C/(m+1)$, and we write
+\[
+(m+1)F_k(m)=
+\frac{k(k+2)}{2(k+1)}\frac{m}{m+k}\frac{m+1}{m+k-1}.
+\]
+Both $m/(m+k)$ and $(m+1)/(m+k-1)$ increase with $m$ since $k\geq3$, so
+comparison with $m=2k$ yields
+\[
+(m+1)F_k(m)>(2k+1)F_k(2k)>1.
+\]
+Hence $T_{m,2k}>C/(m+1)\geq\lambda$, so $a(m,d,r)>0$ in all cases by
+\eqref{eq:terminal-factor}.
+\end{proof}
+
+We now complete the classification of degenerate loopless matroids in
+$\mathrm{SP}(d,m+d)$ with $m,d\geq1$ by checking directly the cases with
+$m=1$ or $d\leq4$.
+
+\begin{proof}[Proof of Theorem~\ref{thm:nondegeneracy}]
+When $d=1$ or $2$, we have $\lfloor(d-1)/2\rfloor=0$ and
+$P_M(t)=1$, so $M$ is non-degenerate. Assume now that $d\geq3$ and set
+$r=\lfloor(d-1)/2\rfloor$.
+
+The bound \eqref{eq:lambda-range} shows that $\lambda=0$ or $1$ when
+$m=1$. We have $a(1,d,r)=u(1,d,r)>0$ for $\lambda=0$. For $\lambda=1$,
+equation \eqref{eq:sp-kl-formula} yields $P_M(t)=P_{U_{1,d-1}}(t)$. This
+polynomial equals $1$ when $d=3$ and has degree $\lfloor(d-2)/2\rfloor$
+for $d\geq4$ by \eqref{eq:u-def-sum}. In both cases
+$\deg P_M(t)=\lfloor(d-2)/2\rfloor$, which is strictly less than $r$ if
+and only if $d$ is odd.
+
+Assume now that $m\geq2$. Lemma~\ref{lem:low-rank} shows that
+$a(m,3,1)=0$ if and only if $(m,d,\lambda)=(4,3,7)$ and that
+$a(m,4,1)\geq2$ for all $m\geq2$. Finally,
+Lemma~\ref{lem:terminal-positive-spkl} gives $a(m,d,r)>0$ for all
+$d\geq5$.
+\end{proof}
+
+\begin{remark}
+Both cases of Theorem~\ref{thm:nondegeneracy} occur. For odd
+$d\geq3$, adjoining a coloop to $U_{1,d-1}$ gives the matroid
+$M=U_{1,d-1}\oplus U_{0,1}$. The ground set of $U_{1,d-1}$ is the only
+$d$-element subset of $M$ that is not a basis. Thus $M$ is sparse paving with
+$m=\lambda=1$ by Lemma~\ref{lem:stable-family-construction}.
+
+The seven lines $\{x,y,x+y\}$ with $x\ne y$ in
+$\mathbb F_2^3\setminus\{0\}$ intersect pairwise in one point.
+They are the circuit-hyperplanes of the Fano matroid $F_7$, which
+realizes $(m,d,\lambda)=(4,3,7)$ and has $P_{F_7}(t)=1$.
+\end{remark}
+
+\section*{Acknowledgments}
+Both authors are supported by the National Science Foundation of China
+(Grant No.~12271403).
 
 \section*{Declaration of AI use}
-The main results of this paper were proved in 2023--2024 without
-assistance from generative AI. The proofs at that stage relied on
-extensive computations using code written entirely by the authors.
-We did not submit the manuscript at that time because the proofs were
-cumbersome and much of the computational code was included in the text.
+We proved the main results in 2023--2024 without generative AI,
+using code originally written by the authors. In 2025--2026 we used
+generative AI to revise the English, simplify parts of the proofs, and
+modify the verification code. The authors checked all modified
+verification code.
 
-During 2025--2026, we used generative AI tools to assist with language
-editing, simplify parts of the proofs, and remove computational code
-from the manuscript. The main mathematical ideas and overall proof
-strategy remain those of the original work.
-
-For the final version, we used these tools to recheck the code and verify
-that the boundary cases were covered. We also used them to generate Lean
-code to check selected calculations and implications, taking certain cited results as
-assumptions. These checks supplement the mathematical proofs; they do
-not constitute a complete formalization of the paper in Lean.
-The authors take responsibility for the mathematical arguments, the code,
-and the final manuscript.
+Generative AI was also used to formalize the main results in Lean, with
+the cited results taken as hypotheses. The verification code and the Lean
+formalization are available at \repourl. Both authors take responsibility
+for the mathematical arguments, the verification code, and the final
+manuscript.
 
 \begin{thebibliography}{99}
+\setlength{\rightskip}{0pt plus 1.5em}
 \setlength{\itemsep}{4pt}
 \setlength{\parsep}{0pt}
 \setlength{\parskip}{0pt}
+
+\bibitem{Bonin2013}
+J.~E.~Bonin,
+Basis-exchange properties of sparse paving matroids,
+\emph{Adv. in Appl. Math.} \textbf{50} (2013), no.~1, 6--15.
+
+\bibitem{BH2020}
+T.~Braden, J.~Huh, J.~P.~Matherne, N.~Proudfoot, and B.~Wang,
+Singular Hodge theory for combinatorial geometries,
+\emph{J. Amer. Math. Soc.} (2026), published online,
+\href{https://doi.org/10.1090/jams/1083}{doi:10.1090/jams/1083}.
 
 \bibitem{BrouwerTables}
 A.~E.~Brouwer,
 \emph{Bounds for binary constant weight codes},
 \url{https://aeb.win.tue.nl/codes/Andw.html}, accessed September 30, 2026.
-Explicit code of size $123$: \url{https://aeb.win.tue.nl/codes/cwc/d4/a13.4.5.123H}.
-
-\bibitem{BH2020}
-T.~Braden, J.~Huh, J.~P.~Matherne, N.~Proudfoot and B.~Wang,
-Singular Hodge theory for combinatorial geometries,
-\emph{J. Amer. Math. Soc.} (2026), published online,
-\href{https://doi.org/10.1090/jams/1083}{doi:10.1090/jams/1083}.
+Explicit codes of sizes $123$ and $858$:
+\url{https://aeb.win.tue.nl/codes/cwc/d4/a13.4.5.123H} and
+\url{https://aeb.win.tue.nl/codes/cwc/d4/a17.4.6.858H}.
 
 \bibitem{ChengLiu2026}
 R.~Cheng and S.~Liu,
@@ -1735,9 +1780,14 @@ Kazhdan--Lusztig polynomials of matroids need not be unimodal,
 arXiv preprint \texttt{arXiv:2607.24186}, 2026.
 
 \bibitem{EP2016}
-B.~Elias, N.~Proudfoot and M.~Wakefield,
+B.~Elias, N.~Proudfoot, and M.~Wakefield,
 The Kazhdan--Lusztig polynomial of a matroid,
 \emph{Adv. Math.} \textbf{299} (2016), 36--70.
+
+\bibitem{Ferroni2022}
+L.~Ferroni,
+Matroids are not Ehrhart positive,
+\emph{Adv. Math.} \textbf{402} (2022), 108337.
 
 \bibitem{FV2022}
 L.~Ferroni and L.~Vecchi,
@@ -1745,18 +1795,12 @@ Matroid relaxations and Kazhdan--Lusztig non-degeneracy,
 \emph{Algebr. Comb.} \textbf{5} (2022), no.~4, 745--769.
 
 \bibitem{GL2021}
-A.~L.~L.~Gao, L.~Lu, M.~H.~Y.~Xie, A.~L.~B.~Yang and P.~B.~Zhang,
+A.~L.~L.~Gao, L.~Lu, M.~H.~Y.~Xie, A.~L.~B.~Yang, and P.~B.~Zhang,
 The Kazhdan--Lusztig polynomials of uniform matroids,
 \emph{Adv. in Appl. Math.} \textbf{122} (2021), 102117.
 
-\bibitem{GLXYZ2026}
-A.~L.~L.~Gao, E.~Y.~H.~Li, M.~H.~Y.~Xie, A.~L.~B.~Yang and Z.-X.~Zhang,
-Induced log-concavity of equivariant matroid invariants,
-\emph{J. Combin. Algebra} (2026), published online first,
-\href{https://doi.org/10.4171/JCA/122}{doi:10.4171/JCA/122}.
-
 \bibitem{Gedeon2017}
-K.~Gedeon, N.~Proudfoot and B.~Young,
+K.~Gedeon, N.~Proudfoot, and B.~Young,
 Kazhdan--Lusztig polynomials of matroids: a survey of results and conjectures,
 \emph{S\'em. Lothar. Combin.} \textbf{78B} (2017), Art.~80, 12~pp.
 
@@ -1767,36 +1811,39 @@ Research Institute for Symbolic Computation (RISC), Johannes Kepler University L
 \url{https://risc.jku.at/sw/holonomicfunctions/}.
 
 \bibitem{LN2021}
-K.~Lee, G.~D.~Nasr and J.~Radcliffe,
+K.~Lee, G.~D.~Nasr, and J.~Radcliffe,
 A combinatorial formula for Kazhdan--Lusztig polynomials of sparse paving matroids,
 \emph{Electron. J. Combin.} \textbf{28} (2021), no.~4, Paper~4.44, 29~pp.
 
 \bibitem{LXY2022}
-L.~Lu, M.~H.~Y.~Xie and A.~L.~B.~Yang,
+L.~Lu, M.~H.~Y.~Xie, and A.~L.~B.~Yang,
 Kazhdan--Lusztig polynomials of fan matroids, wheel matroids, and whirl matroids,
 \emph{J. Combin. Theory Ser. A} \textbf{192} (2022), 105665.
 
 \bibitem{MN2011}
-D.~Mayhew, M.~Newman, D.~Welsh and G.~Whittle,
+D.~Mayhew, M.~Newman, D.~Welsh, and G.~Whittle,
 On the asymptotic proportion of connected matroids,
 \emph{European J. Combin.} \textbf{32} (2011), no.~6, 882--890.
+
+\bibitem{OP2008}
+P.~R.~J.~\"Osterg\aa rd and O.~Pottonen,
+There exists no Steiner system $S(4,5,17)$,
+\emph{J. Combin. Theory Ser. A} \textbf{115} (2008), no.~8, 1570--1573.
 
 \bibitem{PV2015}
 R.~Pendavingh and J.~van der Pol,
 On the number of matroids compared to the number of sparse paving matroids,
 \emph{Electron. J. Combin.} \textbf{22} (2015), no.~2, Paper~2.51, 17~pp.
 
-\bibitem{Witt1938}
+\bibitem{Witt1937}
 E.~Witt,
 \"Uber Steinersche Systeme,
-\emph{Abh. Math. Sem. Univ. Hamburg} \textbf{12} (1938), 265--275.
+\emph{Abh. Math. Sem. Univ. Hamburg} \textbf{12} (1937), 265--275.
 
 \bibitem{XZ2023}
 M.~H.~Y.~Xie and P.~B.~Zhang,
 The log-concavity of Kazhdan--Lusztig polynomials of uniform matroids,
-\emph{J. Syst. Sci. Complex.} \textbf{36} (2023), no.~1, 117--128,
-\href{https://doi.org/10.1007/s11424-022-1296-0}
-{doi:10.1007/s11424-022-1296-0}.
+\emph{J. Syst. Sci. Complex.} \textbf{36} (2023), no.~1, 117--128.
 
 \bibitem{Zhang2026}
 P.~B.~Zhang,

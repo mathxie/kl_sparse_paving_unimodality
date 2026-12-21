@@ -29,4 +29,6 @@ After further prose revisions, we checked the 19 entries in [recurrences.txt](Ma
 `bb8c40b092c8816fd2ad73da49e9b65e68dc772a98adcd2706f1a73720f1dd8d`.
 All entries agreed. The ten source generators and all 73 regression tests passed again. Regenerating the recurrence certificates changed only the manuscript hash.
 
-This repository includes the selected formulas so that the Mathematica and Lean checks can run without the manuscript source. The additional source checks require the authors’ development files. See [Extract.wl](Mathematica/Extract.wl) for the comparison with a local copy of the TeX file.
+The [revised TeX file](paper/spkl.tex) now in the repository has SHA-256
+`bdc6c161397cd1246a93d44f51f0697467ad00252ae4d8f157e1e2de292443ad`.
+The 19 entries still agree, as checked with [Extract.wl](Mathematica/Extract.wl). The text extracted from the 25-page [PDF](paper/spkl.pdf) matches the output of a fresh XeLaTeX build. The earlier development checks above refer to the indicated snapshots and require the authors’ development files.

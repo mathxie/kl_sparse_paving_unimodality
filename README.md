@@ -6,6 +6,15 @@
 - DOI: [10.48550/arXiv.2609.40084](https://doi.org/10.48550/arXiv.2609.40084)
 - First submitted: 30 September 2026
 
+## Paper
+
+| Version | PDF | TeX |
+|---|---|---|
+| Revised manuscript, 21 December 2026 (25 pages) | [PDF](paper/spkl.pdf) | [TeX](paper/spkl.tex) |
+| [arXiv v1](https://arxiv.org/abs/2609.40084v1), 30 September 2026 (29 pages) | [PDF](https://github.com/mathxie/kl_sparse_paving_unimodality/blob/70aecb9b2d1b8531940da7ee19873be185782bb1/paper/spkl.pdf) | [TeX](https://github.com/mathxie/kl_sparse_paving_unimodality/blob/70aecb9b2d1b8531940da7ee19873be185782bb1/paper/spkl.tex) |
+
+To build the revised manuscript, run `latexmk -xelatex spkl.tex` in [paper/](paper/). The arXiv version uses pdfLaTeX.
+
 ## Results
 
 For every loopless sparse paving matroid, the coefficients of its Kazhdan–Lusztig polynomial form a unimodal sequence. Strict unimodality fails for exactly five triples of the corank, rank and number of circuit-hyperplanes. The two exceptions of rank three have polynomial $1+t$. The other three have rank five and equal coefficients of $t$ and $t^2$. We also determine the modes and classify the degenerate cases of positive rank and corank.
