@@ -541,53 +541,53 @@ K_m(m,d,i)
 &=\frac{i(i+2)(d-i-2)(d-i-1)(d-i+1)(n+1)(n+2)}
 {4(i+m)(i+m+1)G(d,i)}.\label{eq:Km-compact}
 \end{align}
-We define $Q_1,Q_3,R_1,R_3$ on the same domain and $Q_2,R_2$ for $d\geq7$
+We define $Q_d,Q_m,R_d,R_m$ on the same domain and $Q_i,R_i$ for $d\geq7$
 with $1\leq i\leq\lfloor(d-5)/2\rfloor$ by
 \begin{align}
-Q_1(m,d,i)
+Q_d(m,d,i)
 &=\frac{(d-2i)(d-i+2)(n+3)G(d,i)}
-{(d-i-2)(n+1)(n-i+1)G(d+1,i)},\label{eq:Q1-compact}\\
-Q_2(m,d,i)
+{(d-i-2)(n+1)(n-i+1)G(d+1,i)},\label{eq:Qd-compact}\\
+Q_m(m,d,i)
+&=\frac{(m+1)(n+3)}{(n+1)(n-i+1)},\label{eq:Qm-compact}\\
+Q_i(m,d,i)
 &=-\frac{(i+1)(i+3)(d-i-3)(n-i)G(d,i)}
 {(i+2)(d-2i-2)(d-2i-1)(d-i+1)G(d,i+1)},
-\label{eq:Q2-compact}\\
-Q_3(m,d,i)
-&=\frac{(m+1)(n+3)}{(n+1)(n-i+1)},\label{eq:Q3-compact}
+\label{eq:Qi-compact}
 \end{align}
 and
 \begin{align}
-R_1(m,d,i)
+R_d(m,d,i)
 &=H(m,d+1,i)\notag\\
-&\quad-Q_1(m,d,i)\bigl(H(m,d,i)+K_d(m,d,i)\bigr),
-\label{eq:R1-compact}\\
-R_2(m,d,i)
-&=H(m,d,i+1)+\frac{i+1}{n-i}Q_2(m,d,i)H(m,d,i),
-\label{eq:R2-compact}\\
-R_3(m,d,i)
+&\quad-Q_d(m,d,i)\bigl(H(m,d,i)+K_d(m,d,i)\bigr),
+\label{eq:Rd-compact}\\
+R_m(m,d,i)
 &=H(m+1,d,i)\notag\\
-&\quad-Q_3(m,d,i)\bigl(H(m,d,i)+K_m(m,d,i)\bigr).
-\label{eq:R3-compact}
+&\quad-Q_m(m,d,i)\bigl(H(m,d,i)+K_m(m,d,i)\bigr),
+\label{eq:Rm-compact}\\
+R_i(m,d,i)
+&=H(m,d,i+1)+\frac{i+1}{n-i}Q_i(m,d,i)H(m,d,i).
+\label{eq:Ri-compact}
 \end{align}
 
 \begin{prop}\label{prop:b-rec}
 Let $m\geq1$, $d\geq5$, and $1\leq i\leq\lfloor(d-3)/2\rfloor$. The
 normalized differences $b(m,d,i)$ satisfy
 \begin{align}
-b(m,d+1,i)&=Q_1(m,d,i)b(m,d,i)+R_1(m,d,i),
+b(m,d+1,i)&=Q_d(m,d,i)b(m,d,i)+R_d(m,d,i),
 \label{eq:b-rec-d}\\
-b(m+1,d,i)&=Q_3(m,d,i)b(m,d,i)+R_3(m,d,i).
+b(m+1,d,i)&=Q_m(m,d,i)b(m,d,i)+R_m(m,d,i).
 \label{eq:b-rec-m}
 \end{align}
 If also $d\geq7$ and $1\leq i\leq\lfloor(d-5)/2\rfloor$, then
 \begin{equation}\label{eq:b-rec-i}
-b(m,d,i+1)=Q_2(m,d,i)b(m,d,i)+R_2(m,d,i).
+b(m,d,i+1)=Q_i(m,d,i)b(m,d,i)+R_i(m,d,i).
 \end{equation}
-On the domain of \eqref{eq:b-rec-d}, $Q_1(m,d,i)$ is negative if $d=3i+1$
+On the domain of \eqref{eq:b-rec-d}, $Q_d(m,d,i)$ is negative if $d=3i+1$
 and positive otherwise. Moreover, on the domain of \eqref{eq:b-rec-i},
-$Q_2(m,d,i)$ is positive if $3i+2\leq d\leq3i+4$ and negative
+$Q_i(m,d,i)$ is positive if $3i+2\leq d\leq3i+4$ and negative
 otherwise. Finally,
-\begin{equation}\label{eq:Q3-positive}
-Q_3(m,d,i)=\frac{(m+1)(d+m+3)}{(d+m+1)(d-i+m+1)}>0.
+\begin{equation}\label{eq:Qm-positive}
+Q_m(m,d,i)=\frac{(m+1)(d+m+3)}{(d+m+1)(d-i+m+1)}>0.
 \end{equation}
 \end{prop}
 \begin{proof}
@@ -634,7 +634,7 @@ We divide \eqref{eq:D-shift-d} by $\lambda_{\max}(m,d+1)\delta(d+1,i)$,
 \eqref{eq:D-shift-i} by $\lambda_{\max}(m,d)\delta(d,i+1)$. The preceding
 identities for $H(m,d,i)$, $K_d(m,d,i)$, and $K_m(m,d,i)$ then yield
 \eqref{eq:b-rec-d}--\eqref{eq:b-rec-i} with coefficients
-\eqref{eq:Q1-compact}--\eqref{eq:R3-compact}.
+\eqref{eq:Qd-compact}--\eqref{eq:Ri-compact}.
 
 By \eqref{eq:delta-quartic} and Lemma~\ref{lem:delta-sign}, the polynomial
 $G(d,i)$ in \eqref{eq:quartic-G} satisfies
@@ -643,10 +643,10 @@ same sign rule applies to $G(d+1,i)$ on the domain of \eqref{eq:b-rec-d}
 and to $G(d,i+1)$ on the domain of \eqref{eq:b-rec-i}.
 Thus $G(d,i)$ and $G(d+1,i)$ have opposite signs if and only if $d=3i+1$,
 while $G(d,i)$ and $G(d,i+1)$ have opposite signs if and only if
-$3i+2\leq d\leq3i+4$. All remaining factors in \eqref{eq:Q1-compact} and
-\eqref{eq:Q2-compact} other than the leading minus sign of $Q_2$ are
-positive, which gives the stated signs of $Q_1$ and $Q_2$. Finally,
-\eqref{eq:Q3-positive} is immediate from \eqref{eq:Q3-compact} with
+$3i+2\leq d\leq3i+4$. All remaining factors in \eqref{eq:Qd-compact} and
+\eqref{eq:Qi-compact} other than the leading minus sign of $Q_i$ are
+positive, which gives the stated signs of $Q_d$ and $Q_i$. Finally,
+\eqref{eq:Qm-positive} is immediate from \eqref{eq:Qm-compact} with
 $n=m+d$.
 \end{proof}
 
@@ -788,14 +788,14 @@ from which $b(3,3i+2,i)<0$ follows.
 \subsection{Induction on \texorpdfstring{$m$}{m}}
 The aim of this subsection is to extend the bound $b(m,d,i)>1$ to all
 $m\geq3$ by means of the corank recurrence \eqref{eq:b-rec-m}. The relation
-$z=qy+r$ can be rewritten as
+$w=qx+s$ can be rewritten as
 \[
-z-1=q(y-1)+(q+r-1).
+w-1=q(x-1)+(q+s-1).
 \]
-Thus $y>1$ implies $z>1$ whenever $q>0$ and $q+r>1$.
+Thus $x>1$ implies $w>1$ whenever $q>0$ and $q+s>1$.
 
 \begin{lem}\label{lem:m-step}
-The inequality $Q_3(m,d,i)+R_3(m,d,i)>1$ holds on each of the three
+The inequality $Q_m(m,d,i)+R_m(m,d,i)>1$ holds on each of the three
 regions
 \begin{align*}
 &m\geq3,\quad i\geq2,\quad d\geq3i+3,\\
@@ -806,10 +806,10 @@ regions
 \begin{proof}
 With $n=m+d$ and $\ell_m=d^2-3di-d+3i^2+im+2i$, substituting
 \eqref{eq:H-compact} and \eqref{eq:Km-compact} into
-\eqref{eq:R3-compact} and combining the result with \eqref{eq:Q3-compact}
+\eqref{eq:Rm-compact} and combining the result with \eqref{eq:Qm-compact}
 gives
 \begin{equation}\label{eq:m-step-numerator}
-Q_3+R_3-1=
+Q_m+R_m-1=
 \frac{N(m,d,i)}{4(i+m)(i+m+1)(i+m+2)(m+d+1)(m+d-i+1)G(d,i)},
 \end{equation}
 where
@@ -845,12 +845,12 @@ $-(j-2)(n+3)-2(i+2)$. Thus $N$ has degree at most four in $m$. Direct
 expansion shows that for $0\leq r\leq4$, the coefficients of $x^r$ in
 $N_+$ and $N_-$ lie in $\mathbb Z_{\geq0}[y,w]$, with
 $N_+(0,0,0)=7990080$ and $N_-(0,0,0)=13440000$. Thus $N$ and $G(d,i)$ have the same sign in both cases, and
-\eqref{eq:m-step-numerator} implies $Q_3+R_3>1$.
+\eqref{eq:m-step-numerator} implies $Q_m+R_m>1$.
 
 On the third region we set $d=3i+2$ and $x=m-i-3\geq0$ in
 \eqref{eq:m-step-numerator} to obtain
 \begin{equation}\label{eq:critical-m-step}
-Q_3+R_3-1=\frac{\sum_{j=0}^4 c_j(i)x^j}
+Q_m+R_m-1=\frac{\sum_{k=0}^4 c_k(i)x^k}
 {3(2i+x+3)(2i+x+4)(2i+x+5)(3i+x+6)(4i+x+6)}
 \end{equation}
 with coefficients
@@ -861,8 +861,8 @@ c_2(i)&=48i^5+432i^4+1204i^3+1154i^2+159i-54,\\
 c_3(i)&=(i+2)(18i^3+71i^2+8i-3),\\
 c_4(i)&=i^2(2i+7).
 \end{align*}
-Clearly $c_j(i)>0$ for all $i\geq1$ and $0\leq j\leq4$, so
-\eqref{eq:critical-m-step} yields $Q_3+R_3>1$.
+Clearly $c_k(i)>0$ for all $i\geq1$ and $0\leq k\leq4$, so
+\eqref{eq:critical-m-step} yields $Q_m+R_m>1$.
 \end{proof}
 
 Lemmas~\ref{lem:b-base-m3} and~\ref{lem:m-step} now yield $b(m,d,i)>1$ for
@@ -878,10 +878,10 @@ d\geq3i+3\qquad\text{or}\qquad 2i+3\leq d\leq3i.
 We have $b(3,d,i)>1$ by Lemma~\ref{lem:b-base-m3}. In the second range,
 the condition $2i+3\leq3i$ forces $i\geq3$, so both ranges lie in the
 domain of Lemma~\ref{lem:m-step}. If $b(m,d,i)>1$ for some $m\geq3$, then
-since $Q_3>0$ by \eqref{eq:Q3-positive}, it follows from
+since $Q_m>0$ by \eqref{eq:Qm-positive}, it follows from
 \eqref{eq:b-rec-m} and Lemma~\ref{lem:m-step} that
 \[
-b(m+1,d,i)=Q_3b(m,d,i)+R_3>Q_3+R_3>1.\qedhere
+b(m+1,d,i)=Q_mb(m,d,i)+R_m>Q_m+R_m>1.\qedhere
 \]
 \end{proof}
 
@@ -905,38 +905,42 @@ b(m,d,i)>\theta_d(m)
 for every $m\geq2$.
 \end{lem}
 \begin{proof}
-Lemma~\ref{lem:b-base-m2} gives $b(2,d,i)>1\geq\theta_d(2)$. Since $Q_3>0$
-by \eqref{eq:Q3-positive}, the recurrence \eqref{eq:b-rec-m} reduces the
+Lemma~\ref{lem:b-base-m2} gives $b(2,d,i)>1\geq\theta_d(2)$. Since $Q_m>0$
+by \eqref{eq:Qm-positive}, the recurrence \eqref{eq:b-rec-m} reduces the
 induction step to
 \[
-Q_3\theta_d(m)+R_3>\theta_d(m+1)\qquad(m\geq2),
+Q_m\theta_d(m)+R_m>\theta_d(m+1)\qquad(m\geq2),
 \]
-where $Q_3$ and $R_3$ are evaluated at $(m,3i+1,i)$. Write
+where $Q_m$ and $R_m$ are evaluated at $(m,3i+1,i)$. Write
 \[
-L_d(m)=\frac{m+d+2}{2(d+1)},\qquad
-T_d(m)=\frac{m+d+2}{2(m+1)}.
+\theta_d^-(m)=\frac{m+d+2}{2(d+1)},\qquad
+\theta_d^+(m)=\frac{m+d+2}{2(m+1)}.
 \]
-We have $\theta_d(m)=L_d(m)$ for $m\leq d$ and $\theta_d(m)=T_d(m)$ for
-$m\geq d$ by \eqref{eq:sharp-barrier}. The two expressions agree at $m=d$. Thus $\theta_d(m)$ and $\theta_d(m+1)$
-are given by $L_d$ for $2\leq m\leq3i$ and by $T_d$ for $m\geq3i+1$.
+We have $\theta_d(m)=\theta_d^-(m)$ for $m\leq d$ and
+$\theta_d(m)=\theta_d^+(m)$ for $m\geq d$ by \eqref{eq:sharp-barrier}.
+The two expressions agree at $m=d$. Thus $\theta_d(m)$ and $\theta_d(m+1)$
+are given by $\theta_d^-$ for $2\leq m\leq3i$ and by $\theta_d^+$ for
+$m\geq3i+1$.
 
 Let
 \[
-D(i,m)=2(i+m)(i+m+1)(i+m+2)(2i+m+2)(3i+m+2)(8i^2+3i-2).
+\Lambda_i(m)=2(i+m)(i+m+1)(i+m+2)(2i+m+2)(3i+m+2)(8i^2+3i-2).
 \]
-Formulas \eqref{eq:Q3-compact} and \eqref{eq:R3-compact} at $d=3i+1$
+Formulas \eqref{eq:Qm-compact} and \eqref{eq:Rm-compact} at $d=3i+1$
 give
 \begin{align}
-Q_3L_d(m)+R_3-L_d(m+1)
-&=\frac{(3i+m+4)\Phi_i(m)}{(3i+2)D(i,m)},\label{eq:boundary-left-residual}\\
-Q_3T_d(m)+R_3-T_d(m+1)
-&=\frac{(3i+m+4)S_i(m)}{(m+2)D(i,m)},\label{eq:boundary-right-residual}
+Q_m\theta_d^-(m)+R_m-\theta_d^-(m+1)
+&=\frac{(3i+m+4)\Phi_i(m)}{(3i+2)\Lambda_i(m)},
+\label{eq:boundary-left-residual}\\
+Q_m\theta_d^+(m)+R_m-\theta_d^+(m+1)
+&=\frac{(3i+m+4)S_i(m)}{(m+2)\Lambda_i(m)},
+\label{eq:boundary-right-residual}
 \end{align}
 where $\Phi_i$ and $S_i$ are quartic polynomials in $m$.
-Since $D(i,m)>0$, it suffices to show that $\Phi_i(m)>0$ for
+Since $\Lambda_i(m)>0$, it suffices to show that $\Phi_i(m)>0$ for
 $2\leq m\leq3i$ and $S_i(m)>0$ for $m\geq3i+1$.
 
-Write $\Phi_i(m)=\sum_{j=0}^4 p_j(i)m^j$ and set $i=x+2$ with $x\geq0$.
+Write $\Phi_i(m)=\sum_{k=0}^4 p_k(i)m^k$ and set $i=x+2$ with $x\geq0$.
 Expansion in \eqref{eq:boundary-left-residual} gives
 \begin{align*}
 p_1(i)&=(x+3)\bigl(108x^6+1622x^5+10014x^4+32493x^3\\
@@ -960,19 +964,20 @@ $[2,3i]$ at $m=2$ or $m=3i$. Both values are positive, since
 \end{align*}
 
 Now let $m\geq3i+1$, set $y=m-3i-1\geq0$ and $n=m+3i+1$, and write
-$A=2i(i+1)(i+2)$ and $B=8i^2+3i-2$. Since $G(3i+1,i)=-iB$ and
-$W(m,3i+1,i)=-2i^2(n+1)(n+2)$, equations \eqref{eq:m-step-numerator} and
-\eqref{eq:boundary-right-residual} give
+$\gamma=2i(i+1)(i+2)$ and $\sigma=8i^2+3i-2$. Since $G(3i+1,i)=-i\sigma$
+and $W(m,3i+1,i)=-2i^2(n+1)(n+2)$, equations \eqref{eq:m-step-numerator}
+and \eqref{eq:boundary-right-residual} give
 \[
 \begin{aligned}
-S_i(m)={}&A(2i-1)(m+1)(m+2)(n+1)(n+2)\\
-&-B(m+i)(m+i+1)(m+i+2)\bigl((2i-1)(n+2)+i+1\bigr).
+S_i(m)={}&\gamma(2i-1)(m+1)(m+2)(n+1)(n+2)\\
+&-\sigma(m+i)(m+i+1)(m+i+2)\bigl((2i-1)(n+2)+i+1\bigr).
 \end{aligned}
 \]
-The relations $3A-4B=2(i-2)(i-1)(3i+2)\geq0$ and
+The relations $3\gamma-4\sigma=2(i-2)(i-1)(3i+2)\geq0$ and
 $4(m+2)-3(m+i+1)=y+6>0$ give
 \[
-A(m+2)-B(m+i+1)=\frac{A}{4}(y+6)+\frac{3A-4B}{4}(m+i+1)>0.
+\gamma(m+2)-\sigma(m+i+1)
+=\frac{\gamma}{4}(y+6)+\frac{3\gamma-4\sigma}{4}(m+i+1)>0.
 \]
 The remaining factors satisfy $(n+1)(n+2)=n(n+3)+2>n(n+3)$ together with
 \[
@@ -1018,20 +1023,20 @@ substituting this expression into \eqref{eq:u-shift-i} yields
 The first term on the right-hand side is positive. When we subtract
 $1/(m+1)$ from the coefficient of $C$ in the second term, we obtain
 \[
-\frac{N(m,d)}{2\eta(m+1)(m+2)}
+\frac{\nu(m,d)}{2\eta(m+1)(m+2)}
 \]
 with numerator
 \[
-N(m,d)=d^3m-4d^3-3d^2m+18d^2-4dm-26d-6m-12.
+\nu(m,d)=d^3m-4d^3-3d^2m+18d^2-4dm-26d-6m-12.
 \]
 Write $m=x+5$ and $d=y+6$, so that $x,y\geq0$ for $m\geq5$ and $d\geq6$.
 Then
 \[
-N(m,d)=x(y^3+15y^2+68y+78)+y^3+21y^2+98y+6>0,
+\nu(m,d)=x(y^3+15y^2+68y+78)+y^3+21y^2+98y+6>0,
 \]
 whereas for $m=4$ and $d\geq8$ we have
 \[
-N(4,d)=6(d^2-7d-6)=6\bigl((d-8)^2+9(d-8)+2\bigr)>0.
+\nu(4,d)=6(d^2-7d-6)=6\bigl((d-8)^2+9(d-8)+2\bigr)>0.
 \]
 Hence $(u(m,d,2)-u(m,d,1))/\delta(d,1)>C/(m+1)\geq\lambda$ in both ranges,
 and \eqref{eq:a-coeff} implies $a(m,d,2)>a(m,d,1)$.
@@ -1166,9 +1171,9 @@ b(m,3i+2,i)<0.
 \begin{proof}
 Lemma~\ref{lem:m-one-mode} shows that $P_{U_{1,3i+2}}(t)$ has unique mode
 $i$ at $m=1$, and since $\delta(3i+2,i)>0$ we obtain $b(1,3i+2,i)<0$.
-At $d=3i+2$, formula \eqref{eq:R3-compact} gives
+At $d=3i+2$, formula \eqref{eq:Rm-compact} gives
 \[
-R_3(m,3i+2,i)=
+R_m(m,3i+2,i)=
 -\frac{(i+2)(2i+3)(m+1)(3i+m+5)\Psi(m,i)}
 {3(i+m)(i+m+1)(i+m+2)(2i+m+3)(3i+m+3)},
 \]
@@ -1180,10 +1185,10 @@ We write $i=m+r$ with $r\geq0$ when $1\leq m\leq i$. Then
 \[
 \Psi(m,m+r)=4m^2r+2m^2+7mr^2+8mr+2m+3r^3+6r^2+3r>0,
 \]
-so $R_3(m,3i+2,i)<0$. Since $b(1,3i+2,i)<0$ and $Q_3(m,3i+2,i)>0$, it
+so $R_m(m,3i+2,i)<0$. Since $b(1,3i+2,i)<0$ and $Q_m(m,3i+2,i)>0$, it
 follows from \eqref{eq:b-rec-m} by induction on $m$ that
 $b(m,3i+2,i)<0$ for $1\leq m\leq i+1$. However,
-$\Psi(i+1,i)=-(i+1)(2i+1)<0$ gives $R_3(i+1,3i+2,i)>0$, so this induction
+$\Psi(i+1,i)=-(i+1)(2i+1)<0$ gives $R_m(i+1,3i+2,i)>0$, so this induction
 stops at $m=i+1$.
 
 Set $z(i)=b(i+2,3i+2,i)$ for the remaining case $m=i+2$. Three
@@ -1195,10 +1200,10 @@ $(i+3,3i+5,i)$ then yields
 z(i+1)=b(i+3,3i+5,i+1)=\alpha(i)z(i)+\beta(i).
 \end{equation}
 In the product of the homogeneous coefficients from
-\eqref{eq:Q1-compact}--\eqref{eq:Q3-compact}, the factors $G(3i+3,i)$
+\eqref{eq:Qd-compact}--\eqref{eq:Qi-compact}, the factors $G(3i+3,i)$
 through $G(3i+5,i)$ cancel and leave $G(3i+2,i)=3i(i+1)$ and
 $G(3i+5,i+1)=3(i+1)(i+2)$. From
-\eqref{eq:R1-compact}--\eqref{eq:R3-compact} we also find
+\eqref{eq:Rd-compact}--\eqref{eq:Ri-compact} we also find
 \begin{align*}
 \alpha(i)
 &=-\frac{(i+1)(i+3)^2(2i+5)^2(4i+9)}
@@ -1222,14 +1227,14 @@ $0$, we have
 {24(i+2)(2i+1)(2i+3)(3i+5)(3i+7)}<0,
 \label{eq:z-upper-residual}\\
 \beta(i)+\frac38
-&=\frac{(4i+9)K(i)}
+&=\frac{(4i+9)I(i)}
 {24(i+2)(2i+1)(3i+5)(3i+7)(4i+5)}>0,
 \label{eq:z-lower-residual}
 \end{align}
 where
 \[
 \begin{aligned}
-K(i)&=106 i^4+377 i^3+32 i^2-965 i-750\\
+I(i)&=106 i^4+377 i^3+32 i^2-965 i-750\\
 &=(106i^4-750)+i(377i^2-965)+32i^2>0
 \qquad(i\geq2).
 \end{aligned}
@@ -1267,12 +1272,12 @@ The bound $z(i)>-3/8$ from \eqref{eq:z-bounds} and the factorization
 $(3i^2+5i+1)/(6(i+1))-3/8=(3i-1)(4i+5)/(24(i+1))$ together with
 \eqref{eq:critical-corank-bridge} yield
 \begin{equation}\label{eq:critical-corank-lower}
-b(i+3,3i+2,i)>L(i)=\frac{(i+3)(3i-1)(4i+7)}
+b(i+3,3i+2,i)>\mu(i)=\frac{(i+3)(3i-1)(4i+7)}
 {24(i+1)(3i+5)}.
 \end{equation}
 Since $\theta_{3i+2}(i+3)=(4i+7)/(6(i+1))$, we have
 \begin{equation}\label{eq:critical-corank-sharp}
-L(i)-\theta_{3i+2}(i+3)
+\mu(i)-\theta_{3i+2}(i+3)
 =\frac{(4i+7)(3i^2-4i-23)}{24(i+1)(3i+5)}>0
 \qquad(i\geq4).
 \end{equation}
@@ -1280,12 +1285,12 @@ Hence $b(i+3,3i+2,i)>\theta_{3i+2}(i+3)$ for $i\geq4$ by
 \eqref{eq:critical-corank-lower} and \eqref{eq:critical-corank-sharp}.
 
 The lower bound \eqref{eq:critical-corank-lower} holds for every $i\geq2$.
-A second application of \eqref{eq:b-rec-m} at $m=i+3$ with $Q_3>0$
+A second application of \eqref{eq:b-rec-m} at $m=i+3$ with $Q_m>0$
 yields
 \begin{equation}\label{eq:critical-corank-margin}
 \begin{aligned}
 b(i+4,3i+2,i)-1
-&>Q_3(i+3,3i+2,i)L(i)+R_3(i+3,3i+2,i)-1\\
+&>Q_m(i+3,3i+2,i)\mu(i)+R_m(i+3,3i+2,i)-1\\
 &=\frac{J(i)}{12(i+1)(2i+3)(2i+5)(3i+5)},
 \end{aligned}
 \end{equation}
@@ -1477,23 +1482,23 @@ by sparse paving matroids. The realizable values of $\lambda$ are
 determined by a set-packing condition, which we recall next.
 
 \begin{lem}\label{lem:stable-family-construction}
-Let $1\leq r<n$ and let $\mathcal H$ be a family of $r$-subsets of an
+Let $1\leq d<n$ and let $\mathcal H$ be a family of $d$-subsets of an
 $n$-element set $E$. Then $\mathcal H$ is the family of circuit-hyperplanes
-of a sparse paving matroid of rank $r$ on $E$ if and only if
+of a sparse paving matroid of rank $d$ on $E$ if and only if
 \[
-\lvert H_1\cap H_2\rvert\leq r-2\qquad(H_1,H_2\in\mathcal H,\ H_1\ne H_2).
+\lvert H_1\cap H_2\rvert\leq d-2\qquad(H_1,H_2\in\mathcal H,\ H_1\ne H_2).
 \]
-The bases of this matroid are precisely the $r$-subsets of $E$ that
+The bases of this matroid are precisely the $d$-subsets of $E$ that
 do not belong to $\mathcal H$.
 \end{lem}
 \begin{proof}
 The intersection condition says that $\mathcal H$ is a stable set in the
-Johnson graph $J(E,r)$. Pendavingh and van der
+Johnson graph $J(E,d)$. Pendavingh and van der
 Pol~\cite[Lemma~2]{PV2015} showed that this property is equivalent to the
-complement of $\mathcal H$ in the set of $r$-subsets of $E$ being the set
+complement of $\mathcal H$ in the set of $d$-subsets of $E$ being the set
 of bases of a sparse paving matroid. Lee, Nasr,
 and Radcliffe~\cite[p.~3]{LN2021} observed that in a sparse paving
-matroid of rank $r$, the circuit-hyperplanes are precisely the $r$-subsets
+matroid of rank $d$, the circuit-hyperplanes are precisely the $d$-subsets
 of $E$ that are not bases.
 \end{proof}
 
@@ -1573,13 +1578,13 @@ A(14,4,3)\leq28,\qquad A(15,4,4)\leq105,\qquad A(16,4,5)\leq336.
 We claim that $A(16,4,5)\leq335$. Suppose to the contrary that $\mathcal B$
 is a family of $336$ subsets of size $5$ of a $16$-element set $E$ whose
 pairwise intersections have size at most $3$. Given a $3$-subset
-$T\subset E$, the sets $B\setminus T$ with $T\subset B\in\mathcal B$ are
-pairwise disjoint $2$-subsets of $E\setminus T$, so $T$ lies in at most
+$X\subset E$, the sets $B\setminus X$ with $X\subset B\in\mathcal B$ are
+pairwise disjoint $2$-subsets of $E\setminus X$, so $X$ lies in at most
 $\lfloor13/2\rfloor=6$ blocks of $\mathcal B$. Since
-$336\binom{5}{3}=6\binom{16}{3}$, every $3$-subset $T\subset E$ lies in
+$336\binom{5}{3}=6\binom{16}{3}$, every $3$-subset $X\subset E$ lies in
 exactly $6$ blocks of $\mathcal B$. Those $6$ blocks cover $12$ of the
-$13$ subsets of size $4$ containing $T$, leaving a unique uncovered
-$4$-subset of $E$ containing $T$. Let $\infty\notin E$, and adjoin $\infty$
+$13$ subsets of size $4$ containing $X$, leaving a unique uncovered
+$4$-subset of $E$ containing $X$. Let $\infty\notin E$, and adjoin $\infty$
 to each uncovered $4$-subset of $E$. The resulting $5$-subsets together
 with $\mathcal B$ cover every $4$-subset of $E\cup\{\infty\}$ once and
 hence form a Steiner system $S(4,5,17)$. Such a system does not exist by a
@@ -1609,33 +1614,33 @@ $M\in\mathrm{SP}(d,m+d)$ satisfies $a(m,d,r)>0$.
 \end{lem}
 
 \begin{proof}
-Let $C=\binom{m+d}{m}$ and $T_{m,d}=u(m,d,r)/\omega(d,r)$, where
+Let $C=\binom{m+d}{m}$ and $\tau(m,d)=u(m,d,r)/\omega(d,r)$, where
 $\omega(d,r)>0$ by \eqref{eq:delta-d-u1}. At $i=r$, equation
 \eqref{eq:a-coeff} takes the form
 \begin{equation}\label{eq:terminal-factor}
-a(m,d,r)=\omega(d,r)\bigl(T_{m,d}-\lambda\bigr),
+a(m,d,r)=\omega(d,r)\bigl(\tau(m,d)-\lambda\bigr),
 \end{equation}
-so it suffices to show that $T_{m,d}$ exceeds
+so it suffices to show that $\tau(m,d)$ exceeds
 $C/(\max\{m,d\}+1)$ in \eqref{eq:lambda-range}.
 
 First assume that $d=2k+1$ with $k\geq2$, so that $r=k$. The sum in
 \eqref{eq:u-fixed-d} consists of the single term $h=2k$, and dividing by
 \eqref{eq:delta-d-u1} yields
 \begin{equation}\label{eq:T-odd}
-T_{m,2k+1}
+\tau(m,2k+1)
 =C\frac{m(k+2)}{2(k+m)(k+m+1)}.
 \end{equation}
 For $2\leq m\leq2k+1$, we have $\lambda\leq C/(2k+2)$, and
 \eqref{eq:T-odd} yields
 \[
-T_{m,2k+1}-\frac{C}{2k+2}
+\tau(m,2k+1)-\frac{C}{2k+2}
 =\frac{C(m-1)(k^2+k-m)}
 {2(k+1)(k+m)(k+m+1)}>0
 \]
 since $k^2+k-m\geq k^2-k-1>0$ for $k\geq2$. If $m>2k+1$, we have
 $\lambda\leq C/(m+1)$ and
 \[
-T_{m,2k+1}-\frac{C}{m+1}
+\tau(m,2k+1)-\frac{C}{m+1}
 =\frac{Ck(m^2-3m-2k-2)}
 {2(m+1)(k+m)(k+m+1)}>0,
 \]
@@ -1646,52 +1651,52 @@ Now assume that $d=2k$ with $k\geq3$, so that $r=k-1$. Here the sum in
 \eqref{eq:u-fixed-d} has two terms, and dividing by \eqref{eq:delta-d-u1}
 gives
 \begin{equation}\label{eq:T-even}
-T_{m,2k}
+\tau(m,2k)
 =C\frac{km(k+2)(k^2+km-m+1)}
 {2(k-1)(k+1)(k+m-1)(k+m)(k+m+1)}.
 \end{equation}
 In \eqref{eq:T-even} we use $k^2+km-m+1=(k-1)(k+m+1)+2$ to obtain
 \begin{equation}\label{eq:terminal-even-lower}
-\frac{T_{m,2k}}{C}>F_k(m)=\frac{k(k+2)}{2(k+1)}g(m),
+\frac{\tau(m,2k)}{C}>f_k(m)=\frac{k(k+2)}{2(k+1)}g(m),
 \qquad g(m)=\frac{m}{(m+k-1)(m+k)}.
 \end{equation}
 
 When $2\leq m\leq2k$, by \eqref{eq:lambda-range} and
 \eqref{eq:terminal-even-lower} it suffices to show that
-$F_k(m)>1/(2k+1)$. The forward difference of $g(m)$ in $m$ is
+$f_k(m)>1/(2k+1)$. The forward difference of $g(m)$ in $m$ is
 \[
 \Delta_m g(m)=g(m+1)-g(m)
 =\frac{k-m-1}{(m+k-1)(m+k)(m+k+1)}
 \qquad(m\geq2).
 \]
 The difference is positive for $2\leq m<k-1$, zero at $m=k-1$, and
-negative for $m\geq k$. Thus the minimum of $F_k(m)$ over the integers
+negative for $m\geq k$. Thus the minimum of $f_k(m)$ over the integers
 $2\leq m\leq2k$ occurs at $m=2$ or $m=2k$, where
 \[
-F_k(2)=\frac{k}{(k+1)^2},\qquad
-F_k(2k)=\frac{k(k+2)}{3(k+1)(3k-1)}.
+f_k(2)=\frac{k}{(k+1)^2},\qquad
+f_k(2k)=\frac{k(k+2)}{3(k+1)(3k-1)}.
 \]
 For $k\geq3$, we have
 \begin{align*}
-(2k+1)F_k(2)-1&=\frac{k^2-k-1}{(k+1)^2}>0,\\
-(2k+1)F_k(2k)-1
+(2k+1)f_k(2)-1&=\frac{k^2-k-1}{(k+1)^2}>0,\\
+(2k+1)f_k(2k)-1
 &=\frac{2k^3-4k^2-4k+3}{3(k+1)(3k-1)}.
 \end{align*}
 With $k=x+3$ and $x\geq0$, the numerator of the second expression equals
-$2x^3+14x^2+26x+9>0$. Thus $F_k(2)$ and $F_k(2k)$ both exceed $1/(2k+1)$,
-so $T_{m,2k}>C/(2k+1)\geq\lambda$ for $2\leq m\leq2k$.
+$2x^3+14x^2+26x+9>0$. Thus $f_k(2)$ and $f_k(2k)$ both exceed $1/(2k+1)$,
+so $\tau(m,2k)>C/(2k+1)\geq\lambda$ for $2\leq m\leq2k$.
 
 Now suppose that $m>2k$. Here $\lambda\leq C/(m+1)$, and we write
 \[
-(m+1)F_k(m)=
+(m+1)f_k(m)=
 \frac{k(k+2)}{2(k+1)}\frac{m}{m+k}\frac{m+1}{m+k-1}.
 \]
 Both $m/(m+k)$ and $(m+1)/(m+k-1)$ increase with $m$ since $k\geq3$, so
 comparison with $m=2k$ yields
 \[
-(m+1)F_k(m)>(2k+1)F_k(2k)>1.
+(m+1)f_k(m)>(2k+1)f_k(2k)>1.
 \]
-Hence $T_{m,2k}>C/(m+1)\geq\lambda$, so $a(m,d,r)>0$ in all cases by
+Hence $\tau(m,2k)>C/(m+1)\geq\lambda$, so $a(m,d,r)>0$ in all cases by
 \eqref{eq:terminal-factor}.
 \end{proof}
 
