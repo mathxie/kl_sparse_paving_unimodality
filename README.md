@@ -8,12 +8,9 @@
 
 ## Paper
 
-| Version | PDF | TeX |
-|---|---|---|
-| Revised manuscript, 21 December 2026 (25 pages) | [PDF](paper/spkl.pdf) | [TeX](paper/spkl.tex) |
-| [arXiv v1](https://arxiv.org/abs/2609.40084v1), 30 September 2026 (29 pages) | [PDF](https://github.com/mathxie/kl_sparse_paving_unimodality/blob/70aecb9b2d1b8531940da7ee19873be185782bb1/paper/spkl.pdf) | [TeX](https://github.com/mathxie/kl_sparse_paving_unimodality/blob/70aecb9b2d1b8531940da7ee19873be185782bb1/paper/spkl.tex) |
+[Read the paper (PDF)](paper/spkl.pdf) · [LaTeX source](paper/spkl.tex)
 
-To build the revised manuscript, run `latexmk -xelatex spkl.tex` in [paper/](paper/). The arXiv version uses pdfLaTeX.
+To build the paper, run `latexmk -xelatex spkl.tex` in [paper/](paper/).
 
 ## Results
 
@@ -55,7 +52,7 @@ Lean proves the coefficient results over the full parameter ranges. For matroids
 
 ## Manuscript version
 
-Equation and theorem numbers refer to the manuscript of 21 December 2026. They may differ from arXiv v1. The [formula file](Mathematica/recurrences.txt) contains the expressions needed for comparison. The [verification record](VERIFICATION.md) identifies the manuscript and the checks performed.
+Equation and theorem numbers refer to the manuscript in this repository. The [formula file](Mathematica/recurrences.txt) contains the expressions needed for comparison. The [verification record](VERIFICATION.md) identifies the manuscript and the checks performed.
 
 ## Citation
 
