@@ -1,0 +1,13 @@
+import SparsePaving.Cert_q1_increasing
+import SparsePaving.Cert_m_at_10_2
+import SparsePaving.Cert_d_at_i2
+import SparsePaving.Cert_m_at_3i3
+import SparsePaving.Cert_d_at_3i3
+import SparsePaving.Cert_d_increasing
+import SparsePaving.Cert_m_at_3i2
+import SparsePaving.Cert_m_at_3i1
+import SparsePaving.Cert_m_decreasing
+import SparsePaving.Cert_m_strip1
+import SparsePaving.Cert_m_strip2
+import SparsePaving.Cert_m_strip3
+import SparsePaving.Cert_m_strip4

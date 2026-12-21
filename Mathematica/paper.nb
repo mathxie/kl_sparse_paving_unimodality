@@ -1,0 +1,44 @@
+Notebook[
+ {
+  Cell["Unimodality of Kazhdan\[Dash]Lusztig polynomials of sparse paving \
+matroids", "Title"], Cell["Matthew H. Y. Xie and Zuo-Ru Zhang", "Subtitle"],
+  Cell["Symbolic verification", "Section"], Cell["Start with a fresh kernel \
+and install Christoph Koutschan's HolonomicFunctions package. Keep this \
+notebook in the Mathematica directory of the repository. Evaluate the cells \
+in order.", "Text"],
+  Cell[BoxData[RowBox[{"Get", "[", RowBox[{"FileNameJoin", "[",
+        RowBox[{"{", RowBox[{RowBox[{"NotebookDirectory", "[", "]"}], ",",
+            "\"paper.wl\""}], "}"}], "]"}], "]"}]], "Input"],
+  Cell["The first cell should return True. The following cell displays any \
+failed checks.", "Text"],
+  Cell[BoxData[RowBox[{"Select", "[", RowBox[{"SPKL`results", ",",
+        RowBox[{RowBox[{RowBox[{"Last", "[", "#1", "]"}], "=!=", "True"}],
+          "&"}]}], "]"}]], "Input"], Cell["Recurrences from the finite sums",
+   "Section"], Cell["The keys record the quantity and the shifted parameter. \
+The symbols u0 and b0 denote the values before the shift. Equations \
+(2.7)\[Dash](2.9) and (2.28)\[Dash](2.30) are compared coefficient by \
+coefficient in Recurrences.wl.", "Text"],
+  Cell[BoxData[RowBox[{"SPKL`derived", "[", "\"u-shift-m\"", "]"}]],
+   "Input"], Cell[BoxData[RowBox[{"SPKL`paper", "[", "\"u-shift-m\"", "]"}]],
+   "Input"], Cell[BoxData[RowBox[{"SPKL`derived", "[", "\"b-rec-d\"", "]"}]],
+   "Input"], Cell[BoxData[RowBox[{"SPKL`paper", "[", "\"b-rec-d\"", "]"}]],
+   "Input"], Cell["For (4.1) the first row is obtained by composing five \
+shifts. The second is read from the manuscript formulas. The third is their \
+difference.", "Text"],
+  Cell[BoxData[TagBox[GridBox[{{"SPKL`derivedZ"}, {"SPKL`printedZ"},
+       {"SPKL`errorsZ"}}, GridBoxAlignment -> {"Columns" -> {{Left}}},
+      DefaultBaseStyle -> "Column", GridBoxItemSize ->
+       {"Columns" -> {{Automatic}}, "Rows" -> {{Automatic}}}], "Column"]],
+   "Input"], Cell["Coefficients and modes", "Section"],
+  Cell["Enter the corank, rank and number of circuit-hyperplanes, in that \
+order. The routines use the explicit formulas and do not test realizability. \
+Mode indices start at zero.", "Text"],
+  Cell[BoxData[RowBox[{"SPKL`coefficients", "[",
+      RowBox[{"4", ",", "5", ",", "3"}], "]"}]], "Input"],
+  Cell[BoxData[RowBox[{"SPKL`modes", "[", RowBox[{"4", ",", "5", ",", "3"}],
+      "]"}]], "Input"],
+  Cell[BoxData[RowBox[{"SPKL`modes", "[", RowBox[{"4", ",", "5", ",", "4"}],
+      "]"}]], "Input"],
+  Cell[BoxData[RowBox[{"SPKL`coefficients", "[",
+      RowBox[{"4", ",", "3", ",", "7"}], "]"}]], "Input"]},
+ WindowTitle -> "Sparse paving matroids", StyleDefinitions -> "Default.nb"]
